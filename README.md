@@ -51,6 +51,10 @@ git clone https://github.com/thaihuynhquang/3d-catalog-listing-web.git frontend
 
 4. Dừng API bằng `docker compose down`.
 
+Sau khi kéo code backend mới (ví dụ API `GET /api/assets/{asset_id}`), container cũ vẫn chạy code cũ và trả `404`
+cho API mới. Build lại bằng `docker compose up --build -d`. Muốn chạy backend không cần Docker (có tự tải lại khi
+sửa code), xem README của backend, mục "Chạy không cần Docker".
+
 > **Thay đổi ở backend cho frontend này:**
 >
 > - Thêm API `GET /api/jobs` vào bản fork. API trả về mọi job mà service đang giữ, mới nhất trước, kèm `label`
@@ -117,6 +121,17 @@ docker compose down                 # dừng
 ```
 
 Tùy chọn: `WEB_PORT=3000` đổi cổng. `BACKEND_URL=http://host.docker.internal:8001` trỏ tới API khác.
+
+Image tự chạy `npm run build` bên trong, không cần build trên máy trước. Sau khi sửa code, chạy lại
+`docker compose up --build -d` để build image mới. Nếu vẫn thấy bản cũ:
+
+```bash
+docker compose build --no-cache && docker compose up -d
+docker compose logs -f              # xem log nginx
+```
+
+Kiểm tra nhanh: mở thẳng http://localhost:8080/products/ast_04321 (không qua Catalog). Trang phải hiện tên sản
+phẩm. Nếu chỉ hiện `Product ast_04321`, backend đang chạy bản cũ: build lại backend như ở mục 1.
 
 ---
 
