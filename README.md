@@ -1,25 +1,31 @@
-# Oak & Atlas — Furniture Catalog (Frontend)
+# Oak & Atlas — Danh mục nội thất (Frontend)
 
-A React + Vite + TanStack Query frontend for the Phiro mock backend:
+> **Repo này được xây dựng bằng [Claude Code](https://claude.com/claude-code)** (trợ lý lập trình AI của Anthropic).
+> Claude Code viết mã nguồn, test và tài liệu. Tôi chịu trách nhiệm hiểu đề bài, phân tích yêu cầu, đưa ra các
+> quyết định kỹ thuật và đọc hiểu source code. Chi tiết ở mục [Sử dụng AI và mã tái sử dụng](#sử-dụng-ai-và-mã-tái-sử-dụng).
 
-1. **Catalog** (`/`) — the full 10,000-product catalog with infinite scrolling, name search and lazy-loaded images.
-2. **Product detail** (`/products/:productId`) — a 360° viewer (all 36 angles, drag / slider / keyboard, pinch & Ctrl+scroll zoom, pan) and a button that starts a long-running export job.
-3. **Jobs** (`/jobs`) — every job with its state (Queued, In progress, Completed, Cancelled, Failed), a progress bar, and a cancel control.
+Frontend React + Vite + TanStack Query cho Phiro mock backend, gồm 3 trang:
 
-The app works on desktop, tablet and phone.
+1. **Catalog** (`/`): toàn bộ 10.000 sản phẩm, có infinite scrolling, tìm kiếm theo tên và lazy loading ảnh.
+2. **Chi tiết sản phẩm** (`/products/:productId`): trình xem 360° (đủ 36 góc; xoay bằng kéo, thanh trượt hoặc
+   bàn phím; zoom bằng pinch hoặc Ctrl + cuộn; kéo để di chuyển ảnh khi zoom) và nút khởi chạy job xuất bản render.
+3. **Jobs** (`/jobs`): mọi job kèm trạng thái (Queued, In progress, Completed, Cancelled, Failed), thanh tiến độ
+   và nút hủy.
+
+Ứng dụng chạy trên desktop, tablet và điện thoại.
 
 ---
 
-## Requirements
+## Yêu cầu
 
-- Node.js **22+** and npm **10+**
-- Docker Desktop with Docker Compose (for the backend, and optionally for the frontend)
+- Node.js **22+** và npm **10+**
+- Docker Desktop kèm Docker Compose (để chạy backend, và tùy chọn để chạy frontend)
 
-## 1. Start the backend
+## 1. Chạy backend
 
-The backend is my fork, [thaihuynhquang/phiro-mock-backend](https://github.com/thaihuynhquang/phiro-mock-backend).
-Its `main` branch includes `GET /api/jobs` ([PR #1](https://github.com/thaihuynhquang/phiro-mock-backend/pull/1)),
-which the jobs page needs. Clone both repositories side by side:
+Backend là bản fork của tôi: [thaihuynhquang/phiro-mock-backend](https://github.com/thaihuynhquang/phiro-mock-backend).
+Nhánh `main` đã có API `GET /api/jobs` ([PR #1](https://github.com/thaihuynhquang/phiro-mock-backend/pull/1)),
+trang Jobs cần API này. Clone hai repo nằm cạnh nhau:
 
 ```bash
 git clone https://github.com/thaihuynhquang/phiro-mock-backend.git
@@ -29,12 +35,12 @@ git clone https://github.com/thaihuynhquang/3d-catalog-listing-web.git frontend
 ```
 3d-catalog-listing-web/
 ├── phiro-mock-backend/   # API (FastAPI, Docker)
-└── frontend/             # this project
+└── frontend/             # project này
 ```
 
-1. Download the image library ZIP from the Google Drive folder named in the task.
-2. Extract it so that `phiro-mock-backend/assets/manifest.json` exists.
-3. Start the API:
+1. Tải file ZIP thư viện ảnh từ thư mục Google Drive ghi trong đề bài.
+2. Giải nén sao cho có file `phiro-mock-backend/assets/manifest.json`.
+3. Khởi chạy API:
 
    ```bash
    cd phiro-mock-backend
@@ -42,13 +48,13 @@ git clone https://github.com/thaihuynhquang/3d-catalog-listing-web.git frontend
    curl http://localhost:8000/health   # {"status":"ok","assets_loaded":10000}
    ```
 
-4. Stop it later with `docker compose down`.
+4. Dừng API bằng `docker compose down`.
 
-> **Backend change made for this frontend:** `GET /api/jobs` was added to the fork. It lists every job the
-> service keeps, newest first, with the optional `label` sent to `POST /api/jobs`. The existing endpoints and
-> their response shapes did not change. Backend tests: `cd phiro-mock-backend && uv run --group dev pytest`.
+> **Thay đổi ở backend cho frontend này:** thêm API `GET /api/jobs` vào bản fork. API trả về mọi job mà service
+> đang giữ, mới nhất trước, kèm `label` (không bắt buộc) đã gửi lên `POST /api/jobs`. Các API cũ và dữ liệu trả
+> về của chúng không đổi. Chạy test backend: `cd phiro-mock-backend && uv run --group dev pytest`.
 
-## 2. Run the frontend (development)
+## 2. Chạy frontend (môi trường phát triển)
 
 ```bash
 cd frontend
@@ -56,130 +62,132 @@ npm install
 npm run dev            # http://localhost:5173
 ```
 
-The Vite dev server proxies `/api` and `/img` to `http://localhost:8000`, so the browser makes same-origin requests.
-If the API runs on another port, copy `.env.example` to `.env.local` and set it:
+Vite dev server chuyển tiếp (proxy) `/api` và `/img` tới `http://localhost:8000`, nên trình duyệt gọi API cùng
+origin. Nếu API chạy ở cổng khác, copy `.env.example` thành `.env.local` rồi sửa:
 
 ```bash
 API_PROXY_TARGET=http://localhost:8001
 ```
 
-Stop the dev server with `Ctrl+C`.
+Dừng dev server bằng `Ctrl+C`.
 
-## 3. Run the tests
+## 3. Chạy test
 
 ```bash
 cd frontend
-npm test               # Vitest + Testing Library + MSW, runs once
-npm run test:watch     # watch mode
+npm test               # Vitest + Testing Library + MSW, chạy một lần
+npm run test:watch     # chế độ watch
 npm run typecheck      # TypeScript
 npm run lint           # oxlint
 ```
 
-The tests do not need the backend: MSW mocks the API.
+Test không cần backend: MSW giả lập API.
 
-| Area | File |
+| Phạm vi | File |
 | --- | --- |
-| API client, error format, 429 / `Retry-After` retry policy | `src/lib/api.test.ts` |
-| Grid layout maths (≥ 10 products on desktop) | `src/features/catalog/gridLayout.test.ts` |
-| Catalog: first page, lazy/priority images, cursor paging, debounced search, empty & error states | `src/features/catalog/CatalogPage.test.tsx` |
-| 360° maths: progressive load order, nearest loaded frame, drag, zoom/pan limits | `src/features/product/frameMath.test.ts` |
-| Product page: details, every angle via slider, 404, job button disabled until acknowledged, errors | `src/features/product/ProductPage.test.tsx` |
-| Job archive: merge rules, persistence, expiry | `src/features/jobs/jobArchive.test.ts` |
-| Jobs page: states, progress, polling, cancel acknowledgement, 409, jobs kept after purge, nav badge | `src/features/jobs/JobsPage.test.tsx` |
+| API client, định dạng lỗi, chính sách retry khi gặp 429 / `Retry-After` | `src/lib/api.test.ts` |
+| Tính toán bố cục lưới (≥ 10 sản phẩm trên desktop) | `src/features/catalog/gridLayout.test.ts` |
+| Catalog: trang đầu, ảnh lazy / ưu tiên, phân trang bằng cursor, tìm kiếm có debounce, trạng thái rỗng và lỗi | `src/features/catalog/CatalogPage.test.tsx` |
+| Tính toán 360°: thứ tự tải dần, frame đã tải gần nhất, kéo xoay, giới hạn zoom / pan | `src/features/product/frameMath.test.ts` |
+| Trang sản phẩm: thông tin, mọi góc qua thanh trượt, 404, nút job bị khóa tới khi backend xác nhận, lỗi | `src/features/product/ProductPage.test.tsx` |
+| Lưu job: quy tắc gộp, lưu trữ, đánh dấu hết hạn | `src/features/jobs/jobArchive.test.ts` |
+| Trang Jobs: trạng thái, tiến độ, polling, xác nhận hủy, 409, giữ job sau khi backend xóa, badge trên menu | `src/features/jobs/JobsPage.test.tsx` |
 
-## 4. Production build
+## 4. Build production
 
 ```bash
-npm run build          # type-checks, then writes dist/
-npm run preview        # serves dist/ on http://localhost:4173 with the same API proxy
+npm run build          # kiểm tra kiểu rồi ghi ra dist/
+npm run preview        # phục vụ dist/ tại http://localhost:4173, dùng cùng proxy API
 ```
 
-## 5. Run the frontend in Docker (bonus)
+## 5. Chạy frontend bằng Docker (bonus)
 
-The image builds the app and serves it with nginx. nginx also proxies `/api` and `/img` to the backend.
+Image build ứng dụng và phục vụ bằng nginx. nginx cũng proxy `/api` và `/img` tới backend.
 
 ```bash
 cd frontend
 docker compose up --build -d        # http://localhost:8080
-docker compose down                 # stop
+docker compose down                 # dừng
 ```
 
-Options: `WEB_PORT=3000` changes the port. `BACKEND_URL=http://host.docker.internal:8001` points to another API.
+Tùy chọn: `WEB_PORT=3000` đổi cổng. `BACKEND_URL=http://host.docker.internal:8001` trỏ tới API khác.
 
 ---
 
-## How it works
+## Cách hoạt động
 
-### Catalog performance (10,000 products)
+### Hiệu năng trang Catalog (10.000 sản phẩm)
 
-- **Cursor paging with `useInfiniteQuery`.** 100 products per request (`next_cursor` sent back unchanged).
-  A new search starts again without a cursor. The next page loads when the user is 4 rows from the end.
-- **Window virtualization (`@tanstack/react-virtual`).** Only the visible rows plus 3 rows of overscan are in
-  the DOM (about 60 cards on desktop), even after scrolling through all 10,000 products. Rows have a fixed,
-  computed height, so there is no measuring and no layout shift (CLS 0 in Chrome).
-- **Images.** `loading="lazy"` and `decoding="async"` below the first row; the first two images get
-  `fetchpriority="high"` for LCP. `width`/`height` and `aspect-ratio` reserve the space.
-- **Search.** The input is debounced (300 ms), stored in the URL (`?q=`), and the previous results stay on screen
-  (`placeholderData: keepPreviousData`) until the new ones arrive. Out-of-date requests are aborted.
-- **Back navigation** restores the exact scroll position; the pages come from the TanStack Query cache.
-- **Rate limit.** The backend allows 120 requests per minute. `429` responses are retried after `Retry-After`.
-- **Code splitting.** The product and jobs pages are lazy routes.
+- **Phân trang bằng cursor với `useInfiniteQuery`.** Mỗi request lấy 100 sản phẩm (`next_cursor` gửi lại nguyên
+  vẹn). Tìm kiếm mới thì bắt đầu lại, không gửi cursor. Trang tiếp theo được tải khi người dùng còn cách cuối
+  danh sách 4 hàng.
+- **Ảo hóa theo window (`@tanstack/react-virtual`).** DOM chỉ chứa các hàng đang hiển thị và thêm 3 hàng dự phòng
+  (khoảng 60 thẻ trên desktop), kể cả khi đã cuộn hết 10.000 sản phẩm. Chiều cao mỗi hàng là cố định và được tính
+  sẵn, nên không cần đo và không bị xô lệch bố cục (CLS 0 trên Chrome).
+- **Ảnh.** `loading="lazy"` và `decoding="async"` từ hàng thứ hai trở đi; hai ảnh đầu dùng `fetchpriority="high"`
+  để cải thiện LCP. `width`/`height` và `aspect-ratio` giữ sẵn chỗ cho ảnh.
+- **Tìm kiếm.** Ô nhập có debounce 300 ms, từ khóa lưu trên URL (`?q=`), kết quả cũ vẫn hiển thị
+  (`placeholderData: keepPreviousData`) cho tới khi có kết quả mới. Request cũ bị hủy.
+- **Quay lại (Back)** trả về đúng vị trí cuộn cũ; dữ liệu lấy từ cache của TanStack Query.
+- **Giới hạn request.** Backend cho phép 120 request mỗi phút. Khi gặp `429`, ứng dụng thử lại sau thời gian ghi
+  trong `Retry-After`.
+- **Tách code.** Trang sản phẩm và trang Jobs là lazy route.
 
-### 360° viewer
+### Trình xem 360°
 
-- The 36 frames are 1920×1920 PNGs (about 1 MB each). They load 4 at a time in a coarse-to-fine order
-  (0°, 180°, 90°, 270°, …), so a rough full rotation works almost immediately and fills in as more frames arrive.
-  Until a frame is ready, the nearest loaded angle is shown.
-- Frames are decoded off the main thread with `createImageBitmap`, scaled to the display size, and drawn on a
-  `<canvas>`. This keeps rotation smooth and memory bounded. When zoomed, the full-resolution frame is shown on top.
-- Controls: drag (mouse, pen or touch), the slider (arrow keys; every angle 0°–350°), auto-rotate,
-  zoom buttons, pinch, Ctrl/⌘ + scroll, double-click, and drag to pan when zoomed. Vertical page scrolling on
-  touch screens still works (`touch-action: pan-y`).
+- 36 frame là ảnh PNG 1920×1920 (khoảng 1 MB mỗi ảnh). Ảnh được tải 4 ảnh một lúc theo thứ tự từ thô đến mịn
+  (0°, 180°, 90°, 270°, …), nên xoay thô được gần như ngay lập tức, rồi mượt dần khi có thêm frame. Khi một frame
+  chưa tải xong, góc gần nhất đã tải sẽ được hiển thị.
+- Frame được giải mã ngoài main thread bằng `createImageBitmap`, thu nhỏ về kích thước hiển thị và vẽ lên
+  `<canvas>`. Cách này giúp xoay mượt và giới hạn bộ nhớ. Khi zoom, frame độ phân giải đầy đủ được hiển thị đè lên.
+- Điều khiển: kéo (chuột, bút hoặc chạm), thanh trượt (phím mũi tên; mọi góc từ 0° đến 350°), tự xoay, nút zoom,
+  pinch, Ctrl/⌘ + cuộn, double-click, và kéo để di chuyển ảnh khi đang zoom. Trên màn hình cảm ứng, vuốt dọc vẫn
+  cuộn trang (`touch-action: pan-y`).
 
 ### Jobs
 
-- **Start:** the button is disabled and shows "Sending request…" until the backend answers `202`. Then a
-  status message shows "Request accepted. Job … is queued." with a link to the jobs page.
-- **Status:** `GET /api/jobs` is polled every 1.5 s on the jobs page (every 5 s elsewhere, for the header badge),
-  and only while a job is queued or running.
-- **Cancel:** the button is disabled during the request; "Sending cancellation request…" and then
-  "Cancellation received. The job stopped at N%." are shown. A `409` (the job already finished) is explained.
-- **Jobs never disappear.** The backend deletes finished jobs after 10 minutes. The frontend keeps the last known
-  state of every job in `localStorage` and marks purged jobs "Removed from the server after completion".
-  Because of this, a purged job stays visible only in the browser that saw it.
+- **Khởi chạy:** nút bị khóa và hiện "Sending request…" cho tới khi backend trả `202`. Sau đó hiện thông báo
+  "Request accepted. Job … is queued." kèm link tới trang Jobs.
+- **Trạng thái:** gọi `GET /api/jobs` định kỳ mỗi 1,5 giây trên trang Jobs (mỗi 5 giây ở trang khác, để cập nhật
+  badge trên menu), và chỉ khi còn job đang chờ hoặc đang chạy.
+- **Hủy:** nút bị khóa trong lúc gửi request; hiện "Sending cancellation request…" rồi
+  "Cancellation received. The job stopped at N%.". Trường hợp `409` (job đã kết thúc trước đó) có giải thích riêng.
+- **Job không bao giờ tự biến mất.** Backend xóa job đã kết thúc sau 10 phút. Frontend lưu trạng thái cuối cùng của
+  mọi job vào `localStorage` và đánh dấu job đã bị xóa là "Removed from the server after completion". Vì vậy, job đã
+  bị backend xóa chỉ còn hiển thị trên trình duyệt đã từng thấy nó.
 
-### Accessibility
+### Khả năng truy cập (accessibility)
 
-Semantic landmarks and a skip link, `<search>` with a labelled `type="search"` input, native `<progress>` and
-`<input type="range">`, `role="status"` messages for job acknowledgements, visible focus styles, 44 px touch
-targets, and `prefers-reduced-motion` support.
+Landmark ngữ nghĩa và skip link, thẻ `<search>` với ô `type="search"` có nhãn, `<progress>` và
+`<input type="range">` gốc của trình duyệt, thông báo `role="status"` khi job được xác nhận, kiểu focus dễ thấy,
+vùng chạm tối thiểu 44 px, và hỗ trợ `prefers-reduced-motion`.
 
-## Project structure
+## Cấu trúc project
 
 ```
 src/
-├── components/          Layout, error pages, status badge
+├── components/          Layout, trang lỗi, badge trạng thái
 ├── features/
-│   ├── catalog/         infinite grid, search, layout maths
-│   ├── product/         product page, 360° viewer, job button
-│   └── jobs/            jobs page, polling, localStorage archive
-├── lib/                 API client, query client, types, hooks
-├── styles/global.css    design tokens and shared styles
-└── test/                MSW server, fixtures, render helpers
+│   ├── catalog/         lưới vô hạn, tìm kiếm, tính toán bố cục
+│   ├── product/         trang sản phẩm, trình xem 360°, nút job
+│   └── jobs/            trang Jobs, polling, lưu job vào localStorage
+├── lib/                 API client, query client, kiểu dữ liệu, hook
+├── styles/global.css    design token và style dùng chung
+└── test/                MSW server, dữ liệu mẫu, hàm render cho test
 ```
 
-## Known limitations
+## Hạn chế đã biết
 
-- The API has no endpoint for one product. The product page shows the name, collection and status from the
-  catalog cache. On a direct link (without the catalog loaded) it shows the product ID instead.
-- The backend test `tests/test_data.py::test_real_library` expected 200×200 images, but the delivered library
-  has 500×500 images. The fork now checks the asset sizes against `manifest.json` instead of a fixed size.
-- Pinch zoom, touch pan, swipe-to-rotate and vertical page scrolling were checked in Chrome with simulated
-  multi-touch (DevTools protocol), not on a physical touch device.
+- API không có endpoint lấy một sản phẩm. Trang sản phẩm lấy tên, bộ sưu tập và trạng thái từ cache của Catalog.
+  Khi mở bằng link trực tiếp (chưa tải Catalog), trang hiển thị ID sản phẩm thay cho tên.
+- Test backend `tests/test_data.py::test_real_library` mong ảnh 200×200, nhưng thư viện ảnh được cung cấp là
+  500×500. Bản fork giờ so kích thước ảnh với `manifest.json` thay vì một kích thước cố định.
+- Pinch zoom, kéo di chuyển ảnh bằng cảm ứng, vuốt để xoay và cuộn trang theo chiều dọc đã được kiểm tra trên Chrome
+  bằng cảm ứng nhiều ngón giả lập (DevTools protocol), chưa thử trên thiết bị cảm ứng thật.
 
-## Use of AI and reused code
+## Sử dụng AI và mã tái sử dụng
 
-- This project was built with the help of an AI coding assistant (Claude Code, by Anthropic). It wrote code,
-  tests and documentation under my direction; I reviewed and verified the result.
-- No code was reused from other projects. The project started from the official `npm create vite` React +
-  TypeScript template.
+- **Repo này được xây dựng bằng Claude Code** (Anthropic). Claude Code viết mã nguồn, test và tài liệu.
+- **Phần việc của tôi:** hiểu đề bài, phân tích yêu cầu, đưa ra các quyết định kỹ thuật và đọc hiểu source code.
+- Không tái sử dụng mã từ project khác. Project bắt đầu từ template React + TypeScript chính thức của
+  `npm create vite`.
