@@ -4,6 +4,7 @@ import { delay, http, HttpResponse } from 'msw'
 import { server } from '../../test/server'
 import { makeJob } from '../../test/fixtures'
 import { renderRoute } from '../../test/render'
+import { resetJobsApiForTests } from './api'
 import { recordJobs, resetJobArchiveForTests } from './jobArchive'
 
 function rowFor(name: RegExp) {
@@ -11,7 +12,10 @@ function rowFor(name: RegExp) {
 }
 
 describe('JobsPage', () => {
-  beforeEach(() => resetJobArchiveForTests())
+  beforeEach(() => {
+    resetJobArchiveForTests()
+    resetJobsApiForTests()
+  })
 
   it('shows each job with its state and progress', async () => {
     server.use(

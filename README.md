@@ -175,7 +175,8 @@ src/
   catalog cache. On a direct link (without the catalog loaded) it shows the product ID instead.
 - The backend test `tests/test_data.py::test_real_library` expected 200×200 images, but the delivered library
   has 500×500 images. The fork now checks the asset sizes against `manifest.json` instead of a fixed size.
-- Pinch zoom was checked by its logic and unit tests, not on a physical touch device.
+- Pinch zoom, touch pan, swipe-to-rotate and vertical page scrolling were checked in Chrome with simulated
+  multi-touch (DevTools protocol), not on a physical touch device.
 
 ## Use of AI and reused code
 

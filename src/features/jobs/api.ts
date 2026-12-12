@@ -42,13 +42,17 @@ async function fetchTrackedJobsOneByOne(signal: AbortSignal): Promise<Job[]> {
   return found
 }
 
+let listEndpointMissing = false
+
 async function fetchAndArchiveJobs(signal: AbortSignal): Promise<Job[]> {
+  if (listEndpointMissing) return fetchTrackedJobsOneByOne(signal)
   let items: Job[]
   try {
     items = (await apiRequest<{ items: Job[] }>('/api/jobs', { signal })).items
   } catch (error) {
-    if (isMissingEndpoint(error)) return fetchTrackedJobsOneByOne(signal)
-    throw error
+    if (!isMissingEndpoint(error)) throw error
+    listEndpointMissing = true
+    return fetchTrackedJobsOneByOne(signal)
   }
   recordJobs(items.map((job) => ({ ...job, expired: false })))
   markMissingAsExpired(new Set(items.map((job) => job.job_id)))
@@ -61,4 +65,8 @@ export function jobsQueryOptions() {
     queryFn: ({ signal }) => fetchAndArchiveJobs(signal),
     staleTime: 0,
   })
+}
+
+export function resetJobsApiForTests() {
+  listEndpointMissing = false
 }
