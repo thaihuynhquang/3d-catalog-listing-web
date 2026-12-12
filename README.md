@@ -17,7 +17,15 @@ The app works on desktop, tablet and phone.
 
 ## 1. Start the backend
 
-The backend is the forked `phiro-mock-backend` repository. Both repositories sit side by side:
+The backend is my fork, [thaihuynhquang/phiro-mock-backend](https://github.com/thaihuynhquang/phiro-mock-backend).
+It needs the `GET /api/jobs` endpoint from
+[PR #1](https://github.com/thaihuynhquang/phiro-mock-backend/pull/1): use `main` after that PR is merged, or the
+`feat/jobs-list-endpoint` branch before. Clone both repositories side by side:
+
+```bash
+git clone https://github.com/thaihuynhquang/phiro-mock-backend.git
+git clone https://github.com/thaihuynhquang/3d-catalog-listing-web.git frontend
+```
 
 ```
 3d-catalog-listing-web/
