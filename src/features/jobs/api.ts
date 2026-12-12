@@ -1,7 +1,8 @@
 import { queryOptions } from '@tanstack/react-query'
-import { apiRequest } from '../../lib/api'
+import { ApiError, apiRequest } from '../../lib/api'
 import type { Job } from '../../lib/types'
-import { markMissingAsExpired, recordJobs } from './jobArchive'
+import { getArchivedJobs, markMissingAsExpired, recordJobs } from './jobArchive'
+import { isActive } from './jobStatus'
 
 export const MAX_LABEL_LENGTH = 100
 
@@ -18,8 +19,37 @@ export function cancelJob(jobId: string): Promise<Job> {
 
 export const jobsQueryKey = ['jobs'] as const
 
+function isMissingEndpoint(error: unknown): boolean {
+  return error instanceof ApiError && (error.status === 404 || error.status === 405)
+}
+
+async function fetchTrackedJobsOneByOne(signal: AbortSignal): Promise<Job[]> {
+  const tracked = getArchivedJobs().filter((job) => isActive(job) && !job.expired)
+  const results = await Promise.all(
+    tracked.map((job) =>
+      apiRequest<Job>(`/api/jobs/${encodeURIComponent(job.job_id)}`, { signal }).catch((error: unknown) => {
+        if (error instanceof ApiError && error.status === 404) return null
+        throw error
+      }),
+    ),
+  )
+  const found = results.filter((job): job is Job => job !== null)
+  const foundIds = new Set(found.map((job) => job.job_id))
+  recordJobs([
+    ...found,
+    ...tracked.filter((job) => !foundIds.has(job.job_id)).map((job) => ({ job_id: job.job_id, expired: true })),
+  ])
+  return found
+}
+
 async function fetchAndArchiveJobs(signal: AbortSignal): Promise<Job[]> {
-  const { items } = await apiRequest<{ items: Job[] }>('/api/jobs', { signal })
+  let items: Job[]
+  try {
+    items = (await apiRequest<{ items: Job[] }>('/api/jobs', { signal })).items
+  } catch (error) {
+    if (isMissingEndpoint(error)) return fetchTrackedJobsOneByOne(signal)
+    throw error
+  }
   recordJobs(items.map((job) => ({ ...job, expired: false })))
   markMissingAsExpired(new Set(items.map((job) => job.job_id)))
   return items

@@ -69,6 +69,10 @@ export function recordJobs(updates: JobUpdate[]) {
   if (changed) write(next)
 }
 
+export function getArchivedJobs(): ArchivedJob[] {
+  return Object.values(read())
+}
+
 export function markMissingAsExpired(serverJobIds: ReadonlySet<string>, now = Date.now()) {
   const missing = Object.values(read()).filter(
     (job) =>

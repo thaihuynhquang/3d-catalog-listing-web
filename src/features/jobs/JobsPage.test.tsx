@@ -101,6 +101,30 @@ describe('JobsPage', () => {
     expect(await screen.findByText(/already finished, so it was not cancelled/)).toBeInTheDocument()
   })
 
+  it('reads each tracked job by id when the backend has no list endpoint', async () => {
+    recordJobs([
+      { ...makeJob({ job_id: 'job_live', status: 'queued', label: 'Live export' }), recordedAt: Date.now() },
+      { ...makeJob({ job_id: 'job_gone', status: 'running', progress: 20, label: 'Gone export' }), recordedAt: Date.now() },
+    ])
+    server.use(
+      http.get('/api/jobs', () =>
+        HttpResponse.json({ error: { code: 'method_not_allowed', message: 'Method Not Allowed' } }, { status: 405 }),
+      ),
+      http.get('/api/jobs/:id', ({ params }) =>
+        params.id === 'job_live'
+          ? HttpResponse.json(makeJob({ job_id: 'job_live', status: 'running', progress: 55 }))
+          : HttpResponse.json({ error: { code: 'not_found', message: 'gone' } }, { status: 404 }),
+      ),
+    )
+    renderRoute('/jobs')
+
+    const live = await screen.findByRole('progressbar', { name: /Live export/ })
+    await waitFor(() => expect(live).toHaveAttribute('value', '55'))
+    expect(within(rowFor(/Live export/)).getByText('In progress')).toBeInTheDocument()
+    expect(await screen.findByText(/lost track of this job/i)).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
   it('shows an empty state that links to the catalog', async () => {
     server.use(http.get('/api/jobs', () => HttpResponse.json({ items: [] })))
     renderRoute('/jobs')

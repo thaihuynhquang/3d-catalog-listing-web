@@ -18,9 +18,9 @@ The app works on desktop, tablet and phone.
 ## 1. Start the backend
 
 The backend is my fork, [thaihuynhquang/phiro-mock-backend](https://github.com/thaihuynhquang/phiro-mock-backend).
-It needs the `GET /api/jobs` endpoint from
-[PR #1](https://github.com/thaihuynhquang/phiro-mock-backend/pull/1): use `main` after that PR is merged, or the
-`feat/jobs-list-endpoint` branch before. Clone both repositories side by side:
+[PR #1](https://github.com/thaihuynhquang/phiro-mock-backend/pull/1) adds a `GET /api/jobs` endpoint. The
+frontend uses it when it exists; with a backend that does not have it (for example the original repository),
+the jobs page reads each job it started with `GET /api/jobs/{job_id}` instead. Clone both repositories side by side:
 
 ```bash
 git clone https://github.com/thaihuynhquang/phiro-mock-backend.git
@@ -141,7 +141,7 @@ Options: `WEB_PORT=3000` changes the port. `BACKEND_URL=http://host.docker.inter
 
 - **Start:** the button is disabled and shows "Sending request…" until the backend answers `202`. Then a
   status message shows "Request accepted. Job … is queued." with a link to the jobs page.
-- **Status:** `GET /api/jobs` is polled every 1.5 s on the jobs page (every 5 s elsewhere, for the header badge),
+- **Status:** `GET /api/jobs` (or, without it, `GET /api/jobs/{job_id}` for each active job) is polled every 1.5 s on the jobs page (every 5 s elsewhere, for the header badge),
   and only while a job is queued or running.
 - **Cancel:** the button is disabled during the request; "Sending cancellation request…" and then
   "Cancellation received. The job stopped at N%." are shown. A `409` (the job already finished) is explained.
