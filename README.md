@@ -14,6 +14,12 @@ Frontend React + Vite + TanStack Query cho Phiro mock backend, gồm 3 trang:
 
 Ứng dụng chạy trên desktop, tablet và điện thoại.
 
+> **Demo phải chạy với backend fork của tôi:**
+> [thaihuynhquang/phiro-mock-backend](https://github.com/thaihuynhquang/phiro-mock-backend), nhánh `main`.
+> Backend gốc ([Phiro-An/phiro-mock-backend](https://github.com/Phiro-An/phiro-mock-backend)) thiếu 2 API mà
+> frontend cần. Với backend gốc, trang Jobs báo lỗi và không cập nhật trạng thái job, còn trang sản phẩm mở bằng link
+> trực tiếp chỉ hiện ID thay cho tên. Chi tiết ở mục [Backend đã thay đổi gì](#backend-đã-thay-đổi-gì).
+
 ---
 
 ## Yêu cầu
@@ -23,10 +29,9 @@ Frontend React + Vite + TanStack Query cho Phiro mock backend, gồm 3 trang:
 
 ## 1. Chạy backend
 
-Backend là bản fork của tôi: [thaihuynhquang/phiro-mock-backend](https://github.com/thaihuynhquang/phiro-mock-backend).
-Nhánh `main` đã có API `GET /api/jobs` ([PR #1](https://github.com/thaihuynhquang/phiro-mock-backend/pull/1)),
-trang Jobs cần API này. Trang sản phẩm dùng thêm API `GET /api/assets/{asset_id}` (nhánh
-`feat/asset-detail-endpoint`) khi mở bằng link trực tiếp. Clone hai repo nằm cạnh nhau:
+Dùng backend fork của tôi, nhánh `main`:
+[thaihuynhquang/phiro-mock-backend](https://github.com/thaihuynhquang/phiro-mock-backend). Không dùng backend gốc
+`Phiro-An/phiro-mock-backend` (xem [Backend đã thay đổi gì](#backend-đã-thay-đổi-gì)). Clone hai repo nằm cạnh nhau:
 
 ```bash
 git clone https://github.com/thaihuynhquang/phiro-mock-backend.git
@@ -55,14 +60,24 @@ Sau khi kéo code backend mới (ví dụ API `GET /api/assets/{asset_id}`), con
 cho API mới. Build lại bằng `docker compose up --build -d`. Muốn chạy backend không cần Docker (có tự tải lại khi
 sửa code), xem README của backend, mục "Chạy không cần Docker".
 
-> **Thay đổi ở backend cho frontend này:**
->
-> - Thêm API `GET /api/jobs` vào bản fork. API trả về mọi job mà service đang giữ, mới nhất trước, kèm `label`
->   (không bắt buộc) đã gửi lên `POST /api/jobs`.
-> - Thêm API `GET /api/assets/{asset_id}`. API trả về một sản phẩm với các trường giống một item của
->   `GET /api/assets`, hoặc `404 not_found` nếu ID không tồn tại.
->
-> Các API cũ và dữ liệu trả về của chúng không đổi. Chạy test backend: `cd phiro-mock-backend && uv run --group dev pytest`.
+### Backend đã thay đổi gì
+
+So với backend gốc `Phiro-An/phiro-mock-backend`, bản fork thêm 2 API cho frontend này. Các API cũ và dữ liệu trả
+về của chúng không đổi.
+
+| Thay đổi | PR | Frontend dùng ở đâu | Nếu chạy với backend gốc |
+| --- | --- | --- | --- |
+| Thêm `GET /api/jobs`: trả về mọi job mà service đang giữ, mới nhất trước, kèm `label`. `POST /api/jobs` giờ lưu `label` (trước đây kiểm tra rồi bỏ đi). | [#1](https://github.com/thaihuynhquang/phiro-mock-backend/pull/1) | Trang Jobs và badge số job trên menu | `GET /api/jobs` trả `405`: trang Jobs báo "Couldn’t refresh job statuses", không cập nhật trạng thái và chỉ hiện job đã lưu trong `localStorage` của trình duyệt |
+| Thêm `GET /api/assets/{asset_id}`: trả về một sản phẩm với các trường giống một item của `GET /api/assets`, hoặc `404 not_found` nếu ID không tồn tại. | [#2](https://github.com/thaihuynhquang/phiro-mock-backend/pull/2) | Trang sản phẩm khi mở bằng link trực tiếp (chưa tải Catalog) | API trả `404`: trang chỉ hiện ID thay cho tên, bộ sưu tập, trạng thái và ngày thêm |
+
+Thay đổi khác, không ảnh hưởng tới API:
+
+- `test_real_library` từng kiểm tra ảnh 200×200, nhưng thư viện ảnh được cung cấp là 500×500. Test giờ so kích
+  thước với `manifest.json`.
+- `./assets/` (thư viện ảnh đã giải nén) được bỏ qua trong git.
+- README backend có thêm hướng dẫn build lại container, chạy không cần Docker và chạy test.
+
+Chạy test backend: `cd phiro-mock-backend && uv run --group dev pytest`.
 
 ## 2. Chạy frontend (môi trường phát triển)
 
@@ -207,8 +222,6 @@ src/
 
 ## Hạn chế đã biết
 
-- Test backend `tests/test_data.py::test_real_library` mong ảnh 200×200, nhưng thư viện ảnh được cung cấp là
-  500×500. Bản fork giờ so kích thước ảnh với `manifest.json` thay vì một kích thước cố định.
 
 ## Sử dụng AI và mã tái sử dụng
 
