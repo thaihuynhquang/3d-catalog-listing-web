@@ -3,8 +3,14 @@ import { computeGridLayout, type GridLayout } from './gridLayout'
 
 const FALLBACK_WIDTH = 1200
 
-export function useGridLayout(ref: RefObject<HTMLElement | null>): GridLayout & { offsetTop: number } {
-  const [state, setState] = useState(() => ({ ...computeGridLayout(FALLBACK_WIDTH), offsetTop: 0 }))
+type MeasuredLayout = GridLayout & { offsetTop: number }
+
+let lastMeasuredLayout: MeasuredLayout | null = null
+
+export function useGridLayout(ref: RefObject<HTMLElement | null>): MeasuredLayout {
+  const [state, setState] = useState(
+    () => lastMeasuredLayout ?? { ...computeGridLayout(FALLBACK_WIDTH), offsetTop: 0 },
+  )
 
   useLayoutEffect(() => {
     const element = ref.current
@@ -13,11 +19,12 @@ export function useGridLayout(ref: RefObject<HTMLElement | null>): GridLayout & 
     const update = () => {
       const width = element.clientWidth || FALLBACK_WIDTH
       const offsetTop = element.getBoundingClientRect().top + window.scrollY
+      const next = { ...computeGridLayout(width), offsetTop }
+      lastMeasuredLayout = next
       setState((previous) => {
-        const next = computeGridLayout(width)
         const unchanged =
-          previous.columns === next.columns && previous.rowHeight === next.rowHeight && previous.offsetTop === offsetTop
-        return unchanged ? previous : { ...next, offsetTop }
+          previous.columns === next.columns && previous.rowHeight === next.rowHeight && previous.offsetTop === next.offsetTop
+        return unchanged ? previous : next
       })
     }
 
