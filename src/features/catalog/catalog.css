@@ -133,6 +133,7 @@
 
 .product-card__info {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: center;
   gap: 0.25rem;
   block-size: 68px;

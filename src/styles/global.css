@@ -133,6 +133,7 @@ input {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  min-inline-size: 0;
   text-decoration: none;
   color: var(--color-text);
   font-family: var(--font-serif);
@@ -143,12 +144,20 @@ input {
 .brand__mark {
   inline-size: 1.75rem;
   block-size: 1.75rem;
+  flex-shrink: 0;
   border-radius: 7px;
   background: linear-gradient(180deg, transparent 55%, var(--color-bg) 55% 62%, transparent 62%), var(--color-accent);
 }
 
+.brand__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .site-nav {
   display: flex;
+  flex-shrink: 0;
   gap: 0.25rem;
   margin: 0;
   padding: 0;
@@ -160,7 +169,7 @@ input {
   align-items: center;
   gap: 0.4rem;
   min-block-size: 44px;
-  padding-inline: 0.9rem;
+  padding-inline: clamp(0.6rem, 2.5vw, 0.9rem);
   border-radius: 999px;
   color: var(--color-text-muted);
   text-decoration: none;
