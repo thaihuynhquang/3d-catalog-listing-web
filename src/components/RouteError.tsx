@@ -1,4 +1,4 @@
-import { Link, useRouteError } from 'react-router'
+import { Link, type ErrorComponentProps } from '@tanstack/react-router'
 
 type PageMessageProps = {
   title: string
@@ -17,8 +17,7 @@ function PageMessage({ title, description }: PageMessageProps) {
   )
 }
 
-export function RouteError() {
-  const error = useRouteError()
+export function RouteError({ error }: ErrorComponentProps) {
   console.error(error)
   return <PageMessage title="Something went wrong" description="Please reload the page and try again." />
 }

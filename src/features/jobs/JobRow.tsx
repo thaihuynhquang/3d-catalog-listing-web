@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Link } from 'react-router'
+import { Link } from '@tanstack/react-router'
 import { ApiError, errorMessage } from '../../lib/api'
 import { cancelJob, jobsQueryKey } from './api'
 import { recordJobs, type ArchivedJob } from './jobArchive'
@@ -30,7 +30,7 @@ export function JobRow({ job }: { job: ArchivedJob }) {
     <li className={`job-row job-row--${job.status}`}>
       <div className="job-row__main">
         <h2 className="job-row__title">
-          {job.productId ? <Link to={`/products/${job.productId}`}>{title}</Link> : title}
+          {job.productId ? <Link to="/products/$productId" params={{ productId: job.productId }}>{title}</Link> : title}
         </h2>
         <p className="job-row__meta">
           <code>{job.job_id}</code> · Started <time dateTime={job.created_at}>{timeFormat.format(new Date(job.created_at))}</time>

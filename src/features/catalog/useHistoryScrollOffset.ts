@@ -1,10 +1,10 @@
 import { useLayoutEffect } from 'react'
-import { useLocation } from 'react-router'
+import { useLocation } from '@tanstack/react-router'
 
 const offsetsByHistoryEntry = new Map<string, number>()
 
 export function useHistoryScrollOffset(): number {
-  const { key } = useLocation()
+  const key = useLocation({ select: (location) => location.state.__TSR_key ?? location.href })
 
   useLayoutEffect(() => {
     return () => {

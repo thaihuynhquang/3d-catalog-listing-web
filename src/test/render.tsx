@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react'
 import { render } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { createMemoryRouter, RouterProvider } from 'react-router'
-import { routes } from '../router'
+import { createMemoryHistory, RouterProvider } from '@tanstack/react-router'
+import { createAppRouter } from '../router'
 
 export function createTestQueryClient() {
   return new QueryClient({
@@ -14,7 +14,7 @@ export function createTestQueryClient() {
 }
 
 export function renderRoute(path: string, queryClient = createTestQueryClient()) {
-  const router = createMemoryRouter(routes, { initialEntries: [path] })
+  const router = createAppRouter(createMemoryHistory({ initialEntries: [path] }))
   const result = render(
     <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} />

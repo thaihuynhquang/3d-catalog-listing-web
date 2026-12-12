@@ -115,7 +115,7 @@ describe('JobsPage', () => {
     )
     renderRoute('/')
 
-    const nav = screen.getByRole('navigation', { name: 'Main' })
+    const nav = await screen.findByRole('navigation', { name: 'Main' })
     const jobsLink = within(nav).getByRole('link', { name: /Jobs/ })
     await waitFor(() => expect(jobsLink).toHaveTextContent(/Jobs\s*1\s*active/))
   })

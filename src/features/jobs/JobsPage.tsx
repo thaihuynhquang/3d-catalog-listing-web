@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router'
+import { Link } from '@tanstack/react-router'
 import { errorMessage } from '../../lib/api'
 import { JobRow } from './JobRow'
 import { STATUS_LABELS } from './jobStatus'

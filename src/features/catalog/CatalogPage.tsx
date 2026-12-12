@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { useSearchParams } from 'react-router'
+import { useNavigate, useSearch } from '@tanstack/react-router'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { errorMessage } from '../../lib/api'
 import { assetsQueryOptions } from './api'
@@ -11,8 +11,9 @@ import './catalog.css'
 const numberFormat = new Intl.NumberFormat('en-US')
 
 export function CatalogPage() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const query = searchParams.get('q')?.trim() ?? ''
+  const search = useSearch({ from: '/' })
+  const navigate = useNavigate({ from: '/' })
+  const query = search.q?.trim() ?? ''
   const catalog = useInfiniteQuery(assetsQueryOptions(query))
   const { fetchNextPage } = catalog
 
@@ -21,9 +22,9 @@ export function CatalogPage() {
 
   const setQuery = useCallback(
     (next: string) => {
-      setSearchParams(next ? { q: next } : {}, { replace: true })
+      void navigate({ search: { q: next || undefined }, replace: true })
     },
-    [setSearchParams],
+    [navigate],
   )
 
   const previousQuery = useRef(query)

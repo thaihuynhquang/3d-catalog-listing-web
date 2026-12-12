@@ -1,5 +1,5 @@
 import { memo } from 'react'
-import { Link } from 'react-router'
+import { Link } from '@tanstack/react-router'
 import { resolveUrl } from '../../lib/api'
 import type { Asset } from '../../lib/types'
 import { StatusBadge } from '../../components/StatusBadge'
@@ -14,7 +14,7 @@ type ProductCardProps = {
 export const ProductCard = memo(function ProductCard({ asset, position, setSize, priority }: ProductCardProps) {
   return (
     <div role="listitem" aria-posinset={position} aria-setsize={setSize} className="product-card">
-      <Link to={`/products/${asset.id}`} state={{ asset }} className="product-card__link">
+      <Link to="/products/$productId" params={{ productId: asset.id }} state={{ asset }} className="product-card__link">
         <div className="product-card__media">
           <img
             src={resolveUrl(asset.url)}
