@@ -2,7 +2,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { delay, http, HttpResponse } from 'msw'
 import { server } from '../../test/server'
-import { makeFrames, makePage } from '../../test/fixtures'
+import { makeAsset, makeFrames, makePage } from '../../test/fixtures'
 import { createTestQueryClient, renderRoute } from '../../test/render'
 import { resetJobArchiveForTests } from '../jobs/jobArchive'
 
@@ -14,6 +14,11 @@ function useFrameHandlers() {
       params.id === PRODUCT_ID
         ? HttpResponse.json({ product_id: PRODUCT_ID, frames: makeFrames(PRODUCT_ID) })
         : HttpResponse.json({ error: { code: 'not_found', message: `Product ${params.id} not found.` } }, { status: 404 }),
+    ),
+    http.get('/api/assets/:id', ({ params }) =>
+      params.id === PRODUCT_ID
+        ? HttpResponse.json(makeAsset(42, { project: 'Harbour View' }))
+        : HttpResponse.json({ error: { code: 'not_found', message: `Asset ${params.id} not found.` } }, { status: 404 }),
     ),
     http.get('/img/frames/:id/:file', () => new HttpResponse('png', { headers: { 'Content-Type': 'image/png' } })),
   )
@@ -35,10 +40,40 @@ describe('ProductPage', () => {
     expect(await screen.findByText('36 angles')).toBeInTheDocument()
   })
 
-  it('opens a deep link without catalog data using the product id', async () => {
-    renderRoute(`/products/${PRODUCT_ID}`)
-    expect(await screen.findByRole('heading', { level: 1, name: `Product ${PRODUCT_ID}` })).toBeInTheDocument()
+  it('does not fetch the product when the catalog already has it', async () => {
+    let assetRequests = 0
+    server.use(
+      http.get('/api/assets/:id', () => {
+        assetRequests += 1
+        return HttpResponse.json(makeAsset(42))
+      }),
+    )
+    const queryClient = createTestQueryClient()
+    queryClient.setQueryData(['assets', { query: '' }], { pages: [makePage(42, 1, 1, null)], pageParams: [null] })
+    renderRoute(`/products/${PRODUCT_ID}`, queryClient)
+
     expect(await screen.findByText('36 angles')).toBeInTheDocument()
+    expect(assetRequests).toBe(0)
+  })
+
+  it('fetches the product details when opened from a deep link', async () => {
+    renderRoute(`/products/${PRODUCT_ID}`)
+    expect(await screen.findByRole('heading', { level: 1, name: 'Stella poster 0042' })).toBeInTheDocument()
+    expect(screen.getByText('Harbour View')).toBeInTheDocument()
+    expect(screen.getByText('Approved')).toBeInTheDocument()
+    expect(await screen.findByText('36 angles')).toBeInTheDocument()
+  })
+
+  it('falls back to the product id when the product details cannot be loaded', async () => {
+    server.use(
+      http.get('/api/assets/:id', () =>
+        HttpResponse.json({ error: { code: 'internal_error', message: 'Internal server error.' } }, { status: 500 }),
+      ),
+    )
+    renderRoute(`/products/${PRODUCT_ID}`)
+    expect(await screen.findByText('36 angles')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: `Product ${PRODUCT_ID}` })).toBeInTheDocument()
+    expect(screen.queryByText('Collection')).not.toBeInTheDocument()
   })
 
   it('rotates through every angle with the slider', async () => {
@@ -72,6 +107,7 @@ describe('ProductPage', () => {
     const user = userEvent.setup()
     renderRoute(`/products/${PRODUCT_ID}`)
 
+    await screen.findByRole('heading', { level: 1, name: 'Stella poster 0042' })
     await user.click(await screen.findByRole('button', { name: 'Start export job' }))
     expect(screen.getByRole('button', { name: /sending request/i })).toBeDisabled()
 
@@ -79,7 +115,7 @@ describe('ProductPage', () => {
     expect(status.closest('[role="status"]')).toHaveTextContent('Job job_abc123 is queued.')
     expect(screen.getByRole('button', { name: 'Start export job' })).toBeEnabled()
     expect(screen.getByRole('link', { name: 'View job status' })).toHaveAttribute('href', '/jobs')
-    expect(body).toEqual({ label: `360° render export · Product ${PRODUCT_ID}` })
+    expect(body).toEqual({ label: '360° render export · Stella poster 0042' })
     expect(JSON.parse(localStorage.getItem('oak-atlas:jobs:v1') ?? '{}')).toHaveProperty('job_abc123')
   })
 

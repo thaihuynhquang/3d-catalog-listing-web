@@ -14,6 +14,12 @@ Frontend React + Vite + TanStack Query cho Phiro mock backend, gồm 3 trang:
 
 Ứng dụng chạy trên desktop, tablet và điện thoại.
 
+> **Demo phải chạy với backend fork của tôi:**
+> [thaihuynhquang/phiro-mock-backend](https://github.com/thaihuynhquang/phiro-mock-backend), nhánh `main`.
+> Backend gốc ([Phiro-An/phiro-mock-backend](https://github.com/Phiro-An/phiro-mock-backend)) thiếu 2 API mà
+> frontend cần. Với backend gốc, trang Jobs báo lỗi và không cập nhật trạng thái job, còn trang sản phẩm mở bằng link
+> trực tiếp chỉ hiện ID thay cho tên. Chi tiết ở mục [Backend đã thay đổi gì](#backend-đã-thay-đổi-gì).
+
 ---
 
 ## Yêu cầu
@@ -23,9 +29,9 @@ Frontend React + Vite + TanStack Query cho Phiro mock backend, gồm 3 trang:
 
 ## 1. Chạy backend
 
-Backend là bản fork của tôi: [thaihuynhquang/phiro-mock-backend](https://github.com/thaihuynhquang/phiro-mock-backend).
-Nhánh `main` đã có API `GET /api/jobs` ([PR #1](https://github.com/thaihuynhquang/phiro-mock-backend/pull/1)),
-trang Jobs cần API này. Clone hai repo nằm cạnh nhau:
+Dùng backend fork của tôi, nhánh `main`:
+[thaihuynhquang/phiro-mock-backend](https://github.com/thaihuynhquang/phiro-mock-backend). Không dùng backend gốc
+`Phiro-An/phiro-mock-backend` (xem [Backend đã thay đổi gì](#backend-đã-thay-đổi-gì)). Clone hai repo nằm cạnh nhau:
 
 ```bash
 git clone https://github.com/thaihuynhquang/phiro-mock-backend.git
@@ -50,9 +56,28 @@ git clone https://github.com/thaihuynhquang/3d-catalog-listing-web.git frontend
 
 4. Dừng API bằng `docker compose down`.
 
-> **Thay đổi ở backend cho frontend này:** thêm API `GET /api/jobs` vào bản fork. API trả về mọi job mà service
-> đang giữ, mới nhất trước, kèm `label` (không bắt buộc) đã gửi lên `POST /api/jobs`. Các API cũ và dữ liệu trả
-> về của chúng không đổi. Chạy test backend: `cd phiro-mock-backend && uv run --group dev pytest`.
+Sau khi kéo code backend mới (ví dụ API `GET /api/assets/{asset_id}`), container cũ vẫn chạy code cũ và trả `404`
+cho API mới. Build lại bằng `docker compose up --build -d`. Muốn chạy backend không cần Docker (có tự tải lại khi
+sửa code), xem README của backend, mục "Chạy không cần Docker".
+
+### Backend đã thay đổi gì
+
+So với backend gốc `Phiro-An/phiro-mock-backend`, bản fork thêm 2 API cho frontend này. Các API cũ và dữ liệu trả
+về của chúng không đổi.
+
+| Thay đổi | PR | Frontend dùng ở đâu | Nếu chạy với backend gốc |
+| --- | --- | --- | --- |
+| Thêm `GET /api/jobs`: trả về mọi job mà service đang giữ, mới nhất trước, kèm `label`. `POST /api/jobs` giờ lưu `label` (trước đây kiểm tra rồi bỏ đi). | [#1](https://github.com/thaihuynhquang/phiro-mock-backend/pull/1) | Trang Jobs và badge số job trên menu | `GET /api/jobs` trả `405`: trang Jobs báo "Couldn’t refresh job statuses", không cập nhật trạng thái và chỉ hiện job đã lưu trong `localStorage` của trình duyệt |
+| Thêm `GET /api/assets/{asset_id}`: trả về một sản phẩm với các trường giống một item của `GET /api/assets`, hoặc `404 not_found` nếu ID không tồn tại. | [#2](https://github.com/thaihuynhquang/phiro-mock-backend/pull/2) | Trang sản phẩm khi mở bằng link trực tiếp (chưa tải Catalog) | API trả `404`: trang chỉ hiện ID thay cho tên, bộ sưu tập, trạng thái và ngày thêm |
+
+Thay đổi khác, không ảnh hưởng tới API:
+
+- `test_real_library` từng kiểm tra ảnh 200×200, nhưng thư viện ảnh được cung cấp là 500×500. Test giờ so kích
+  thước với `manifest.json`.
+- `./assets/` (thư viện ảnh đã giải nén) được bỏ qua trong git.
+- README backend có thêm hướng dẫn build lại container, chạy không cần Docker và chạy test.
+
+Chạy test backend: `cd phiro-mock-backend && uv run --group dev pytest`.
 
 ## 2. Chạy frontend (môi trường phát triển)
 
@@ -89,7 +114,7 @@ Test không cần backend: MSW giả lập API.
 | Tính toán bố cục lưới (≥ 10 sản phẩm trên desktop) | `src/features/catalog/gridLayout.test.ts` |
 | Catalog: trang đầu, ảnh lazy / ưu tiên, phân trang bằng cursor, tìm kiếm có debounce, trạng thái rỗng và lỗi | `src/features/catalog/CatalogPage.test.tsx` |
 | Tính toán 360°: thứ tự tải dần, frame đã tải gần nhất, kéo xoay, giới hạn zoom / pan | `src/features/product/frameMath.test.ts` |
-| Trang sản phẩm: thông tin, mọi góc qua thanh trượt, 404, nút job bị khóa tới khi backend xác nhận, lỗi | `src/features/product/ProductPage.test.tsx` |
+| Trang sản phẩm: thông tin từ cache Catalog hoặc từ API khi mở link trực tiếp, mọi góc qua thanh trượt, 404, nút job bị khóa tới khi backend xác nhận, lỗi | `src/features/product/ProductPage.test.tsx` |
 | Lưu job: quy tắc gộp, lưu trữ, đánh dấu hết hạn | `src/features/jobs/jobArchive.test.ts` |
 | Trang Jobs: trạng thái, tiến độ, polling, xác nhận hủy, 409, giữ job sau khi backend xóa, badge trên menu | `src/features/jobs/JobsPage.test.tsx` |
 
@@ -111,6 +136,17 @@ docker compose down                 # dừng
 ```
 
 Tùy chọn: `WEB_PORT=3000` đổi cổng. `BACKEND_URL=http://host.docker.internal:8001` trỏ tới API khác.
+
+Image tự chạy `npm run build` bên trong, không cần build trên máy trước. Sau khi sửa code, chạy lại
+`docker compose up --build -d` để build image mới. Nếu vẫn thấy bản cũ:
+
+```bash
+docker compose build --no-cache && docker compose up -d
+docker compose logs -f              # xem log nginx
+```
+
+Kiểm tra nhanh: mở thẳng http://localhost:8080/products/ast_04321 (không qua Catalog). Trang phải hiện tên sản
+phẩm. Nếu chỉ hiện `Product ast_04321`, backend đang chạy bản cũ: build lại backend như ở mục 1.
 
 ---
 
@@ -143,6 +179,14 @@ Tùy chọn: `WEB_PORT=3000` đổi cổng. `BACKEND_URL=http://host.docker.inte
 - Điều khiển: kéo (chuột, bút hoặc chạm), thanh trượt (phím mũi tên; mọi góc từ 0° đến 350°), tự xoay, nút zoom,
   pinch, Ctrl/⌘ + cuộn, double-click, và kéo để di chuyển ảnh khi đang zoom. Trên màn hình cảm ứng, vuốt dọc vẫn
   cuộn trang (`touch-action: pan-y`).
+
+### Thông tin sản phẩm
+
+- Tên, bộ sưu tập, trạng thái và ngày thêm lấy từ cache của Catalog (hoặc state của link), nên mở từ Catalog thì
+  hiện ngay mà không cần request.
+- Khi mở bằng link trực tiếp (chưa tải Catalog), trang gọi `GET /api/assets/{asset_id}` một lần và giữ kết quả
+  trong cache. Trong lúc chờ, hoặc nếu request lỗi, trang hiển thị ID sản phẩm thay cho tên; trình xem 360° không
+  phụ thuộc vào request này.
 
 ### Jobs
 
@@ -178,12 +222,6 @@ src/
 
 ## Hạn chế đã biết
 
-- API không có endpoint lấy một sản phẩm. Trang sản phẩm lấy tên, bộ sưu tập và trạng thái từ cache của Catalog.
-  Khi mở bằng link trực tiếp (chưa tải Catalog), trang hiển thị ID sản phẩm thay cho tên.
-- Test backend `tests/test_data.py::test_real_library` mong ảnh 200×200, nhưng thư viện ảnh được cung cấp là
-  500×500. Bản fork giờ so kích thước ảnh với `manifest.json` thay vì một kích thước cố định.
-- Pinch zoom, kéo di chuyển ảnh bằng cảm ứng, vuốt để xoay và cuộn trang theo chiều dọc đã được kiểm tra trên Chrome
-  bằng cảm ứng nhiều ngón giả lập (DevTools protocol), chưa thử trên thiết bị cảm ứng thật.
 
 ## Sử dụng AI và mã tái sử dụng
 

@@ -1,6 +1,14 @@
 import { queryOptions } from '@tanstack/react-query'
 import { apiRequest } from '../../lib/api'
-import type { ProductFrames } from '../../lib/types'
+import type { Asset, ProductFrames } from '../../lib/types'
+
+export function assetQueryOptions(productId: string) {
+  return queryOptions({
+    queryKey: ['asset', productId] as const,
+    queryFn: ({ signal }) => apiRequest<Asset>(`/api/assets/${encodeURIComponent(productId)}`, { signal }),
+    staleTime: Infinity,
+  })
+}
 
 export function framesQueryOptions(productId: string) {
   return queryOptions({

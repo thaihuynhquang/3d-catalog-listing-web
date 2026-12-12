@@ -1,12 +1,13 @@
-import { useQueryClient, type InfiniteData } from '@tanstack/react-query'
+import { useQuery, useQueryClient, type InfiniteData } from '@tanstack/react-query'
 import { useLocation } from 'react-router'
 import type { Asset, AssetPage } from '../../lib/types'
+import { assetQueryOptions } from './api'
 
 function isAsset(value: unknown, productId: string): value is Asset {
   return typeof value === 'object' && value !== null && (value as Asset).id === productId
 }
 
-export function useAssetSummary(productId: string): Asset | undefined {
+function useCachedAsset(productId: string): Asset | undefined {
   const location = useLocation()
   const queryClient = useQueryClient()
 
@@ -20,4 +21,10 @@ export function useAssetSummary(productId: string): Asset | undefined {
     }
   }
   return undefined
+}
+
+export function useAssetSummary(productId: string): Asset | undefined {
+  const cached = useCachedAsset(productId)
+  const fetched = useQuery({ ...assetQueryOptions(productId), enabled: cached === undefined })
+  return cached ?? fetched.data
 }
