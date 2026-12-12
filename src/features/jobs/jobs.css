@@ -1,0 +1,175 @@
+.jobs-page__header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1.5rem;
+}
+
+.jobs-page__summary {
+  margin: 0.25rem 0 0;
+  color: var(--color-text-muted);
+}
+
+.jobs-page__sync {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.jobs-page__empty {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 3rem 1rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.jobs-page .notice {
+  margin-block-end: 1rem;
+}
+
+.job-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.job-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'main badge'
+    'progress actions'
+    'notes notes';
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+@media (min-width: 900px) {
+  .job-row {
+    grid-template-columns: minmax(0, 1.4fr) 7.5rem minmax(12rem, 1fr) 6.5rem;
+    grid-template-areas:
+      'main badge progress actions'
+      'notes notes notes notes';
+  }
+}
+
+.job-row__main {
+  grid-area: main;
+  min-inline-size: 0;
+}
+
+.job-row > .badge {
+  grid-area: badge;
+  justify-self: start;
+}
+
+.job-row__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.job-row__title a {
+  color: inherit;
+}
+
+.job-row__meta {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.job-row__progress {
+  grid-area: progress;
+  display: grid;
+  grid-template-columns: 1fr 3rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.job-row__progress progress {
+  --progress-fill: var(--color-info);
+  appearance: none;
+  inline-size: 100%;
+  block-size: 0.6rem;
+  border: 0 solid;
+  border-radius: 999px;
+  background: var(--color-surface-muted);
+  overflow: clip;
+}
+
+.job-row--done progress {
+  --progress-fill: var(--color-success);
+}
+
+.job-row--cancelled progress,
+.job-row--failed progress {
+  --progress-fill: var(--color-danger);
+}
+
+.job-row--queued progress {
+  --progress-fill: var(--color-warning);
+}
+
+.job-row__progress progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.job-row__progress progress::-webkit-progress-value {
+  background: var(--progress-fill);
+  border-radius: 999px;
+  transition: inline-size 0.4s linear;
+}
+
+.job-row__progress progress::-moz-progress-bar {
+  background: var(--progress-fill);
+  border-radius: 999px;
+}
+
+.job-row__percent {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.job-row__actions {
+  grid-area: actions;
+  justify-self: end;
+}
+
+.job-row__notes {
+  grid-area: notes;
+}
+
+.job-row__notes:empty {
+  margin-block-start: -0.75rem;
+}
+
+.job-row__note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.job-row__note--success {
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.job-row__note--error {
+  color: var(--color-danger);
+}
