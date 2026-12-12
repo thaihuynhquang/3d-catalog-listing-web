@@ -25,7 +25,8 @@ Frontend React + Vite + TanStack Query cho Phiro mock backend, gồm 3 trang:
 
 Backend là bản fork của tôi: [thaihuynhquang/phiro-mock-backend](https://github.com/thaihuynhquang/phiro-mock-backend).
 Nhánh `main` đã có API `GET /api/jobs` ([PR #1](https://github.com/thaihuynhquang/phiro-mock-backend/pull/1)),
-trang Jobs cần API này. Clone hai repo nằm cạnh nhau:
+trang Jobs cần API này. Trang sản phẩm dùng thêm API `GET /api/assets/{asset_id}` (nhánh
+`feat/asset-detail-endpoint`) khi mở bằng link trực tiếp. Clone hai repo nằm cạnh nhau:
 
 ```bash
 git clone https://github.com/thaihuynhquang/phiro-mock-backend.git
@@ -50,9 +51,14 @@ git clone https://github.com/thaihuynhquang/3d-catalog-listing-web.git frontend
 
 4. Dừng API bằng `docker compose down`.
 
-> **Thay đổi ở backend cho frontend này:** thêm API `GET /api/jobs` vào bản fork. API trả về mọi job mà service
-> đang giữ, mới nhất trước, kèm `label` (không bắt buộc) đã gửi lên `POST /api/jobs`. Các API cũ và dữ liệu trả
-> về của chúng không đổi. Chạy test backend: `cd phiro-mock-backend && uv run --group dev pytest`.
+> **Thay đổi ở backend cho frontend này:**
+>
+> - Thêm API `GET /api/jobs` vào bản fork. API trả về mọi job mà service đang giữ, mới nhất trước, kèm `label`
+>   (không bắt buộc) đã gửi lên `POST /api/jobs`.
+> - Thêm API `GET /api/assets/{asset_id}`. API trả về một sản phẩm với các trường giống một item của
+>   `GET /api/assets`, hoặc `404 not_found` nếu ID không tồn tại.
+>
+> Các API cũ và dữ liệu trả về của chúng không đổi. Chạy test backend: `cd phiro-mock-backend && uv run --group dev pytest`.
 
 ## 2. Chạy frontend (môi trường phát triển)
 
@@ -89,7 +95,7 @@ Test không cần backend: MSW giả lập API.
 | Tính toán bố cục lưới (≥ 10 sản phẩm trên desktop) | `src/features/catalog/gridLayout.test.ts` |
 | Catalog: trang đầu, ảnh lazy / ưu tiên, phân trang bằng cursor, tìm kiếm có debounce, trạng thái rỗng và lỗi | `src/features/catalog/CatalogPage.test.tsx` |
 | Tính toán 360°: thứ tự tải dần, frame đã tải gần nhất, kéo xoay, giới hạn zoom / pan | `src/features/product/frameMath.test.ts` |
-| Trang sản phẩm: thông tin, mọi góc qua thanh trượt, 404, nút job bị khóa tới khi backend xác nhận, lỗi | `src/features/product/ProductPage.test.tsx` |
+| Trang sản phẩm: thông tin từ cache Catalog hoặc từ API khi mở link trực tiếp, mọi góc qua thanh trượt, 404, nút job bị khóa tới khi backend xác nhận, lỗi | `src/features/product/ProductPage.test.tsx` |
 | Lưu job: quy tắc gộp, lưu trữ, đánh dấu hết hạn | `src/features/jobs/jobArchive.test.ts` |
 | Trang Jobs: trạng thái, tiến độ, polling, xác nhận hủy, 409, giữ job sau khi backend xóa, badge trên menu | `src/features/jobs/JobsPage.test.tsx` |
 
@@ -144,6 +150,14 @@ Tùy chọn: `WEB_PORT=3000` đổi cổng. `BACKEND_URL=http://host.docker.inte
   pinch, Ctrl/⌘ + cuộn, double-click, và kéo để di chuyển ảnh khi đang zoom. Trên màn hình cảm ứng, vuốt dọc vẫn
   cuộn trang (`touch-action: pan-y`).
 
+### Thông tin sản phẩm
+
+- Tên, bộ sưu tập, trạng thái và ngày thêm lấy từ cache của Catalog (hoặc state của link), nên mở từ Catalog thì
+  hiện ngay mà không cần request.
+- Khi mở bằng link trực tiếp (chưa tải Catalog), trang gọi `GET /api/assets/{asset_id}` một lần và giữ kết quả
+  trong cache. Trong lúc chờ, hoặc nếu request lỗi, trang hiển thị ID sản phẩm thay cho tên; trình xem 360° không
+  phụ thuộc vào request này.
+
 ### Jobs
 
 - **Khởi chạy:** nút bị khóa và hiện "Sending request…" cho tới khi backend trả `202`. Sau đó hiện thông báo
@@ -178,12 +192,8 @@ src/
 
 ## Hạn chế đã biết
 
-- API không có endpoint lấy một sản phẩm. Trang sản phẩm lấy tên, bộ sưu tập và trạng thái từ cache của Catalog.
-  Khi mở bằng link trực tiếp (chưa tải Catalog), trang hiển thị ID sản phẩm thay cho tên.
 - Test backend `tests/test_data.py::test_real_library` mong ảnh 200×200, nhưng thư viện ảnh được cung cấp là
   500×500. Bản fork giờ so kích thước ảnh với `manifest.json` thay vì một kích thước cố định.
-- Pinch zoom, kéo di chuyển ảnh bằng cảm ứng, vuốt để xoay và cuộn trang theo chiều dọc đã được kiểm tra trên Chrome
-  bằng cảm ứng nhiều ngón giả lập (DevTools protocol), chưa thử trên thiết bị cảm ứng thật.
 
 ## Sử dụng AI và mã tái sử dụng
 
