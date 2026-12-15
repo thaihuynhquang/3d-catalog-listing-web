@@ -25,3 +25,7 @@ dist-ssr
 
 # Local env files
 .env
+
+# Understand Anything scratch files
+.ua/.trash-*/
+.ua/tmp/
