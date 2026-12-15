@@ -1,0 +1,715 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/components/StatusBadge.tsx",
+   "type": "file",
+   "name": "StatusBadge.tsx",
+   "filePath": "src/components/StatusBadge.tsx",
+   "summary": "Component hiển thị nhãn trạng thái (Draft, In review, Approved, Archived) của sản phẩm, ánh xạ AssetStatus sang nhãn và CSS class tương ứng.",
+   "tags": [
+    "component",
+    "ui",
+    "status-badge"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/components/StatusBadge.tsx:StatusBadge",
+   "type": "function",
+   "name": "StatusBadge",
+   "filePath": "src/components/StatusBadge.tsx",
+   "lineRange": [
+    10,
+    12
+   ],
+   "summary": "Render thẻ <span> với class badge--<status> và nhãn tiếng Anh tương ứng từ bảng LABELS.",
+   "tags": [
+    "component",
+    "ui",
+    "presentational"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/features/catalog/CatalogGrid.tsx",
+   "type": "file",
+   "name": "CatalogGrid.tsx",
+   "filePath": "src/features/catalog/CatalogGrid.tsx",
+   "summary": "Lưới sản phẩm ảo hóa theo cửa sổ (window virtualization) dùng TanStack Virtual: chia sản phẩm thành hàng theo layout đáp ứng, khôi phục vị trí cuộn theo history và tự động tải trang kế tiếp khi gần cuối danh sách.",
+   "tags": [
+    "component",
+    "virtualization",
+    "infinite-scroll",
+    "catalog"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Dùng useWindowVirtualizer với scrollMargin và initialOffset để kết hợp lưới CSS nhiều cột với ảo hóa theo hàng."
+  },
+  {
+   "id": "function:src/features/catalog/CatalogGrid.tsx:CatalogGrid",
+   "type": "function",
+   "name": "CatalogGrid",
+   "filePath": "src/features/catalog/CatalogGrid.tsx",
+   "lineRange": [
+    22,
+    91
+   ],
+   "summary": "Component lưới ảo hóa: tính số cột qua useGridLayout, ảo hóa các hàng, render ProductCard hoặc skeleton cho hàng loader, gọi onLoadMore khi còn PREFETCH_ROWS hàng cuối và gán độ ưu tiên tải ảnh cho các thẻ đầu.",
+   "tags": [
+    "component",
+    "virtualization",
+    "infinite-scroll",
+    "performance"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/features/catalog/CatalogPage.tsx",
+   "type": "file",
+   "name": "CatalogPage.tsx",
+   "filePath": "src/features/catalog/CatalogPage.tsx",
+   "summary": "Trang danh mục chính: đọc từ khóa tìm kiếm từ URL search params (TanStack Router), truy vấn vô hạn danh sách sản phẩm qua TanStack Query và hiển thị các trạng thái loading, lỗi, rỗng hoặc lưới sản phẩm.",
+   "tags": [
+    "component",
+    "page",
+    "catalog",
+    "data-fetching",
+    "routing"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/features/catalog/CatalogPage.tsx:CatalogPage",
+   "type": "function",
+   "name": "CatalogPage",
+   "filePath": "src/features/catalog/CatalogPage.tsx",
+   "lineRange": [
+    13,
+    101
+   ],
+   "summary": "Page component đồng bộ query với URL, dùng useInfiniteQuery(assetsQueryOptions), cuộn lên đầu khi query đổi và render toolbar tìm kiếm cùng CatalogGrid, thông báo lỗi có nút thử lại hoặc trạng thái rỗng.",
+   "tags": [
+    "component",
+    "page",
+    "data-fetching",
+    "state-management"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/features/catalog/CatalogPage.tsx:CatalogSkeleton",
+   "type": "function",
+   "name": "CatalogSkeleton",
+   "filePath": "src/features/catalog/CatalogPage.tsx",
+   "lineRange": [
+    105,
+    113
+   ],
+   "summary": "Khung skeleton gồm 12 ProductCardSkeleton hiển thị trong lúc tải trang đầu tiên.",
+   "tags": [
+    "component",
+    "skeleton",
+    "loading-state"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/features/catalog/ProductCard.tsx",
+   "type": "file",
+   "name": "ProductCard.tsx",
+   "filePath": "src/features/catalog/ProductCard.tsx",
+   "summary": "Thẻ sản phẩm trong lưới danh mục: ảnh, tên, dự án và trạng thái, liên kết tới trang chi tiết sản phẩm kèm asset trong router state; kèm skeleton placeholder.",
+   "tags": [
+    "component",
+    "ui",
+    "catalog",
+    "accessibility"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Dùng memo() để tránh render lại thẻ trong lưới ảo hóa; fetchPriority và loading tối ưu LCP."
+  },
+  {
+   "id": "function:src/features/catalog/ProductCard.tsx:ProductCard",
+   "type": "function",
+   "name": "ProductCard",
+   "filePath": "src/features/catalog/ProductCard.tsx",
+   "lineRange": [
+    14,
+    40
+   ],
+   "summary": "Component memo hóa render listitem có aria-posinset/setsize, Link tới /products/$productId truyền asset qua state, ảnh với loading/fetchPriority theo priority và StatusBadge.",
+   "tags": [
+    "component",
+    "memoized",
+    "navigation",
+    "performance"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/features/catalog/ProductCard.tsx:ProductCardSkeleton",
+   "type": "function",
+   "name": "ProductCardSkeleton",
+   "filePath": "src/features/catalog/ProductCard.tsx",
+   "lineRange": [
+    42,
+    52
+   ],
+   "summary": "Placeholder skeleton của thẻ sản phẩm, ẩn khỏi trình đọc màn hình.",
+   "tags": [
+    "component",
+    "skeleton",
+    "loading-state"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/features/catalog/SearchBar.tsx",
+   "type": "file",
+   "name": "SearchBar.tsx",
+   "filePath": "src/features/catalog/SearchBar.tsx",
+   "summary": "Thanh tìm kiếm sản phẩm có debounce 300ms, đồng bộ trạng thái nhập liệu cục bộ với query từ URL và gửi ngay khi submit form.",
+   "tags": [
+    "component",
+    "search",
+    "debounce",
+    "form"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/features/catalog/SearchBar.tsx:SearchBar",
+   "type": "function",
+   "name": "SearchBar",
+   "filePath": "src/features/catalog/SearchBar.tsx",
+   "lineRange": [
+    12,
+    57
+   ],
+   "summary": "Component điều khiển ô tìm kiếm: giữ text cục bộ, đồng bộ lại khi prop query đổi (derived state trong render), gọi onQueryChange khi giá trị debounce thay đổi hoặc khi submit.",
+   "tags": [
+    "component",
+    "search",
+    "debounce",
+    "controlled-input"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/features/catalog/api.ts",
+   "type": "file",
+   "name": "api.ts",
+   "filePath": "src/features/catalog/api.ts",
+   "summary": "Lớp API cho danh mục: hàm lấy một trang sản phẩm theo cursor và factory infiniteQueryOptions của TanStack Query cho danh sách có tìm kiếm.",
+   "tags": [
+    "api-client",
+    "data-fetching",
+    "pagination",
+    "service"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/features/catalog/api.ts:fetchAssetPage",
+   "type": "function",
+   "name": "fetchAssetPage",
+   "filePath": "src/features/catalog/api.ts",
+   "lineRange": [
+    13,
+    18
+   ],
+   "summary": "Gọi GET /api/assets với limit=PAGE_SIZE, q và cursor tùy chọn, hỗ trợ AbortSignal.",
+   "tags": [
+    "api-client",
+    "pagination",
+    "http"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/features/catalog/api.ts:assetsQueryOptions",
+   "type": "function",
+   "name": "assetsQueryOptions",
+   "filePath": "src/features/catalog/api.ts",
+   "lineRange": [
+    20,
+    28
+   ],
+   "summary": "Tạo infiniteQueryOptions với queryKey [assets, {query}], phân trang theo next_cursor và giữ dữ liệu cũ (keepPreviousData) khi đổi query.",
+   "tags": [
+    "factory",
+    "data-fetching",
+    "pagination",
+    "query-options"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/features/catalog/useHistoryScrollOffset.ts",
+   "type": "file",
+   "name": "useHistoryScrollOffset.ts",
+   "filePath": "src/features/catalog/useHistoryScrollOffset.ts",
+   "summary": "Hook ghi nhớ vị trí cuộn theo từng entry của history (khóa __TSR_key) để khôi phục khi quay lại trang danh mục.",
+   "tags": [
+    "hook",
+    "scroll-restoration",
+    "routing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/features/catalog/useHistoryScrollOffset.ts:useHistoryScrollOffset",
+   "type": "function",
+   "name": "useHistoryScrollOffset",
+   "filePath": "src/features/catalog/useHistoryScrollOffset.ts",
+   "lineRange": [
+    6,
+    16
+   ],
+   "summary": "Trả về offset cuộn đã lưu cho history entry hiện tại và lưu window.scrollY vào Map module-level khi unmount hoặc đổi key.",
+   "tags": [
+    "hook",
+    "scroll-restoration",
+    "state"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/lib/types.ts",
+   "type": "file",
+   "name": "types.ts",
+   "filePath": "src/lib/types.ts",
+   "summary": "Định nghĩa kiểu dữ liệu dùng chung khớp với API backend: Asset, AssetPage, Frame, ProductFrames, Job cùng các union trạng thái.",
+   "tags": [
+    "type-definition",
+    "data-model",
+    "shared"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/lib/useDebouncedValue.ts",
+   "type": "file",
+   "name": "useDebouncedValue.ts",
+   "filePath": "src/lib/useDebouncedValue.ts",
+   "summary": "Hook generic trả về giá trị được debounce sau một khoảng trễ.",
+   "tags": [
+    "hook",
+    "utility",
+    "debounce"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/lib/useDebouncedValue.ts:useDebouncedValue",
+   "type": "function",
+   "name": "useDebouncedValue",
+   "filePath": "src/lib/useDebouncedValue.ts",
+   "lineRange": [
+    3,
+    12
+   ],
+   "summary": "Hook generic dùng setTimeout trong useEffect để cập nhật giá trị sau delayMs, hủy timer khi giá trị đổi.",
+   "tags": [
+    "hook",
+    "utility",
+    "debounce"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/components/StatusBadge.tsx",
+   "target": "function:src/components/StatusBadge.tsx:StatusBadge",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/components/StatusBadge.tsx",
+   "target": "function:src/components/StatusBadge.tsx:StatusBadge",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/catalog/CatalogGrid.tsx",
+   "target": "function:src/features/catalog/CatalogGrid.tsx:CatalogGrid",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/features/catalog/CatalogGrid.tsx",
+   "target": "function:src/features/catalog/CatalogGrid.tsx:CatalogGrid",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/catalog/CatalogPage.tsx",
+   "target": "function:src/features/catalog/CatalogPage.tsx:CatalogPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/features/catalog/CatalogPage.tsx",
+   "target": "function:src/features/catalog/CatalogPage.tsx:CatalogPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/catalog/CatalogPage.tsx",
+   "target": "function:src/features/catalog/CatalogPage.tsx:CatalogSkeleton",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/features/catalog/ProductCard.tsx",
+   "target": "function:src/features/catalog/ProductCard.tsx:ProductCard",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/features/catalog/ProductCard.tsx",
+   "target": "function:src/features/catalog/ProductCard.tsx:ProductCard",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/catalog/ProductCard.tsx",
+   "target": "function:src/features/catalog/ProductCard.tsx:ProductCardSkeleton",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/features/catalog/ProductCard.tsx",
+   "target": "function:src/features/catalog/ProductCard.tsx:ProductCardSkeleton",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/catalog/SearchBar.tsx",
+   "target": "function:src/features/catalog/SearchBar.tsx:SearchBar",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/features/catalog/SearchBar.tsx",
+   "target": "function:src/features/catalog/SearchBar.tsx:SearchBar",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/catalog/api.ts",
+   "target": "function:src/features/catalog/api.ts:fetchAssetPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/features/catalog/api.ts",
+   "target": "function:src/features/catalog/api.ts:fetchAssetPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/catalog/api.ts",
+   "target": "function:src/features/catalog/api.ts:assetsQueryOptions",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/features/catalog/api.ts",
+   "target": "function:src/features/catalog/api.ts:assetsQueryOptions",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/catalog/useHistoryScrollOffset.ts",
+   "target": "function:src/features/catalog/useHistoryScrollOffset.ts:useHistoryScrollOffset",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/features/catalog/useHistoryScrollOffset.ts",
+   "target": "function:src/features/catalog/useHistoryScrollOffset.ts:useHistoryScrollOffset",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/lib/useDebouncedValue.ts",
+   "target": "function:src/lib/useDebouncedValue.ts:useDebouncedValue",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:src/lib/useDebouncedValue.ts",
+   "target": "function:src/lib/useDebouncedValue.ts:useDebouncedValue",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/components/StatusBadge.tsx",
+   "target": "file:src/lib/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/catalog/CatalogGrid.tsx",
+   "target": "file:src/features/catalog/ProductCard.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/catalog/CatalogGrid.tsx",
+   "target": "file:src/features/catalog/gridLayout.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/catalog/CatalogGrid.tsx",
+   "target": "file:src/features/catalog/useGridLayout.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/catalog/CatalogGrid.tsx",
+   "target": "file:src/features/catalog/useHistoryScrollOffset.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/catalog/CatalogGrid.tsx",
+   "target": "file:src/lib/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/catalog/CatalogPage.tsx",
+   "target": "file:src/features/catalog/CatalogGrid.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/catalog/CatalogPage.tsx",
+   "target": "file:src/features/catalog/ProductCard.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/catalog/CatalogPage.tsx",
+   "target": "file:src/features/catalog/SearchBar.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/catalog/CatalogPage.tsx",
+   "target": "file:src/features/catalog/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/catalog/CatalogPage.tsx",
+   "target": "file:src/features/catalog/catalog.css",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/catalog/CatalogPage.tsx",
+   "target": "file:src/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/catalog/ProductCard.tsx",
+   "target": "file:src/components/StatusBadge.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/catalog/ProductCard.tsx",
+   "target": "file:src/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/catalog/ProductCard.tsx",
+   "target": "file:src/lib/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/catalog/SearchBar.tsx",
+   "target": "file:src/lib/useDebouncedValue.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/catalog/api.ts",
+   "target": "file:src/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/catalog/api.ts",
+   "target": "file:src/lib/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:src/features/catalog/CatalogGrid.tsx:CatalogGrid",
+   "target": "function:src/features/catalog/gridLayout.ts:chunkIntoRows",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/catalog/CatalogGrid.tsx:CatalogGrid",
+   "target": "function:src/features/catalog/useGridLayout.ts:useGridLayout",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/catalog/CatalogGrid.tsx:CatalogGrid",
+   "target": "function:src/features/catalog/useHistoryScrollOffset.ts:useHistoryScrollOffset",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/catalog/CatalogGrid.tsx:CatalogGrid",
+   "target": "function:src/features/catalog/ProductCard.tsx:ProductCard",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/catalog/CatalogGrid.tsx:CatalogGrid",
+   "target": "function:src/features/catalog/ProductCard.tsx:ProductCardSkeleton",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/catalog/CatalogPage.tsx:CatalogPage",
+   "target": "function:src/features/catalog/api.ts:assetsQueryOptions",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/catalog/CatalogPage.tsx:CatalogPage",
+   "target": "function:src/lib/api.ts:errorMessage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/catalog/CatalogPage.tsx:CatalogPage",
+   "target": "function:src/features/catalog/CatalogGrid.tsx:CatalogGrid",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/catalog/CatalogPage.tsx:CatalogPage",
+   "target": "function:src/features/catalog/SearchBar.tsx:SearchBar",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/catalog/CatalogPage.tsx:CatalogPage",
+   "target": "function:src/features/catalog/CatalogPage.tsx:CatalogSkeleton",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/catalog/CatalogPage.tsx:CatalogSkeleton",
+   "target": "function:src/features/catalog/ProductCard.tsx:ProductCardSkeleton",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/catalog/ProductCard.tsx:ProductCard",
+   "target": "function:src/lib/api.ts:resolveUrl",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/catalog/ProductCard.tsx:ProductCard",
+   "target": "function:src/components/StatusBadge.tsx:StatusBadge",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/catalog/SearchBar.tsx:SearchBar",
+   "target": "function:src/lib/useDebouncedValue.ts:useDebouncedValue",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/catalog/api.ts:fetchAssetPage",
+   "target": "function:src/lib/api.ts:apiRequest",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/catalog/api.ts:assetsQueryOptions",
+   "target": "function:src/features/catalog/api.ts:fetchAssetPage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/catalog/CatalogPage.tsx",
+   "target": "file:src/features/catalog/catalog.css",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

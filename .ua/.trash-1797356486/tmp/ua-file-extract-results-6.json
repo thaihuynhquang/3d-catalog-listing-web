@@ -1,0 +1,232 @@
+{
+  "scriptCompleted": true,
+  "analysisStatus": "complete",
+  "failures": [],
+  "filesAnalyzed": 4,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 4,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 4,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/features/catalog/gridLayout.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 33,
+      "nonEmptyLines": 27,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/catalog/gridLayout.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 25,
+      "nonEmptyLines": 22,
+      "functions": [
+        {
+          "name": "computeGridLayout",
+          "startLine": 10,
+          "endLine": 17,
+          "params": [
+            "containerWidth"
+          ]
+        },
+        {
+          "name": "chunkIntoRows",
+          "startLine": 19,
+          "endLine": 25,
+          "params": [
+            "items",
+            "columns"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CARD_INFO_HEIGHT",
+          "line": 1,
+          "isDefault": false
+        },
+        {
+          "name": "computeGridLayout",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "chunkIntoRows",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "computeGridLayout",
+          "callee": "Math.max",
+          "lineNumber": 14
+        },
+        {
+          "caller": "computeGridLayout",
+          "callee": "Math.floor",
+          "lineNumber": 14
+        },
+        {
+          "caller": "computeGridLayout",
+          "callee": "Math.max",
+          "lineNumber": 15
+        },
+        {
+          "caller": "computeGridLayout",
+          "callee": "Math.round",
+          "lineNumber": 16
+        },
+        {
+          "caller": "chunkIntoRows",
+          "callee": "rows.push",
+          "lineNumber": 22
+        },
+        {
+          "caller": "chunkIntoRows",
+          "callee": "items.slice",
+          "lineNumber": 22
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/catalog/useGridLayout.test.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 32,
+      "nonEmptyLines": 26,
+      "functions": [
+        {
+          "name": "Probe",
+          "startLine": 8,
+          "endLine": 13,
+          "params": [
+            "{ onRender }"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Probe",
+          "callee": "useRef",
+          "lineNumber": 9
+        },
+        {
+          "caller": "Probe",
+          "callee": "useGridLayout",
+          "lineNumber": 10
+        },
+        {
+          "caller": "Probe",
+          "callee": "onRender",
+          "lineNumber": 11
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/catalog/useGridLayout.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 38,
+      "nonEmptyLines": 30,
+      "functions": [
+        {
+          "name": "useGridLayout",
+          "startLine": 10,
+          "endLine": 38,
+          "params": [
+            "ref"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "useGridLayout",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useGridLayout",
+          "callee": "useState",
+          "lineNumber": 11
+        },
+        {
+          "caller": "useGridLayout",
+          "callee": "computeGridLayout",
+          "lineNumber": 12
+        },
+        {
+          "caller": "useGridLayout",
+          "callee": "useLayoutEffect",
+          "lineNumber": 15
+        },
+        {
+          "caller": "update",
+          "callee": "element.getBoundingClientRect",
+          "lineNumber": 21
+        },
+        {
+          "caller": "update",
+          "callee": "computeGridLayout",
+          "lineNumber": 22
+        },
+        {
+          "caller": "update",
+          "callee": "setState",
+          "lineNumber": 24
+        },
+        {
+          "caller": "useGridLayout",
+          "callee": "update",
+          "lineNumber": 31
+        },
+        {
+          "caller": "useGridLayout",
+          "callee": "observer.observe",
+          "lineNumber": 33
+        },
+        {
+          "caller": "useGridLayout",
+          "callee": "observer.disconnect",
+          "lineNumber": 34
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

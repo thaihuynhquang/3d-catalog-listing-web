@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-16T00:00:00.000Z",
+  "files": {
+    "src/features/product/ProductPage.tsx": {
+      "overview": "Component trang chi tiết sản phẩm, được render cho route `/products/$productId`. Nó ghép dữ liệu từ hai nguồn: tóm tắt asset (qua `useAssetSummary`) và danh sách frame 360° (qua `framesQueryOptions`), rồi bố cục trình xem `Viewer360`, bảng thông tin sản phẩm và nút `StartJobButton`. Đây là điểm trung tâm của bước 9 trong tour và là nơi nối sang bước 10 (viewer) và bước 11 (job).",
+      "sections": [
+        {
+          "title": "Import và định dạng ngày",
+          "lineRange": [1, 11],
+          "explanation": "File import `useQuery` từ TanStack Query và `Link`, `useParams` từ TanStack Router, cùng các component con của trang. `dateFormat` được tạo một lần ở module scope bằng `Intl.DateTimeFormat('en-GB', { dateStyle: 'long' })`, nên không phải khởi tạo lại formatter ở mỗi lần render.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Lấy tham số và tải dữ liệu",
+          "lineRange": [13, 17],
+          "explanation": "`useParams({ from: '/products/$productId' })` đọc `productId` với kiểu an toàn (type-safe) theo định nghĩa route. Hai nguồn dữ liệu chạy độc lập: `useAssetSummary` trả về asset hoặc `undefined`, còn `useQuery(framesQueryOptions(productId))` tải danh sách frame. `productName` có giá trị dự phòng `Product ${productId}` để trang vẫn hiển thị được khi chưa có asset, ví dụ lúc mở bằng deep link.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Xử lý sản phẩm không tồn tại",
+          "lineRange": [19, 29],
+          "explanation": "Trang chỉ coi là 'không tìm thấy' khi request frame lỗi với `ApiError` có `status === 404`. Kiểm tra `instanceof` giúp phân biệt 404 thật với lỗi mạng hay lỗi server. Trường hợp này trả về thông báo có `role=\"alert\"` và link quay về catalog, thay vì render bố cục trang.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Breadcrumb và khu vực viewer",
+          "lineRange": [31, 59],
+          "explanation": "Breadcrumb dùng `<nav aria-label=\"Breadcrumb\">` và `aria-current=\"page\"` để hỗ trợ trình đọc màn hình. Khu vực viewer có ba trạng thái: có dữ liệu thì render `Viewer360`, lỗi thì hiện thông báo kèm nút 'Try again' gọi `frames.refetch()`, còn lại là spinner với `aria-busy`. `void frames.refetch()` cố ý bỏ qua Promise trả về để không vướng lint về floating promise.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Thông tin sản phẩm và nút job",
+          "lineRange": [61, 102],
+          "explanation": "Danh sách `<dl>` luôn hiện Product ID. Collection, trạng thái (qua `StatusBadge`) và ngày tạo chỉ hiện khi đã có `asset`. Số góc chụp chỉ hiện khi frame đã tải xong. Ngày được bọc trong `<time dateTime=...>` để giữ giá trị máy đọc được. Cuối cùng `StartJobButton` nhận `productId` và `productName` để tạo job export, nối sang bước 11.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "src/features/product/api.ts": {
+      "overview": "Định nghĩa các `queryOptions` của TanStack Query cho tính năng sản phẩm: tóm tắt một asset và danh sách frame 360°. Gom queryKey và queryFn vào một hàm factory giúp mọi nơi (component, hook, prefetch) dùng chung một cấu hình. Được `ProductPage` và `useAssetSummary` dùng ở bước 9.",
+      "sections": [
+        {
+          "title": "Import",
+          "lineRange": [1, 3],
+          "explanation": "File chỉ phụ thuộc vào `queryOptions` của TanStack Query, hàm `apiRequest` dùng chung trong `lib/api` và các kiểu `Asset`, `ProductFrames`. Lớp HTTP vì vậy tách khỏi tính năng.",
+          "tourOrder": 9
+        },
+        {
+          "title": "assetQueryOptions",
+          "lineRange": [5, 11],
+          "explanation": "Trả về cấu hình query với key `['asset', productId] as const`. `as const` giữ key ở dạng tuple literal để type inference chính xác. `queryFn` truyền `signal` vào `apiRequest`, nên request bị huỷ khi query không còn cần. `encodeURIComponent` chống ký tự đặc biệt làm hỏng URL. `staleTime: Infinity` nghĩa là dữ liệu asset coi như không bao giờ cũ trong phiên làm việc.",
+          "tourOrder": 9
+        },
+        {
+          "title": "framesQueryOptions",
+          "lineRange": [13, 19],
+          "explanation": "Cùng khuôn mẫu với `assetQueryOptions` nhưng gọi `/api/products/:id/frames` và trả về `ProductFrames`. `staleTime: Infinity` hợp lý vì danh sách frame của một sản phẩm gần như bất biến, nên tránh được refetch khi quay lại trang.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "src/features/product/useAssetSummary.ts": {
+      "overview": "Hook trả về tóm tắt asset cho trang sản phẩm theo chiến lược 'dùng dữ liệu sẵn có trước'. Thứ tự ưu tiên là router state (do `ProductCard` truyền khi điều hướng), rồi cache của danh sách catalog dạng infinite query. Chỉ khi cả hai đều không có (ví dụ deep link) thì mới gọi API. Đây là chi tiết chính của bước 9 về cách tránh request thừa.",
+      "sections": [
+        {
+          "title": "Type guard isAsset",
+          "lineRange": [1, 8],
+          "explanation": "Router state có kiểu `unknown` khi chạy thực tế, vì người dùng có thể reload hoặc state có thể đến từ lần điều hướng khác. `isAsset` là type guard kiểm tra giá trị là object và có `id` trùng `productId`. Nhờ đó không dùng nhầm asset của sản phẩm khác.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Tìm asset trong state và cache",
+          "lineRange": [10, 23],
+          "explanation": "`useLocation({ select })` chỉ lấy `location.state.asset`, nên component chỉ re-render khi phần này đổi. Nếu state không hợp lệ, hook duyệt mọi query có key bắt đầu bằng `['assets']` qua `getQueriesData`. Mỗi query là `InfiniteData<AssetPage>`, nên hook tìm trong từng page. Lưu ý đây là đọc cache một lần mỗi lần render, không subscribe vào cache.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Hook công khai useAssetSummary",
+          "lineRange": [25, 29],
+          "explanation": "Hook gọi `useQuery` vô điều kiện để tuân thủ rules of hooks, nhưng đặt `enabled: cached === undefined`. Vì vậy request mạng chỉ chạy khi không tìm thấy trong cache. Kết quả trả về `cached ?? fetched.data`, ưu tiên dữ liệu có sẵn.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "src/components/StatusBadge.tsx": {
+      "overview": "Component trình bày nhỏ, ánh xạ `AssetStatus` thành nhãn tiếng Anh và class CSS tương ứng. Nó được dùng trên trang sản phẩm (bước 9) và các nơi hiển thị trạng thái asset khác.",
+      "sections": [
+        {
+          "title": "Bảng nhãn trạng thái",
+          "lineRange": [1, 8],
+          "explanation": "`LABELS` có kiểu `Record<AssetStatus, string>`. Vì vậy TypeScript báo lỗi nếu thêm trạng thái mới vào `AssetStatus` mà quên khai báo nhãn. Đây là cách đảm bảo tính đầy đủ (exhaustiveness) lúc biên dịch mà không cần `switch`.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Component StatusBadge",
+          "lineRange": [10, 12],
+          "explanation": "Render một `<span>` với class BEM `badge badge--${status}`, nên mỗi trạng thái có màu riêng trong CSS. Component thuần trình bày, không có state hay side effect.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "src/features/product/Viewer360.tsx": {
+      "overview": "Trình xem 360° vẽ frame hiện tại lên `<canvas>` từ các `ImageBitmap` do `useFrameBitmaps` cung cấp. Nó hỗ trợ kéo để xoay, tự quay, zoom (pinch, Ctrl/Cmd + cuộn, double-click, nút) và pan khi đã zoom. Mọi phép tính (wrap index, frame gần nhất đã tải, giới hạn zoom/pan) được ủy cho `frameMath.ts`, nên component chủ yếu lo state và sự kiện. Đây là file chính của bước 10.",
+      "sections": [
+        {
+          "title": "Hằng số và hàm trợ giúp",
+          "lineRange": [1, 34],
+          "explanation": "Các hằng số điều chỉnh trải nghiệm: `MAX_BITMAP_SIZE` giới hạn độ phân giải bitmap, `DRAG_TURNS_PER_WIDTH = 0.8` nghĩa là kéo hết chiều rộng stage thì xoay 0.8 vòng, `SPIN_FRAME_MS` là nhịp tự quay. `initialBitmapSize` tính kích thước theo `devicePixelRatio` để canvas sắc nét trên màn hình retina. `zoomView` gói việc clamp zoom và pan lại với nhau, để pan luôn hợp lệ với mức zoom mới.",
+          "tourOrder": 10
+        },
+        {
+          "title": "State, ref và giá trị dẫn xuất",
+          "lineRange": [36, 54],
+          "explanation": "`useState(initialBitmapSize)` dùng lazy initializer nên chỉ đo cửa sổ một lần. State cử chỉ (`pointers`, `gesture`) nằm trong `useRef` vì thay đổi liên tục khi kéo và không cần gây re-render. `displayIndex` dùng `nearestLoadedIndex`: nếu frame mục tiêu chưa tải thì hiện frame gần nhất đã có, nhờ vậy xoay được ngay khi mới tải một phần.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Vẽ canvas và tự quay",
+          "lineRange": [56, 76],
+          "explanation": "`useLayoutEffect` vẽ bitmap ngay sau khi DOM cập nhật và trước khi trình duyệt paint, để tránh nháy hình giữa các frame. Effect tự quay dùng vòng `requestAnimationFrame` và chỉ tăng index khi đã qua `SPIN_FRAME_MS`, nên tốc độ quay không phụ thuộc tần số màn hình. `setIndex` dạng hàm tránh closure cũ, và cleanup huỷ handle khi dừng quay.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Zoom bằng nút và bánh xe",
+          "lineRange": [78, 96],
+          "explanation": "`applyZoom` đọc kích thước stage lúc gọi rồi cập nhật view qua `zoomView`. Listener `wheel` được gắn thủ công với `{ passive: false }`, vì React gắn wheel ở chế độ passive nên không thể `preventDefault()`. Chỉ khi giữ Ctrl/Cmd mới zoom (trackpad pinch cũng phát `ctrlKey`), còn cuộn thường vẫn cuộn trang. `Math.exp(-deltaY / 200)` cho zoom mượt theo hệ số nhân.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Xử lý cử chỉ con trỏ",
+          "lineRange": [98, 151],
+          "explanation": "`startGesture` chụp lại trạng thái ban đầu (index, pan, zoom, khoảng cách pinch), và được gọi lại mỗi khi số ngón tay thay đổi, nên chuyển giữa pinch và kéo không bị giật. `onPointerMove` chọn một trong ba chế độ: hai con trỏ thì pinch zoom, đã zoom thì pan, còn lại thì xoay qua `indexAfterDrag`. `setPointerCapture` giúp tiếp tục nhận sự kiện khi con trỏ ra ngoài stage. `onPointerEnd` xử lý cả `pointerup` lẫn `pointercancel`.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Stage, canvas và ảnh hi-res",
+          "lineRange": [153, 206],
+          "explanation": "Zoom/pan được áp dụng bằng CSS `transform` thay vì vẽ lại canvas, nên rẻ và chạy trên GPU. Khi zoom, một `<img>` độ phân giải gốc được chồng lên với cùng transform, để ảnh vẫn nét dù bitmap đã thu nhỏ. Canvas có `role=\"img\"` và `aria-label` chứa góc xoay hiện tại. Thanh `<progress>` và cảnh báo frame lỗi chỉ hiện khi cần.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Điều khiển và hướng dẫn",
+          "lineRange": [208, 254],
+          "explanation": "Slider `type=\"range\"` cho phép chọn mọi góc và dùng được bằng phím mũi tên. `aria-valuetext` đọc ra số độ thay vì chỉ số index. Nút Auto-rotate dùng `aria-pressed` để biểu thị trạng thái bật/tắt. Mức zoom hiển thị trong `<output aria-live=\"polite\">`. `figcaption` được liên kết với stage qua `aria-describedby` để mô tả cách thao tác.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "src/features/product/useFrameBitmaps.ts": {
+      "overview": "Hook tải toàn bộ frame của sản phẩm thành `ImageBitmap` đã thu nhỏ, với 4 worker chạy song song theo thứ tự `progressiveLoadOrder`. Cập nhật state được gom lại qua `requestAnimationFrame`, nên tối đa một lần render mỗi khung hình. Hook xử lý huỷ và giải phóng bộ nhớ bitmap khi đổi sản phẩm hoặc unmount. Đây là nền tải dữ liệu của `Viewer360` ở bước 10.",
+      "sections": [
+        {
+          "title": "Kiểu dữ liệu và loadBitmap",
+          "lineRange": [1, 19],
+          "explanation": "`loadBitmap` fetch ảnh với `AbortSignal`, đặt `priority: 'high'` cho frame đầu tiên. Cần ép kiểu `as RequestInit` vì kiểu DOM có thể chưa khai báo `priority`. `createImageBitmap` với `resizeWidth/resizeHeight` giải mã và thu nhỏ ảnh ngoài luồng render. Nhờ vậy `drawImage` sau đó rất nhanh. Response không `ok` thì ném lỗi để worker đánh dấu `failed`.",
+          "tourOrder": 10
+        },
+        {
+          "title": "State gắn với nguồn frame",
+          "lineRange": [21, 26],
+          "explanation": "`LoadState` lưu thêm `source`, tức mảng `frames` mà state này thuộc về. Đây là kỹ thuật tránh hiển thị bitmap của sản phẩm cũ trong lần render đầu sau khi `frames` đổi, mà không cần reset state đồng bộ trong effect.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Gom cập nhật bằng requestAnimationFrame",
+          "lineRange": [28, 44],
+          "explanation": "Effect tạo `AbortController`, mảng bitmap cục bộ và hàng đợi theo thứ tự tiến dần. `publish` chỉ lên lịch một callback rAF nếu chưa có callback nào chờ. Nhiều frame tải xong trong cùng khung hình vì vậy chỉ gây một `setState`. Mảng được sao chép `[...bitmaps]` để React nhận ra thay đổi tham chiếu.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Worker pool và cleanup",
+          "lineRange": [46, 74],
+          "explanation": "Mỗi worker lấy phần tử từ hàng đợi dùng chung bằng `queue.shift()` cho tới khi hết. Khởi chạy `CONCURRENCY` worker vì thế tạo ra giới hạn đồng thời đơn giản mà không cần thư viện. Nếu đã abort sau khi tải xong, bitmap được `close()` ngay để không rò bộ nhớ. Cleanup huỷ request, huỷ rAF đang chờ và đóng mọi bitmap. Dòng cuối trả về `EMPTY` khi state không thuộc `frames` hiện tại.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "src/features/product/frameMath.ts": {
+      "overview": "Tập hợp hàm thuần (pure function) cho toán học của trình xem 360°: wrap index vòng tròn, thứ tự tải tiến dần, tìm frame gần nhất đã tải, tính frame sau khi kéo và giới hạn zoom/pan. Vì không phụ thuộc React hay DOM, các hàm này được unit test trực tiếp trong `frameMath.test.ts`. Đây là ví dụ chính của bước 10 về việc tách logic khỏi component.",
+      "sections": [
+        {
+          "title": "wrapIndex",
+          "lineRange": [1, 3],
+          "explanation": "Toán tử `%` trong JavaScript giữ dấu của số bị chia, nên `-1 % 36` là `-1`. Công thức `((index % count) + count) % count` luôn đưa kết quả về `[0, count)`, kể cả với số âm. Đây là nền tảng cho việc xoay vòng qua mốc 0°/360°.",
+          "tourOrder": 10
+        },
+        {
+          "title": "progressiveLoadOrder",
+          "lineRange": [5, 18],
+          "explanation": "Hàm sinh thứ tự tải bằng cách chia đôi bước nhảy liên tục: `count`, `count/2`, `count/4`... cho tới 1. `Set` loại các index đã thêm. Kết quả là các góc rải đều được tải trước (0, 18, 9, 27 với 36 frame), nên người dùng xoay thô được sớm rồi chi tiết dần. Điều kiện `step === 1` thì `break` tránh vòng lặp vô hạn vì `Math.floor(1/2)` bằng 0.",
+          "tourOrder": 10
+        },
+        {
+          "title": "nearestLoadedIndex",
+          "lineRange": [20, 28],
+          "explanation": "Hàm tìm ra hai phía từ `target` với khoảng cách tăng dần, tối đa nửa vòng. Nhờ `wrapIndex`, việc tìm kiếm vượt qua mốc 0 một cách tự nhiên. Hàm nhận predicate `isLoaded` thay vì mảng bitmap, nên dễ test và không gắn với kiểu dữ liệu cụ thể. Trả về `-1` khi chưa có frame nào.",
+          "tourOrder": 10
+        },
+        {
+          "title": "indexAfterDrag",
+          "lineRange": [30, 32],
+          "explanation": "Đổi độ dời ngang (pixel) thành số frame bằng `Math.round(deltaX / pixelsPerFrame)`, rồi trừ vào index ban đầu. Dấu trừ làm cho kéo sang trái sẽ tăng index, tạo cảm giác như đang xoay vật thể. Tính từ `startIndex` của cử chỉ thay vì cộng dồn từng bước, nên không bị sai số tích luỹ.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Giới hạn zoom và pan",
+          "lineRange": [34, 45],
+          "explanation": "`clampZoom` giữ zoom trong `[MIN_ZOOM, MAX_ZOOM]` = `[1, 4]`. `clampPan` tính giới hạn `((zoom - 1) * size) / 2`, tức phần ảnh dư ra mỗi bên khi phóng to. Nhờ vậy ảnh luôn phủ kín stage và không lộ khoảng trống. Ở zoom 1, giới hạn bằng 0 nên pan luôn về gốc.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "src/features/product/frameMath.test.ts": {
+      "overview": "Unit test cho các hàm thuần trong `frameMath.ts`. Mỗi khối `describe` kiểm tra một hàm với các trường hợp biên như số âm, vượt mốc 0°/350° hay không có frame nào. Các test chạy nhanh vì không cần render DOM, minh hoạ lợi ích của việc tách logic ở bước 10.",
+      "sections": [
+        {
+          "title": "wrapIndex và thứ tự tải",
+          "lineRange": [1, 21],
+          "explanation": "Test `wrapIndex` với `-1`, đúng `count` và lớn hơn hai vòng. Test `progressiveLoadOrder` xác nhận bốn góc đầu là `[0, 18, 9, 27]`. Test cũng kiểm tra mọi frame xuất hiện đúng một lần, bằng cả độ dài mảng lẫn kích thước `Set`. Các hàm `describe`/`it`/`expect` được dùng mà không import, nên test runner cung cấp chúng dưới dạng global.",
+          "tourOrder": 10
+        },
+        {
+          "title": "nearestLoadedIndex",
+          "lineRange": [23, 37],
+          "explanation": "Ba tình huống được bao phủ: frame mục tiêu đã tải, phải tìm frame gần nhất (kể cả vượt qua mốc 0 khi `target = 34` thì trả về `0`), và không có gì được tải thì trả `-1`. Predicate được truyền dưới dạng closure trên một `Set`, cho thấy lợi ích của thiết kế nhận hàm thay vì mảng.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Kéo, zoom và pan",
+          "lineRange": [39, 57],
+          "explanation": "`indexAfterDrag` được kiểm tra theo cả hai hướng và với độ dời nhỏ hơn nửa frame (giữ nguyên index nhờ làm tròn). Test zoom xác nhận giới hạn 1x–4x. Test pan xác nhận ảnh phóng to vẫn phủ kín stage, và ở zoom 1 thì pan bị ép về `{ x: 0, y: 0 }`.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "src/features/product/StartJobButton.tsx": {
+      "overview": "Khối giao diện trên trang sản phẩm để tạo job export render 360°. Nó dùng `useMutation` gọi `createJob`, sau đó ghi job vào `jobArchive` phía client và invalidate query danh sách job. Đây là điểm khởi đầu của bước 11, nối trang sản phẩm với tính năng quản lý job.",
+      "sections": [
+        {
+          "title": "Import và props",
+          "lineRange": [1, 10],
+          "explanation": "Component phụ thuộc vào `createJob` và `jobsQueryKey` từ `jobs/api`, cùng `recordJobs` từ `jobArchive`. Như vậy tính năng product gọi sang tính năng jobs qua API công khai của module đó. Props chỉ gồm `productId` và `productName`.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Mutation tạo job",
+          "lineRange": [12, 21],
+          "explanation": "Nhãn job được tạo từ tên sản phẩm. Khi thành công, `onSuccess` ghi ngay một bản ghi `queued` với `progress: 0` và `productId` vào archive. Trang Jobs nhờ vậy thấy job mới tức thì và biết job thuộc sản phẩm nào, vì server không lưu `productId`. `invalidateQueries` khiến danh sách job được tải lại khi đang được quan sát.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Giao diện và trạng thái",
+          "lineRange": [23, 51],
+          "explanation": "Nút bị vô hiệu hoá khi `isPending` để tránh gửi trùng, và hiện spinner kèm 'Sending request…'. Kết quả thành công nằm trong vùng `role=\"status\"`, có sẵn trong DOM, để trình đọc màn hình thông báo khi nội dung đổi. Kết quả còn kèm link sang `/jobs`. Lỗi được hiển thị với `role=\"alert\"` và thông điệp từ `errorMessage`.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "src/features/jobs/api.ts": {
+      "overview": "Lớp API của tính năng jobs: tạo job, huỷ job và cấu hình query danh sách job. Điểm đáng chú ý là mỗi lần tải danh sách job, kết quả cũng được đồng bộ vào `jobArchive` ở localStorage. Job server đã xoá được đánh dấu hết hạn thay vì biến mất khỏi lịch sử. File này là cầu nối giữa server và kho lưu trữ phía client ở bước 11.",
+      "sections": [
+        {
+          "title": "Tạo và huỷ job",
+          "lineRange": [1, 17],
+          "explanation": "`createJob` gửi POST với nhãn bị cắt ở `MAX_LABEL_LENGTH = 100` ký tự, để khớp giới hạn phía server và tránh lỗi validate. `cancelJob` gọi endpoint `/cancel` và trả về `Job` đã cập nhật. `encodeURIComponent` bảo vệ đường dẫn khỏi ký tự đặc biệt.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Tải và lưu trữ danh sách job",
+          "lineRange": [19, 26],
+          "explanation": "`jobsQueryKey` được export để nơi khác (như `StartJobButton`) invalidate đúng key. `fetchAndArchiveJobs` ghi mọi job từ server vào archive với `expired: false`. Sau đó nó gọi `markMissingAsExpired` với tập id hiện có, để đánh dấu các job đã biến mất phía server. Đây là side effect có chủ đích bên trong `queryFn`.",
+          "tourOrder": 11
+        },
+        {
+          "title": "jobsQueryOptions",
+          "lineRange": [28, 34],
+          "explanation": "`staleTime: 0` khác với các query sản phẩm (`Infinity`), vì trạng thái job thay đổi liên tục và cần được làm mới mỗi khi quan sát lại. `signal` được truyền xuống để huỷ request khi không còn cần.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "src/features/jobs/jobArchive.ts": {
+      "overview": "Kho lưu trữ job phía client dựa trên localStorage, có cache trong bộ nhớ và tích hợp React qua `useSyncExternalStore`. Kho giới hạn 200 job mới nhất, hợp nhất cập nhật theo kiểu đơn điệu (tiến độ không giảm, job đã kết thúc không quay lại trạng thái hoạt động) và đồng bộ giữa các tab qua sự kiện `storage`. Đây là thành phần cốt lõi của bước 11.",
+      "sections": [
+        {
+          "title": "Hằng số và kiểu dữ liệu",
+          "lineRange": [1, 16],
+          "explanation": "`STORAGE_KEY` có hậu tố `v1` để có thể đổi định dạng sau này mà không đọc nhầm dữ liệu cũ. `ArchivedJob` mở rộng `Job` với `productId`, `expired` và `recordedAt`. `JobUpdate` là partial nhưng bắt buộc có `job_id`. `listeners` và `cache` là state cấp module, nên mọi component dùng chung một kho.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Đọc và ghi localStorage",
+          "lineRange": [18, 40],
+          "explanation": "`read` trả cache nếu có, nếu không thì parse localStorage. Lỗi parse dẫn về `{}` để dữ liệu hỏng không làm sập app. `cache` ổn định về tham chiếu, điều mà `useSyncExternalStore` yêu cầu. `write` sắp xếp theo `created_at` giảm dần, giữ `MAX_JOBS` job, ghi xuống storage và báo cho listeners. Lỗi ghi (bộ nhớ đầy hoặc bị chặn) được bỏ qua có chủ đích và vẫn giữ bản trong bộ nhớ.",
+          "tourOrder": 11
+        },
+        {
+          "title": "mergeJob: hợp nhất đơn điệu",
+          "lineRange": [42, 55],
+          "explanation": "Job mới được điền giá trị mặc định rồi ghi đè bằng `incoming`. Nếu job cũ đã kết thúc mà bản cập nhật lại mang trạng thái hoạt động (dữ liệu trễ), bản cập nhật bị bỏ qua. `label` và `productId` được giữ lại nếu bản cập nhật không có. `recordedAt` giữ giá trị gốc, và `progress` lấy `Math.max` nên tiến độ không bao giờ lùi. Tham số `now` mặc định giúp test kiểm soát thời gian.",
+          "tourOrder": 11
+        },
+        {
+          "title": "recordJobs và markMissingAsExpired",
+          "lineRange": [57, 80],
+          "explanation": "`recordJobs` chỉ gọi `write` khi có ít nhất một job thực sự thay đổi, so sánh bằng `JSON.stringify`. Điều này tránh thông báo listener và re-render thừa. `markMissingAsExpired` đánh dấu hết hạn những job không còn trên server. Riêng job đang hoạt động được ân hạn `ACTIVE_JOB_GRACE_MS` (2 phút) kể từ lúc ghi nhận, để không đánh dấu nhầm job vừa tạo mà server chưa liệt kê.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Subscribe và hook React",
+          "lineRange": [82, 102],
+          "explanation": "`subscribe` đăng ký listener nội bộ và lắng nghe sự kiện `storage`. Sự kiện này chỉ bắn ở các tab khác, nên đây là cách đồng bộ giữa tab: xoá `cache` rồi báo listener để đọc lại. `useJobArchive` dùng `useSyncExternalStore(subscribe, read, read)`, với `read` cũng là snapshot phía server. `resetJobArchiveForTests` xoá cache module để các test độc lập với nhau.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "src/features/jobs/jobStatus.ts": {
+      "overview": "Module nhỏ định nghĩa ngữ nghĩa trạng thái job: trạng thái nào là đang hoạt động và nhãn hiển thị cho từng trạng thái. Nó được `jobArchive` dùng để hợp nhất cập nhật và được giao diện danh sách job dùng để hiển thị (bước 11).",
+      "sections": [
+        {
+          "title": "Trạng thái hoạt động",
+          "lineRange": [1, 7],
+          "explanation": "`ACTIVE_STATUSES` là `ReadonlySet` gồm `queued` và `running`. `isActive` nhận `Pick<Job, 'status'>` thay vì cả `Job`, nên gọi được với object chỉ có `status`. `jobArchive.mergeJob` tận dụng điều này với `{ status: incoming.status }`.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Nhãn hiển thị",
+          "lineRange": [9, 15],
+          "explanation": "`STATUS_LABELS` có kiểu `Record<JobStatus, string>`, nên TypeScript bắt buộc có nhãn cho mọi trạng thái. Đây là cùng kỹ thuật exhaustiveness như `StatusBadge`. Nhãn tách khỏi giá trị API để có thể đổi chữ hiển thị mà không ảnh hưởng logic.",
+          "tourOrder": 11
+        }
+      ]
+    }
+  }
+}

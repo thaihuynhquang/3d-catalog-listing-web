@@ -1,0 +1,996 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/features/jobs/JobRow.tsx",
+   "type": "file",
+   "name": "JobRow.tsx",
+   "filePath": "src/features/jobs/JobRow.tsx",
+   "summary": "Component hiển thị một dòng job trong danh sách: tiêu đề liên kết tới sản phẩm, trạng thái, thanh tiến độ và nút hủy job đang chạy với thông báo lỗi theo mã HTTP.",
+   "tags": [
+    "component",
+    "jobs",
+    "mutation",
+    "accessibility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/features/jobs/JobRow.tsx:JobRow",
+   "type": "function",
+   "name": "JobRow",
+   "filePath": "src/features/jobs/JobRow.tsx",
+   "lineRange": [
+    17,
+    84
+   ],
+   "summary": "Render một job đã lưu trữ, dùng useMutation để gọi cancelJob, ghi snapshot vào archive và invalidate query danh sách job; hiển thị ghi chú cho trạng thái hủy, lỗi và job đã hết hạn.",
+   "tags": [
+    "component",
+    "mutation",
+    "jobs"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/features/jobs/JobsPage.tsx",
+   "type": "file",
+   "name": "JobsPage.tsx",
+   "filePath": "src/features/jobs/JobsPage.tsx",
+   "summary": "Trang Jobs liệt kê toàn bộ job export với polling 1.5s, trạng thái rỗng/đang tải/lỗi và vùng live-region thông báo thay đổi trạng thái cho screen reader.",
+   "tags": [
+    "component",
+    "page",
+    "jobs",
+    "polling",
+    "accessibility"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/features/jobs/JobsPage.tsx:JobsPage",
+   "type": "function",
+   "name": "JobsPage",
+   "filePath": "src/features/jobs/JobsPage.tsx",
+   "lineRange": [
+    11,
+    63
+   ],
+   "summary": "Component trang Jobs: lấy danh sách job qua useJobs, hiển thị tóm tắt số job đang hoạt động, chỉ báo đồng bộ, thông báo lỗi và danh sách JobRow.",
+   "tags": [
+    "component",
+    "page",
+    "jobs"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/features/jobs/JobsPage.tsx:useStatusAnnouncements",
+   "type": "function",
+   "name": "useStatusAnnouncements",
+   "filePath": "src/features/jobs/JobsPage.tsx",
+   "lineRange": [
+    65,
+    79
+   ],
+   "summary": "Hook nội bộ so sánh trạng thái job giữa các lần render bằng useRef để tạo câu thông báo khi một job đổi trạng thái.",
+   "tags": [
+    "hook",
+    "accessibility",
+    "state-diff"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/features/jobs/api.ts",
+   "type": "file",
+   "name": "api.ts",
+   "filePath": "src/features/jobs/api.ts",
+   "summary": "Lớp API cho tính năng jobs: tạo và hủy job, định nghĩa query key và queryOptions để tải danh sách job đồng thời đồng bộ vào archive cục bộ.",
+   "tags": [
+    "api-client",
+    "service",
+    "jobs",
+    "tanstack-query"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/features/jobs/api.ts:createJob",
+   "type": "function",
+   "name": "createJob",
+   "filePath": "src/features/jobs/api.ts",
+   "lineRange": [
+    8,
+    13
+   ],
+   "summary": "Gửi POST /api/jobs với nhãn được cắt tối đa MAX_LABEL_LENGTH ký tự, trả về job_id mới.",
+   "tags": [
+    "api-client",
+    "jobs"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/features/jobs/api.ts:cancelJob",
+   "type": "function",
+   "name": "cancelJob",
+   "filePath": "src/features/jobs/api.ts",
+   "lineRange": [
+    15,
+    17
+   ],
+   "summary": "Gửi POST /api/jobs/{id}/cancel với id đã encode và trả về snapshot Job.",
+   "tags": [
+    "api-client",
+    "jobs"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/features/jobs/api.ts:jobsQueryOptions",
+   "type": "function",
+   "name": "jobsQueryOptions",
+   "filePath": "src/features/jobs/api.ts",
+   "lineRange": [
+    28,
+    34
+   ],
+   "summary": "Tạo queryOptions với staleTime 0, queryFn tải danh sách job rồi ghi vào archive và đánh dấu các job bị thiếu là expired.",
+   "tags": [
+    "tanstack-query",
+    "factory",
+    "jobs"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/features/jobs/jobArchive.test.ts",
+   "type": "file",
+   "name": "jobArchive.test.ts",
+   "filePath": "src/features/jobs/jobArchive.test.ts",
+   "summary": "Unit test cho jobArchive: kiểm tra mergeJob không giảm tiến độ và giữ nhãn/sản phẩm, cùng hành vi recordJobs và markMissingAsExpired trên localStorage.",
+   "tags": [
+    "test",
+    "unit-test",
+    "jobs",
+    "persistence"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/features/jobs/jobArchive.ts",
+   "type": "file",
+   "name": "jobArchive.ts",
+   "filePath": "src/features/jobs/jobArchive.ts",
+   "summary": "Kho lưu trữ job phía client dựa trên localStorage với cache trong bộ nhớ, giới hạn 200 job, hợp nhất cập nhật đơn điệu và đồng bộ giữa các tab qua storage event; cung cấp hook useJobArchive.",
+   "tags": [
+    "store",
+    "persistence",
+    "hook",
+    "jobs",
+    "state-management"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Dùng useSyncExternalStore của React để nối một store ngoài (localStorage + listeners) vào cây component mà không cần context."
+  },
+  {
+   "id": "function:src/features/jobs/jobArchive.ts:read",
+   "type": "function",
+   "name": "read",
+   "filePath": "src/features/jobs/jobArchive.ts",
+   "lineRange": [
+    18,
+    27
+   ],
+   "summary": "Đọc archive từ cache hoặc parse từ localStorage, fallback về object rỗng khi dữ liệu lỗi.",
+   "tags": [
+    "persistence",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/features/jobs/jobArchive.ts:write",
+   "type": "function",
+   "name": "write",
+   "filePath": "src/features/jobs/jobArchive.ts",
+   "lineRange": [
+    29,
+    40
+   ],
+   "summary": "Sắp xếp job mới nhất trước, cắt còn MAX_JOBS, cập nhật cache, ghi localStorage (bỏ qua lỗi quota) và thông báo listener.",
+   "tags": [
+    "persistence",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/features/jobs/jobArchive.ts:mergeJob",
+   "type": "function",
+   "name": "mergeJob",
+   "filePath": "src/features/jobs/jobArchive.ts",
+   "lineRange": [
+    42,
+    55
+   ],
+   "summary": "Hợp nhất cập nhật vào job đã lưu: tạo mặc định khi chưa có, bỏ qua cập nhật làm job đã kết thúc quay lại trạng thái hoạt động, giữ nhãn/productId và không giảm progress.",
+   "tags": [
+    "merge",
+    "validation",
+    "jobs"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/features/jobs/jobArchive.ts:recordJobs",
+   "type": "function",
+   "name": "recordJobs",
+   "filePath": "src/features/jobs/jobArchive.ts",
+   "lineRange": [
+    57,
+    70
+   ],
+   "summary": "Áp dụng danh sách cập nhật qua mergeJob và chỉ ghi lại archive khi có thay đổi thực sự.",
+   "tags": [
+    "persistence",
+    "jobs"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/features/jobs/jobArchive.ts:markMissingAsExpired",
+   "type": "function",
+   "name": "markMissingAsExpired",
+   "filePath": "src/features/jobs/jobArchive.ts",
+   "lineRange": [
+    72,
+    80
+   ],
+   "summary": "Đánh dấu expired cho các job không còn trên server, trừ job đang hoạt động còn trong thời gian ân hạn 2 phút.",
+   "tags": [
+    "jobs",
+    "reconciliation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/features/jobs/jobArchive.ts:subscribe",
+   "type": "function",
+   "name": "subscribe",
+   "filePath": "src/features/jobs/jobArchive.ts",
+   "lineRange": [
+    82,
+    94
+   ],
+   "summary": "Đăng ký listener và lắng nghe storage event để vô hiệu cache khi tab khác thay đổi archive.",
+   "tags": [
+    "event-handler",
+    "cross-tab-sync"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/features/jobs/jobArchive.ts:useJobArchive",
+   "type": "function",
+   "name": "useJobArchive",
+   "filePath": "src/features/jobs/jobArchive.ts",
+   "lineRange": [
+    96,
+    98
+   ],
+   "summary": "Hook trả về archive hiện tại thông qua useSyncExternalStore.",
+   "tags": [
+    "hook",
+    "state-management"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/features/jobs/jobArchive.ts:resetJobArchiveForTests",
+   "type": "function",
+   "name": "resetJobArchiveForTests",
+   "filePath": "src/features/jobs/jobArchive.ts",
+   "lineRange": [
+    100,
+    102
+   ],
+   "summary": "Xóa cache trong bộ nhớ để cô lập trạng thái giữa các test.",
+   "tags": [
+    "test-helper",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/features/jobs/jobStatus.ts",
+   "type": "file",
+   "name": "jobStatus.ts",
+   "filePath": "src/features/jobs/jobStatus.ts",
+   "summary": "Định nghĩa tập trạng thái đang hoạt động (queued, running) và nhãn hiển thị cho từng JobStatus.",
+   "tags": [
+    "utility",
+    "constants",
+    "jobs"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/features/jobs/jobStatus.ts:isActive",
+   "type": "function",
+   "name": "isActive",
+   "filePath": "src/features/jobs/jobStatus.ts",
+   "lineRange": [
+    5,
+    7
+   ],
+   "summary": "Kiểm tra job có ở trạng thái queued hoặc running hay không.",
+   "tags": [
+    "utility",
+    "predicate"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/features/jobs/useJobs.ts",
+   "type": "file",
+   "name": "useJobs.ts",
+   "filePath": "src/features/jobs/useJobs.ts",
+   "summary": "Hook kết hợp archive cục bộ với query server: sắp xếp job, đếm job đang theo dõi và chỉ polling khi còn job hoạt động.",
+   "tags": [
+    "hook",
+    "jobs",
+    "polling",
+    "tanstack-query"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/features/jobs/useJobs.ts:useJobs",
+   "type": "function",
+   "name": "useJobs",
+   "filePath": "src/features/jobs/useJobs.ts",
+   "lineRange": [
+    7,
+    19
+   ],
+   "summary": "Trả về danh sách job đã sắp xếp, số job đang theo dõi và query với refetchInterval bật chỉ khi có job hoạt động.",
+   "tags": [
+    "hook",
+    "polling",
+    "jobs"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/features/jobs/useJobs.ts:isTracked",
+   "type": "function",
+   "name": "isTracked",
+   "filePath": "src/features/jobs/useJobs.ts",
+   "lineRange": [
+    21,
+    23
+   ],
+   "summary": "Job được theo dõi khi đang hoạt động và chưa bị đánh dấu expired.",
+   "tags": [
+    "utility",
+    "predicate"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/features/product/StartJobButton.tsx",
+   "type": "file",
+   "name": "StartJobButton.tsx",
+   "filePath": "src/features/product/StartJobButton.tsx",
+   "summary": "Component trên trang sản phẩm cho phép khởi chạy job export render 360°, ghi job vào archive và hiển thị liên kết tới trang Jobs khi thành công.",
+   "tags": [
+    "component",
+    "mutation",
+    "jobs",
+    "product"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/features/product/StartJobButton.tsx:StartJobButton",
+   "type": "function",
+   "name": "StartJobButton",
+   "filePath": "src/features/product/StartJobButton.tsx",
+   "lineRange": [
+    12,
+    51
+   ],
+   "summary": "Nút bắt đầu job: gọi createJob qua useMutation, ghi bản ghi queued vào archive, invalidate query jobs và hiển thị trạng thái/ lỗi.",
+   "tags": [
+    "component",
+    "mutation",
+    "jobs"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/features/jobs/JobRow.tsx",
+   "target": "function:src/features/jobs/JobRow.tsx:JobRow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/features/jobs/JobRow.tsx",
+   "target": "function:src/features/jobs/JobRow.tsx:JobRow",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/jobs/JobsPage.tsx",
+   "target": "function:src/features/jobs/JobsPage.tsx:JobsPage",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/features/jobs/JobsPage.tsx",
+   "target": "function:src/features/jobs/JobsPage.tsx:JobsPage",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/jobs/JobsPage.tsx",
+   "target": "function:src/features/jobs/JobsPage.tsx:useStatusAnnouncements",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/features/jobs/api.ts",
+   "target": "function:src/features/jobs/api.ts:createJob",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/features/jobs/api.ts",
+   "target": "function:src/features/jobs/api.ts:createJob",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/jobs/api.ts",
+   "target": "function:src/features/jobs/api.ts:cancelJob",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/features/jobs/api.ts",
+   "target": "function:src/features/jobs/api.ts:cancelJob",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/jobs/api.ts",
+   "target": "function:src/features/jobs/api.ts:jobsQueryOptions",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/features/jobs/api.ts",
+   "target": "function:src/features/jobs/api.ts:jobsQueryOptions",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/jobs/jobArchive.ts",
+   "target": "function:src/features/jobs/jobArchive.ts:read",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/features/jobs/jobArchive.ts",
+   "target": "function:src/features/jobs/jobArchive.ts:write",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/features/jobs/jobArchive.ts",
+   "target": "function:src/features/jobs/jobArchive.ts:mergeJob",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/features/jobs/jobArchive.ts",
+   "target": "function:src/features/jobs/jobArchive.ts:mergeJob",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/jobs/jobArchive.ts",
+   "target": "function:src/features/jobs/jobArchive.ts:recordJobs",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/features/jobs/jobArchive.ts",
+   "target": "function:src/features/jobs/jobArchive.ts:recordJobs",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/jobs/jobArchive.ts",
+   "target": "function:src/features/jobs/jobArchive.ts:markMissingAsExpired",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/features/jobs/jobArchive.ts",
+   "target": "function:src/features/jobs/jobArchive.ts:markMissingAsExpired",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/jobs/jobArchive.ts",
+   "target": "function:src/features/jobs/jobArchive.ts:subscribe",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/features/jobs/jobArchive.ts",
+   "target": "function:src/features/jobs/jobArchive.ts:useJobArchive",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/features/jobs/jobArchive.ts",
+   "target": "function:src/features/jobs/jobArchive.ts:useJobArchive",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/jobs/jobArchive.ts",
+   "target": "function:src/features/jobs/jobArchive.ts:resetJobArchiveForTests",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/features/jobs/jobArchive.ts",
+   "target": "function:src/features/jobs/jobArchive.ts:resetJobArchiveForTests",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/jobs/jobStatus.ts",
+   "target": "function:src/features/jobs/jobStatus.ts:isActive",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/features/jobs/jobStatus.ts",
+   "target": "function:src/features/jobs/jobStatus.ts:isActive",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/jobs/useJobs.ts",
+   "target": "function:src/features/jobs/useJobs.ts:useJobs",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/features/jobs/useJobs.ts",
+   "target": "function:src/features/jobs/useJobs.ts:useJobs",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/jobs/useJobs.ts",
+   "target": "function:src/features/jobs/useJobs.ts:isTracked",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/features/jobs/useJobs.ts",
+   "target": "function:src/features/jobs/useJobs.ts:isTracked",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/product/StartJobButton.tsx",
+   "target": "function:src/features/product/StartJobButton.tsx:StartJobButton",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/features/product/StartJobButton.tsx",
+   "target": "function:src/features/product/StartJobButton.tsx:StartJobButton",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/jobs/JobRow.tsx",
+   "target": "file:src/features/jobs/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/jobs/JobRow.tsx",
+   "target": "file:src/features/jobs/jobArchive.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/jobs/JobRow.tsx",
+   "target": "file:src/features/jobs/jobStatus.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/jobs/JobRow.tsx",
+   "target": "file:src/features/jobs/useJobs.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/jobs/JobRow.tsx",
+   "target": "file:src/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/jobs/JobsPage.tsx",
+   "target": "file:src/features/jobs/JobRow.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/jobs/JobsPage.tsx",
+   "target": "file:src/features/jobs/jobStatus.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/jobs/JobsPage.tsx",
+   "target": "file:src/features/jobs/jobs.css",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/jobs/JobsPage.tsx",
+   "target": "file:src/features/jobs/useJobs.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/jobs/JobsPage.tsx",
+   "target": "file:src/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/jobs/api.ts",
+   "target": "file:src/features/jobs/jobArchive.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/jobs/api.ts",
+   "target": "file:src/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/jobs/api.ts",
+   "target": "file:src/lib/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/jobs/jobArchive.test.ts",
+   "target": "file:src/features/jobs/jobArchive.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/jobs/jobArchive.test.ts",
+   "target": "file:src/test/fixtures.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/jobs/jobArchive.ts",
+   "target": "file:src/features/jobs/jobStatus.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/jobs/jobArchive.ts",
+   "target": "file:src/lib/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/jobs/jobStatus.ts",
+   "target": "file:src/lib/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/jobs/useJobs.ts",
+   "target": "file:src/features/jobs/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/jobs/useJobs.ts",
+   "target": "file:src/features/jobs/jobArchive.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/jobs/useJobs.ts",
+   "target": "file:src/features/jobs/jobStatus.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/product/StartJobButton.tsx",
+   "target": "file:src/features/jobs/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/product/StartJobButton.tsx",
+   "target": "file:src/features/jobs/jobArchive.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:src/features/product/StartJobButton.tsx",
+   "target": "file:src/lib/api.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:src/features/jobs/JobRow.tsx:JobRow",
+   "target": "function:src/features/jobs/api.ts:cancelJob",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/jobs/JobRow.tsx:JobRow",
+   "target": "function:src/features/jobs/jobArchive.ts:recordJobs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/jobs/JobRow.tsx:JobRow",
+   "target": "function:src/features/jobs/useJobs.ts:isTracked",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/jobs/JobRow.tsx:JobRow",
+   "target": "function:src/lib/api.ts:errorMessage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/jobs/JobsPage.tsx:JobsPage",
+   "target": "function:src/features/jobs/useJobs.ts:useJobs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/jobs/JobsPage.tsx:JobsPage",
+   "target": "function:src/features/jobs/JobsPage.tsx:useStatusAnnouncements",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/jobs/JobsPage.tsx:JobsPage",
+   "target": "function:src/lib/api.ts:errorMessage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/jobs/api.ts:createJob",
+   "target": "function:src/lib/api.ts:apiRequest",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/jobs/api.ts:cancelJob",
+   "target": "function:src/lib/api.ts:apiRequest",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/jobs/api.ts:jobsQueryOptions",
+   "target": "function:src/features/jobs/jobArchive.ts:recordJobs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/jobs/api.ts:jobsQueryOptions",
+   "target": "function:src/features/jobs/jobArchive.ts:markMissingAsExpired",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/jobs/jobArchive.ts:mergeJob",
+   "target": "function:src/features/jobs/jobStatus.ts:isActive",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/jobs/jobArchive.ts:recordJobs",
+   "target": "function:src/features/jobs/jobArchive.ts:mergeJob",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/jobs/jobArchive.ts:recordJobs",
+   "target": "function:src/features/jobs/jobArchive.ts:read",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/jobs/jobArchive.ts:recordJobs",
+   "target": "function:src/features/jobs/jobArchive.ts:write",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/jobs/jobArchive.ts:markMissingAsExpired",
+   "target": "function:src/features/jobs/jobArchive.ts:recordJobs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/jobs/jobArchive.ts:markMissingAsExpired",
+   "target": "function:src/features/jobs/jobStatus.ts:isActive",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/jobs/useJobs.ts:useJobs",
+   "target": "function:src/features/jobs/jobArchive.ts:useJobArchive",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/jobs/useJobs.ts:useJobs",
+   "target": "function:src/features/jobs/api.ts:jobsQueryOptions",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/jobs/useJobs.ts:isTracked",
+   "target": "function:src/features/jobs/jobStatus.ts:isActive",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/product/StartJobButton.tsx:StartJobButton",
+   "target": "function:src/features/jobs/api.ts:createJob",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/product/StartJobButton.tsx:StartJobButton",
+   "target": "function:src/features/jobs/jobArchive.ts:recordJobs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/features/product/StartJobButton.tsx:StartJobButton",
+   "target": "function:src/lib/api.ts:errorMessage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/jobs/jobArchive.test.ts",
+   "target": "function:src/test/fixtures.ts:makeJob",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/features/jobs/jobArchive.ts",
+   "target": "file:src/features/jobs/jobArchive.test.ts",
+   "type": "tested_by",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:src/features/jobs/JobsPage.tsx",
+   "target": "file:src/features/jobs/useJobs.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:src/features/jobs/JobRow.tsx",
+   "target": "file:src/features/jobs/useJobs.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

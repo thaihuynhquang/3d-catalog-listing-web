@@ -1,0 +1,2486 @@
+{
+  "version": "1.0.0",
+  "analysisPolicy": "raw-bytes-v2",
+  "gitCommitHash": "529fdbd2eb22b0cb361bba66475502eeaeba0904",
+  "generatedAt": "2026-12-15T17:41:21.933Z",
+  "files": {
+    ".dockerignore": {
+      "filePath": ".dockerignore",
+      "contentHash": "f6d08e5e7be134412f35b531f76799d5862d7ee4acc2e2a56c8f968ecb9a7459",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": false
+    },
+    ".env.example": {
+      "filePath": ".env.example",
+      "contentHash": "ea6823ad0488033b395f1d59d19b42294e301c6c8c43cc056c3ff3696177eca9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": false
+    },
+    ".oxlintrc.json": {
+      "filePath": ".oxlintrc.json",
+      "contentHash": "b4d344818a1e1bf43997e4744a9153c8eef770c98b58229cd86363dabb85ded4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": false
+    },
+    "Dockerfile": {
+      "filePath": "Dockerfile",
+      "contentHash": "6730a2480f3d99a67a4835d88ec679dc0bab203b601f833ac1e0722bec926a88",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "8a18a9736ec44ca7491fc38726a8beb465eb98c536b8d76e3287610f4f10e157",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 232,
+      "hasStructuralAnalysis": false
+    },
+    "docker-compose.yml": {
+      "filePath": "docker-compose.yml",
+      "contentHash": "440e4eae6a810ae092aaddc51892e3aba2727af43b569e51713065a58e92abb1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": false
+    },
+    "docker/nginx.conf.template": {
+      "filePath": "docker/nginx.conf.template",
+      "contentHash": "e3d4c49ccfa99df92c8bb34d91ab6c55766838442384b0c19fe7e75bce7d84b7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": false
+    },
+    "index.html": {
+      "filePath": "index.html",
+      "contentHash": "243e1b7c656b95665a6de85fa7f5869e37204406ca9b673df2e3bc45c7625bd2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "package.json": {
+      "filePath": "package.json",
+      "contentHash": "f1951c1a71019397945a0d6598aad2d2e1071e99e0164e20f7120fc16a459dcc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 38,
+      "hasStructuralAnalysis": false
+    },
+    "src/components/Layout.tsx": {
+      "filePath": "src/components/Layout.tsx",
+      "contentHash": "6a9fec975b6ea2beb8eea63cd73352829da8323bcb7b29e8f47687bb2bafd591",
+      "functions": [
+        {
+          "name": "Layout",
+          "params": [],
+          "exported": true,
+          "lineCount": 34
+        },
+        {
+          "name": "PageLoading",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "Link",
+            "Outlet"
+          ]
+        },
+        {
+          "source": "../features/jobs/JobsNavBadge",
+          "specifiers": [
+            "JobsNavBadge"
+          ]
+        }
+      ],
+      "exports": [
+        "Layout",
+        "PageLoading"
+      ],
+      "totalLines": 42,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/RouteError.tsx": {
+      "filePath": "src/components/RouteError.tsx",
+      "contentHash": "2c98906d548cebc224334a137d68302035b4c596135285b31ab3039fb10a78ce",
+      "functions": [
+        {
+          "name": "PageMessage",
+          "params": [
+            "{ title, description }"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "RouteError",
+          "params": [
+            "{ error }"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "NotFound",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "Link",
+            "ErrorComponentProps"
+          ]
+        }
+      ],
+      "exports": [
+        "RouteError",
+        "NotFound"
+      ],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/StatusBadge.tsx": {
+      "filePath": "src/components/StatusBadge.tsx",
+      "contentHash": "dfa472981de8b7cdf7380e187ed0cc78ec3ca4d9dcdb902a4d81d9c2bf037a09",
+      "functions": [
+        {
+          "name": "StatusBadge",
+          "params": [
+            "{ status }"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "../lib/types",
+          "specifiers": [
+            "AssetStatus"
+          ]
+        }
+      ],
+      "exports": [
+        "StatusBadge"
+      ],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/catalog/CatalogGrid.tsx": {
+      "filePath": "src/features/catalog/CatalogGrid.tsx",
+      "contentHash": "aa6d2329219d3c7866b601978a9747ca7b487d98a2ee4cef7e06816881a58d45",
+      "functions": [
+        {
+          "name": "CatalogGrid",
+          "params": [
+            "{ items, total, hasNextPage, isFetchingNextPage, nextPageFailed, onLoadMore }"
+          ],
+          "exported": true,
+          "lineCount": 70
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useMemo",
+            "useRef"
+          ]
+        },
+        {
+          "source": "@tanstack/react-virtual",
+          "specifiers": [
+            "useWindowVirtualizer"
+          ]
+        },
+        {
+          "source": "../../lib/types",
+          "specifiers": [
+            "Asset"
+          ]
+        },
+        {
+          "source": "./gridLayout",
+          "specifiers": [
+            "chunkIntoRows"
+          ]
+        },
+        {
+          "source": "./useGridLayout",
+          "specifiers": [
+            "useGridLayout"
+          ]
+        },
+        {
+          "source": "./useHistoryScrollOffset",
+          "specifiers": [
+            "useHistoryScrollOffset"
+          ]
+        },
+        {
+          "source": "./ProductCard",
+          "specifiers": [
+            "ProductCard",
+            "ProductCardSkeleton"
+          ]
+        }
+      ],
+      "exports": [
+        "CatalogGrid"
+      ],
+      "totalLines": 92,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/catalog/CatalogPage.test.tsx": {
+      "filePath": "src/features/catalog/CatalogPage.test.tsx",
+      "contentHash": "1d7afb1ba970c63ed2342707e5550936f594f076a66e3489c83d9bb42ea00ea3",
+      "functions": [
+        {
+          "name": "productNames",
+          "params": [],
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "screen",
+            "waitFor",
+            "within"
+          ]
+        },
+        {
+          "source": "@testing-library/user-event",
+          "specifiers": [
+            "userEvent"
+          ]
+        },
+        {
+          "source": "msw",
+          "specifiers": [
+            "http",
+            "HttpResponse"
+          ]
+        },
+        {
+          "source": "../../test/server",
+          "specifiers": [
+            "server"
+          ]
+        },
+        {
+          "source": "../../test/fixtures",
+          "specifiers": [
+            "makePage"
+          ]
+        },
+        {
+          "source": "../../test/render",
+          "specifiers": [
+            "renderRoute"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 121,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/catalog/CatalogPage.tsx": {
+      "filePath": "src/features/catalog/CatalogPage.tsx",
+      "contentHash": "b43df1df19062b01bec00e6763975039f803e2e10581121b054be2e942a9522b",
+      "functions": [
+        {
+          "name": "CatalogPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 89
+        },
+        {
+          "name": "CatalogSkeleton",
+          "params": [],
+          "exported": false,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useCallback",
+            "useEffect",
+            "useRef"
+          ]
+        },
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "useNavigate",
+            "useSearch"
+          ]
+        },
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "useInfiniteQuery"
+          ]
+        },
+        {
+          "source": "../../lib/api",
+          "specifiers": [
+            "errorMessage"
+          ]
+        },
+        {
+          "source": "./api",
+          "specifiers": [
+            "assetsQueryOptions"
+          ]
+        },
+        {
+          "source": "./CatalogGrid",
+          "specifiers": [
+            "CatalogGrid"
+          ]
+        },
+        {
+          "source": "./ProductCard",
+          "specifiers": [
+            "ProductCardSkeleton"
+          ]
+        },
+        {
+          "source": "./SearchBar",
+          "specifiers": [
+            "SearchBar"
+          ]
+        },
+        {
+          "source": "./catalog.css",
+          "specifiers": []
+        }
+      ],
+      "exports": [
+        "CatalogPage"
+      ],
+      "totalLines": 114,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/catalog/ProductCard.tsx": {
+      "filePath": "src/features/catalog/ProductCard.tsx",
+      "contentHash": "d4523ff3848bdf75dda6710e774a2d56bc8675cf8616f2eea8f966051977e7e8",
+      "functions": [
+        {
+          "name": "ProductCardSkeleton",
+          "params": [],
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "memo"
+          ]
+        },
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "../../lib/api",
+          "specifiers": [
+            "resolveUrl"
+          ]
+        },
+        {
+          "source": "../../lib/types",
+          "specifiers": [
+            "Asset"
+          ]
+        },
+        {
+          "source": "../../components/StatusBadge",
+          "specifiers": [
+            "StatusBadge"
+          ]
+        }
+      ],
+      "exports": [
+        "ProductCard",
+        "ProductCardSkeleton"
+      ],
+      "totalLines": 53,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/catalog/SearchBar.tsx": {
+      "filePath": "src/features/catalog/SearchBar.tsx",
+      "contentHash": "deb98372617a102d3003a53bce9c984d6a2b878ff0bfb24d8d08803f4f75d70c",
+      "functions": [
+        {
+          "name": "SearchBar",
+          "params": [
+            "{ query, onQueryChange }"
+          ],
+          "exported": true,
+          "lineCount": 46
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useRef",
+            "useState",
+            "FormEvent"
+          ]
+        },
+        {
+          "source": "../../lib/useDebouncedValue",
+          "specifiers": [
+            "useDebouncedValue"
+          ]
+        }
+      ],
+      "exports": [
+        "SEARCH_DEBOUNCE_MS",
+        "SearchBar"
+      ],
+      "totalLines": 58,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/catalog/api.ts": {
+      "filePath": "src/features/catalog/api.ts",
+      "contentHash": "7166fea618d88418ba5c2f4f281d39889803369eac94fdfed7414904b46d94c0",
+      "functions": [
+        {
+          "name": "fetchAssetPage",
+          "params": [
+            "{ query, cursor, signal }"
+          ],
+          "returnType": "Promise<AssetPage>",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "assetsQueryOptions",
+          "params": [
+            "query"
+          ],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "infiniteQueryOptions",
+            "keepPreviousData"
+          ]
+        },
+        {
+          "source": "../../lib/api",
+          "specifiers": [
+            "apiRequest"
+          ]
+        },
+        {
+          "source": "../../lib/types",
+          "specifiers": [
+            "AssetPage"
+          ]
+        }
+      ],
+      "exports": [
+        "PAGE_SIZE",
+        "fetchAssetPage",
+        "assetsQueryOptions"
+      ],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/catalog/catalog.css": {
+      "filePath": "src/features/catalog/catalog.css",
+      "contentHash": "7cac97731ef2f924271a86ef41957758300bcdcd2d253bcccbb6e7dad631c944",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 214,
+      "hasStructuralAnalysis": false
+    },
+    "src/features/catalog/gridLayout.test.ts": {
+      "filePath": "src/features/catalog/gridLayout.test.ts",
+      "contentHash": "36e23e25eab3a57cd943deceb73dc5edc01b2fe71a6211253b9652f09b18d660",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./gridLayout",
+          "specifiers": [
+            "chunkIntoRows",
+            "computeGridLayout",
+            "CARD_INFO_HEIGHT"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/catalog/gridLayout.ts": {
+      "filePath": "src/features/catalog/gridLayout.ts",
+      "contentHash": "515bb8795779cdfae7bbfe9f1f5eca4328bd7b1e07a2fa581f70b3f6512eb4e0",
+      "functions": [
+        {
+          "name": "computeGridLayout",
+          "params": [
+            "containerWidth"
+          ],
+          "returnType": "GridLayout",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "chunkIntoRows",
+          "params": [
+            "items",
+            "columns"
+          ],
+          "returnType": "T[][]",
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "CARD_INFO_HEIGHT",
+        "computeGridLayout",
+        "chunkIntoRows"
+      ],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/catalog/useGridLayout.test.tsx": {
+      "filePath": "src/features/catalog/useGridLayout.test.tsx",
+      "contentHash": "4a599df6214e9e858123eb889ef6ddc89f87883643643be187c64c6d38ea8d17",
+      "functions": [
+        {
+          "name": "Probe",
+          "params": [
+            "{ onRender }"
+          ],
+          "exported": false,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useRef"
+          ]
+        },
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "render"
+          ]
+        },
+        {
+          "source": "./gridLayout",
+          "specifiers": [
+            "computeGridLayout"
+          ]
+        },
+        {
+          "source": "./useGridLayout",
+          "specifiers": [
+            "useGridLayout"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/catalog/useGridLayout.ts": {
+      "filePath": "src/features/catalog/useGridLayout.ts",
+      "contentHash": "6a729c8e9dfce3cea7b0746d8f112b97048bf1b9b67a2c048e09a1b6c4b7ae82",
+      "functions": [
+        {
+          "name": "useGridLayout",
+          "params": [
+            "ref"
+          ],
+          "returnType": "MeasuredLayout",
+          "exported": true,
+          "lineCount": 29
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useLayoutEffect",
+            "useState",
+            "RefObject"
+          ]
+        },
+        {
+          "source": "./gridLayout",
+          "specifiers": [
+            "computeGridLayout",
+            "GridLayout"
+          ]
+        }
+      ],
+      "exports": [
+        "useGridLayout"
+      ],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/catalog/useHistoryScrollOffset.ts": {
+      "filePath": "src/features/catalog/useHistoryScrollOffset.ts",
+      "contentHash": "47b08d5fc4ddc072ce3b8e19f86027dd7f0b47329967837691e56ef51d40a3f3",
+      "functions": [
+        {
+          "name": "useHistoryScrollOffset",
+          "params": [],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useLayoutEffect"
+          ]
+        },
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "useLocation"
+          ]
+        }
+      ],
+      "exports": [
+        "useHistoryScrollOffset"
+      ],
+      "totalLines": 17,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/jobs/JobRow.tsx": {
+      "filePath": "src/features/jobs/JobRow.tsx",
+      "contentHash": "be2096dd60e4df21943e9b59821fc5c9aac031f6b56ca161045e112be1771046",
+      "functions": [
+        {
+          "name": "cancelErrorMessage",
+          "params": [
+            "error"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "JobRow",
+          "params": [
+            "{ job }"
+          ],
+          "exported": true,
+          "lineCount": 68
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "useMutation",
+            "useQueryClient"
+          ]
+        },
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "../../lib/api",
+          "specifiers": [
+            "ApiError",
+            "errorMessage"
+          ]
+        },
+        {
+          "source": "./api",
+          "specifiers": [
+            "cancelJob",
+            "jobsQueryKey"
+          ]
+        },
+        {
+          "source": "./jobArchive",
+          "specifiers": [
+            "recordJobs",
+            "ArchivedJob"
+          ]
+        },
+        {
+          "source": "./jobStatus",
+          "specifiers": [
+            "STATUS_LABELS"
+          ]
+        },
+        {
+          "source": "./useJobs",
+          "specifiers": [
+            "isTracked"
+          ]
+        }
+      ],
+      "exports": [
+        "JobRow"
+      ],
+      "totalLines": 85,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/jobs/JobsNavBadge.tsx": {
+      "filePath": "src/features/jobs/JobsNavBadge.tsx",
+      "contentHash": "37dc0951f402578598bb0839a6c6ed18a57b4ce10a7c0a0f12c4514950e4badf",
+      "functions": [
+        {
+          "name": "JobsNavBadge",
+          "params": [],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./useJobs",
+          "specifiers": [
+            "useJobs"
+          ]
+        }
+      ],
+      "exports": [
+        "JobsNavBadge"
+      ],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/jobs/JobsPage.test.tsx": {
+      "filePath": "src/features/jobs/JobsPage.test.tsx",
+      "contentHash": "43d07e10709a809cd1f9930c54dc73f24cad63d049026bf24c6bed7f7dde11b7",
+      "functions": [
+        {
+          "name": "rowFor",
+          "params": [
+            "name"
+          ],
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "screen",
+            "waitFor",
+            "within"
+          ]
+        },
+        {
+          "source": "@testing-library/user-event",
+          "specifiers": [
+            "userEvent"
+          ]
+        },
+        {
+          "source": "msw",
+          "specifiers": [
+            "delay",
+            "http",
+            "HttpResponse"
+          ]
+        },
+        {
+          "source": "../../test/server",
+          "specifiers": [
+            "server"
+          ]
+        },
+        {
+          "source": "../../test/fixtures",
+          "specifiers": [
+            "makeJob"
+          ]
+        },
+        {
+          "source": "../../test/render",
+          "specifiers": [
+            "renderRoute"
+          ]
+        },
+        {
+          "source": "./jobArchive",
+          "specifiers": [
+            "recordJobs",
+            "resetJobArchiveForTests"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 123,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/jobs/JobsPage.tsx": {
+      "filePath": "src/features/jobs/JobsPage.tsx",
+      "contentHash": "bf48e31ddfcb6101b4909cb4ba3f8167d875bbb6b68179b8224aac085fb28096",
+      "functions": [
+        {
+          "name": "JobsPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 53
+        },
+        {
+          "name": "useStatusAnnouncements",
+          "params": [
+            "jobs"
+          ],
+          "exported": false,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useRef",
+            "useState"
+          ]
+        },
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "../../lib/api",
+          "specifiers": [
+            "errorMessage"
+          ]
+        },
+        {
+          "source": "./JobRow",
+          "specifiers": [
+            "JobRow"
+          ]
+        },
+        {
+          "source": "./jobStatus",
+          "specifiers": [
+            "STATUS_LABELS"
+          ]
+        },
+        {
+          "source": "./useJobs",
+          "specifiers": [
+            "useJobs"
+          ]
+        },
+        {
+          "source": "./jobs.css",
+          "specifiers": []
+        }
+      ],
+      "exports": [
+        "JobsPage"
+      ],
+      "totalLines": 80,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/jobs/api.ts": {
+      "filePath": "src/features/jobs/api.ts",
+      "contentHash": "8f254d83577c52f651a5653a456cbba648be12f419a488417e6633d6504997a2",
+      "functions": [
+        {
+          "name": "createJob",
+          "params": [
+            "label"
+          ],
+          "returnType": "Promise<{ job_id: string }>",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "cancelJob",
+          "params": [
+            "jobId"
+          ],
+          "returnType": "Promise<Job>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "fetchAndArchiveJobs",
+          "params": [
+            "signal"
+          ],
+          "returnType": "Promise<Job[]>",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "jobsQueryOptions",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "queryOptions"
+          ]
+        },
+        {
+          "source": "../../lib/api",
+          "specifiers": [
+            "apiRequest"
+          ]
+        },
+        {
+          "source": "../../lib/types",
+          "specifiers": [
+            "Job"
+          ]
+        },
+        {
+          "source": "./jobArchive",
+          "specifiers": [
+            "markMissingAsExpired",
+            "recordJobs"
+          ]
+        }
+      ],
+      "exports": [
+        "MAX_LABEL_LENGTH",
+        "createJob",
+        "cancelJob",
+        "jobsQueryKey",
+        "jobsQueryOptions"
+      ],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/jobs/jobArchive.test.ts": {
+      "filePath": "src/features/jobs/jobArchive.test.ts",
+      "contentHash": "298d5820f2fb26845b94658408f1cfe9bd273e075613b276ab2bdee8e6be6070",
+      "functions": [
+        {
+          "name": "stored",
+          "params": [],
+          "returnType": "Record<string, ArchivedJob>",
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./jobArchive",
+          "specifiers": [
+            "markMissingAsExpired",
+            "mergeJob",
+            "recordJobs",
+            "resetJobArchiveForTests",
+            "ArchivedJob"
+          ]
+        },
+        {
+          "source": "../../test/fixtures",
+          "specifiers": [
+            "makeJob"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 54,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/jobs/jobArchive.ts": {
+      "filePath": "src/features/jobs/jobArchive.ts",
+      "contentHash": "9fab6a079bdadbb9e456cc8894d823efc7def2dd2a25d5b2b2bfc85bdd870e77",
+      "functions": [
+        {
+          "name": "read",
+          "params": [],
+          "returnType": "Archive",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "write",
+          "params": [
+            "next"
+          ],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "mergeJob",
+          "params": [
+            "previous",
+            "incoming",
+            "now"
+          ],
+          "returnType": "ArchivedJob",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "recordJobs",
+          "params": [
+            "updates"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "markMissingAsExpired",
+          "params": [
+            "serverJobIds",
+            "now"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "subscribe",
+          "params": [
+            "listener"
+          ],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "useJobArchive",
+          "params": [],
+          "returnType": "Archive",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "resetJobArchiveForTests",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useSyncExternalStore"
+          ]
+        },
+        {
+          "source": "../../lib/types",
+          "specifiers": [
+            "Job"
+          ]
+        },
+        {
+          "source": "./jobStatus",
+          "specifiers": [
+            "isActive"
+          ]
+        }
+      ],
+      "exports": [
+        "mergeJob",
+        "recordJobs",
+        "markMissingAsExpired",
+        "useJobArchive",
+        "resetJobArchiveForTests"
+      ],
+      "totalLines": 103,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/jobs/jobStatus.ts": {
+      "filePath": "src/features/jobs/jobStatus.ts",
+      "contentHash": "79eb879fca058323b353e19154b4825a26c38a4bf3eec24a775f578d5a4c486c",
+      "functions": [
+        {
+          "name": "isActive",
+          "params": [
+            "job"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "../../lib/types",
+          "specifiers": [
+            "Job",
+            "JobStatus"
+          ]
+        }
+      ],
+      "exports": [
+        "isActive",
+        "STATUS_LABELS"
+      ],
+      "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/jobs/jobs.css": {
+      "filePath": "src/features/jobs/jobs.css",
+      "contentHash": "58046cb4bf0dd21279901a0120fc09e5932a6a9a6b5e2ca751dedeac073baad7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 176,
+      "hasStructuralAnalysis": false
+    },
+    "src/features/jobs/useJobs.ts": {
+      "filePath": "src/features/jobs/useJobs.ts",
+      "contentHash": "3b1e57af9cea8d56a4c1f5458577900c97a22d41a31c67ab622699e4107b73d4",
+      "functions": [
+        {
+          "name": "useJobs",
+          "params": [
+            "pollIntervalMs"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "isTracked",
+          "params": [
+            "job"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useMemo"
+          ]
+        },
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "useQuery"
+          ]
+        },
+        {
+          "source": "./api",
+          "specifiers": [
+            "jobsQueryOptions"
+          ]
+        },
+        {
+          "source": "./jobArchive",
+          "specifiers": [
+            "useJobArchive",
+            "ArchivedJob"
+          ]
+        },
+        {
+          "source": "./jobStatus",
+          "specifiers": [
+            "isActive"
+          ]
+        }
+      ],
+      "exports": [
+        "useJobs",
+        "isTracked"
+      ],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/product/ProductPage.test.tsx": {
+      "filePath": "src/features/product/ProductPage.test.tsx",
+      "contentHash": "49076c58b55c783ebbdee3f6053864f3ce9aa4a3c015136435abfa170d56eae9",
+      "functions": [
+        {
+          "name": "useFrameHandlers",
+          "params": [],
+          "exported": false,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "fireEvent",
+            "screen",
+            "waitFor"
+          ]
+        },
+        {
+          "source": "@testing-library/user-event",
+          "specifiers": [
+            "userEvent"
+          ]
+        },
+        {
+          "source": "msw",
+          "specifiers": [
+            "delay",
+            "http",
+            "HttpResponse"
+          ]
+        },
+        {
+          "source": "../../test/server",
+          "specifiers": [
+            "server"
+          ]
+        },
+        {
+          "source": "../../test/fixtures",
+          "specifiers": [
+            "makeAsset",
+            "makeFrames",
+            "makePage"
+          ]
+        },
+        {
+          "source": "../../test/render",
+          "specifiers": [
+            "createTestQueryClient",
+            "renderRoute"
+          ]
+        },
+        {
+          "source": "../jobs/jobArchive",
+          "specifiers": [
+            "resetJobArchiveForTests"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 136,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/product/ProductPage.tsx": {
+      "filePath": "src/features/product/ProductPage.tsx",
+      "contentHash": "d076d3ef315f9bf41df4105e5e50900089206c25012bfa115634a9c6ea91bbdc",
+      "functions": [
+        {
+          "name": "ProductPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 90
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "useQuery"
+          ]
+        },
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "Link",
+            "useParams"
+          ]
+        },
+        {
+          "source": "../../lib/api",
+          "specifiers": [
+            "ApiError",
+            "errorMessage"
+          ]
+        },
+        {
+          "source": "../../components/StatusBadge",
+          "specifiers": [
+            "StatusBadge"
+          ]
+        },
+        {
+          "source": "./api",
+          "specifiers": [
+            "framesQueryOptions"
+          ]
+        },
+        {
+          "source": "./StartJobButton",
+          "specifiers": [
+            "StartJobButton"
+          ]
+        },
+        {
+          "source": "./useAssetSummary",
+          "specifiers": [
+            "useAssetSummary"
+          ]
+        },
+        {
+          "source": "./Viewer360",
+          "specifiers": [
+            "Viewer360"
+          ]
+        },
+        {
+          "source": "./product.css",
+          "specifiers": []
+        }
+      ],
+      "exports": [
+        "ProductPage"
+      ],
+      "totalLines": 103,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/product/StartJobButton.tsx": {
+      "filePath": "src/features/product/StartJobButton.tsx",
+      "contentHash": "0a5a2da63070d61b4a4fc07110d7a21c77bf86aed3eb5a770b9c984cdbb0d07d",
+      "functions": [
+        {
+          "name": "StartJobButton",
+          "params": [
+            "{ productId, productName }"
+          ],
+          "exported": true,
+          "lineCount": 40
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "useMutation",
+            "useQueryClient"
+          ]
+        },
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "../../lib/api",
+          "specifiers": [
+            "errorMessage"
+          ]
+        },
+        {
+          "source": "../jobs/api",
+          "specifiers": [
+            "createJob",
+            "jobsQueryKey"
+          ]
+        },
+        {
+          "source": "../jobs/jobArchive",
+          "specifiers": [
+            "recordJobs"
+          ]
+        }
+      ],
+      "exports": [
+        "StartJobButton"
+      ],
+      "totalLines": 52,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/product/Viewer360.tsx": {
+      "filePath": "src/features/product/Viewer360.tsx",
+      "contentHash": "45f6d5890eb00c82e6ce69f49ac94ade777bad95ba9b827cdcd0898867bcca4b",
+      "functions": [
+        {
+          "name": "zoomView",
+          "params": [
+            "view",
+            "nextZoom",
+            "size"
+          ],
+          "returnType": "View",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "initialBitmapSize",
+          "params": [],
+          "returnType": "number",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "distance",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "number",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "Viewer360",
+          "params": [
+            "{ frames, productName }"
+          ],
+          "exported": true,
+          "lineCount": 219
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useId",
+            "useLayoutEffect",
+            "useRef",
+            "useState",
+            "ReactPointerEvent"
+          ]
+        },
+        {
+          "source": "../../lib/api",
+          "specifiers": [
+            "resolveUrl"
+          ]
+        },
+        {
+          "source": "../../lib/types",
+          "specifiers": [
+            "Frame"
+          ]
+        },
+        {
+          "source": "./frameMath",
+          "specifiers": [
+            "clampPan",
+            "clampZoom",
+            "indexAfterDrag",
+            "MAX_ZOOM",
+            "MIN_ZOOM",
+            "nearestLoadedIndex",
+            "wrapIndex"
+          ]
+        },
+        {
+          "source": "./useFrameBitmaps",
+          "specifiers": [
+            "useFrameBitmaps"
+          ]
+        }
+      ],
+      "exports": [
+        "Viewer360"
+      ],
+      "totalLines": 255,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/product/api.ts": {
+      "filePath": "src/features/product/api.ts",
+      "contentHash": "1f9a41528b14383d5fff6fc3393cd61c30354c397cce7a5d41d025479847962c",
+      "functions": [
+        {
+          "name": "assetQueryOptions",
+          "params": [
+            "productId"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "framesQueryOptions",
+          "params": [
+            "productId"
+          ],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "queryOptions"
+          ]
+        },
+        {
+          "source": "../../lib/api",
+          "specifiers": [
+            "apiRequest"
+          ]
+        },
+        {
+          "source": "../../lib/types",
+          "specifiers": [
+            "Asset",
+            "ProductFrames"
+          ]
+        }
+      ],
+      "exports": [
+        "assetQueryOptions",
+        "framesQueryOptions"
+      ],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/product/frameMath.test.ts": {
+      "filePath": "src/features/product/frameMath.test.ts",
+      "contentHash": "1f792d637a5b2f3636c1a21948f8b92afe8c1088e12a714b9e84c0b77cdc8f80",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./frameMath",
+          "specifiers": [
+            "clampPan",
+            "clampZoom",
+            "indexAfterDrag",
+            "nearestLoadedIndex",
+            "progressiveLoadOrder",
+            "wrapIndex"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 58,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/product/frameMath.ts": {
+      "filePath": "src/features/product/frameMath.ts",
+      "contentHash": "8f9b3bad90891589ffda008ff84e058dc436f222ee8492f4d84bf56bc8152555",
+      "functions": [
+        {
+          "name": "wrapIndex",
+          "params": [
+            "index",
+            "count"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "progressiveLoadOrder",
+          "params": [
+            "count"
+          ],
+          "returnType": "number[]",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "nearestLoadedIndex",
+          "params": [
+            "target",
+            "isLoaded",
+            "count"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "indexAfterDrag",
+          "params": [
+            "startIndex",
+            "deltaX",
+            "pixelsPerFrame",
+            "count"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "clampZoom",
+          "params": [
+            "zoom"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "clampPan",
+          "params": [
+            "pan",
+            "zoom",
+            "size"
+          ],
+          "returnType": "{ x: number; y: number }",
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "wrapIndex",
+        "progressiveLoadOrder",
+        "nearestLoadedIndex",
+        "indexAfterDrag",
+        "MIN_ZOOM",
+        "MAX_ZOOM",
+        "clampZoom",
+        "clampPan"
+      ],
+      "totalLines": 46,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/product/product.css": {
+      "filePath": "src/features/product/product.css",
+      "contentHash": "6bf9c7f6f3a517675fa8d73a7de2a22e6c81a827967121e47daee35db72353c6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 263,
+      "hasStructuralAnalysis": false
+    },
+    "src/features/product/useAssetSummary.ts": {
+      "filePath": "src/features/product/useAssetSummary.ts",
+      "contentHash": "bb946c3265b9c56028e53118209ed61175b95b06b3c2b418162ca522ee9188c9",
+      "functions": [
+        {
+          "name": "isAsset",
+          "params": [
+            "value",
+            "productId"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "useCachedAsset",
+          "params": [
+            "productId"
+          ],
+          "returnType": "Asset | undefined",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "useAssetSummary",
+          "params": [
+            "productId"
+          ],
+          "returnType": "Asset | undefined",
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "useQuery",
+            "useQueryClient",
+            "InfiniteData"
+          ]
+        },
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "useLocation"
+          ]
+        },
+        {
+          "source": "../../lib/types",
+          "specifiers": [
+            "Asset",
+            "AssetPage"
+          ]
+        },
+        {
+          "source": "./api",
+          "specifiers": [
+            "assetQueryOptions"
+          ]
+        }
+      ],
+      "exports": [
+        "useAssetSummary"
+      ],
+      "totalLines": 30,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/product/useFrameBitmaps.ts": {
+      "filePath": "src/features/product/useFrameBitmaps.ts",
+      "contentHash": "247892a24359e2b535fd87cfa5dca201646ea48feaae0fa8e0baa4b71f69af5e",
+      "functions": [
+        {
+          "name": "loadBitmap",
+          "params": [
+            "frame",
+            "size",
+            "signal",
+            "highPriority"
+          ],
+          "returnType": "Promise<ImageBitmap>",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "useFrameBitmaps",
+          "params": [
+            "frames",
+            "size"
+          ],
+          "returnType": "FrameBitmaps",
+          "exported": true,
+          "lineCount": 50
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "../../lib/api",
+          "specifiers": [
+            "resolveUrl"
+          ]
+        },
+        {
+          "source": "../../lib/types",
+          "specifiers": [
+            "Frame"
+          ]
+        },
+        {
+          "source": "./frameMath",
+          "specifiers": [
+            "progressiveLoadOrder"
+          ]
+        }
+      ],
+      "exports": [
+        "useFrameBitmaps"
+      ],
+      "totalLines": 75,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/api.test.ts": {
+      "filePath": "src/lib/api.test.ts",
+      "contentHash": "d07c46decb95e65e92e5e40257dce79260910166b41163d02667e270f1a60cf9",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "msw",
+          "specifiers": [
+            "http",
+            "HttpResponse"
+          ]
+        },
+        {
+          "source": "../test/server",
+          "specifiers": [
+            "server"
+          ]
+        },
+        {
+          "source": "./api",
+          "specifiers": [
+            "ApiError",
+            "apiRequest",
+            "errorMessage"
+          ]
+        },
+        {
+          "source": "./queryClient",
+          "specifiers": [
+            "retryDelay",
+            "shouldRetry"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 64,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/api.ts": {
+      "filePath": "src/lib/api.ts",
+      "contentHash": "bf290bf8b1a3c236ce92471868a46d02650b1fd30edea24c23331915d0eb27cc",
+      "functions": [
+        {
+          "name": "resolveUrl",
+          "params": [
+            "path"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "parseRetryAfter",
+          "params": [
+            "header"
+          ],
+          "returnType": "number | null",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "toApiError",
+          "params": [
+            "response"
+          ],
+          "returnType": "Promise<ApiError>",
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "apiRequest",
+          "params": [
+            "path",
+            "{ method = 'GET', body, signal }"
+          ],
+          "returnType": "Promise<T>",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "errorMessage",
+          "params": [
+            "error"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [
+        {
+          "name": "ApiError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [
+            "status",
+            "code",
+            "retryAfterMs"
+          ],
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "ApiError",
+        "resolveUrl",
+        "apiRequest",
+        "errorMessage"
+      ],
+      "totalLines": 67,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/queryClient.ts": {
+      "filePath": "src/lib/queryClient.ts",
+      "contentHash": "7a8b34693319d602bd8acef81201e3ff26f11039eeddf3c92ed202bd14aef015",
+      "functions": [
+        {
+          "name": "shouldRetry",
+          "params": [
+            "failureCount",
+            "error"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "retryDelay",
+          "params": [
+            "attempt",
+            "error"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "createQueryClient",
+          "params": [],
+          "returnType": "QueryClient",
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "QueryClient"
+          ]
+        },
+        {
+          "source": "./api",
+          "specifiers": [
+            "ApiError"
+          ]
+        }
+      ],
+      "exports": [
+        "shouldRetry",
+        "retryDelay",
+        "createQueryClient"
+      ],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/types.ts": {
+      "filePath": "src/lib/types.ts",
+      "contentHash": "6df41b826917606441b8a154fa190738aee43ed72d78dc0cb31e7a58e696ce6c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 43,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/useDebouncedValue.ts": {
+      "filePath": "src/lib/useDebouncedValue.ts",
+      "contentHash": "7dd4189849848d9326caafa7650d035c0e4d92af38fc06123428b82791b529ea",
+      "functions": [
+        {
+          "name": "useDebouncedValue",
+          "params": [
+            "value",
+            "delayMs"
+          ],
+          "returnType": "T",
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useState"
+          ]
+        }
+      ],
+      "exports": [
+        "useDebouncedValue"
+      ],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    },
+    "src/main.tsx": {
+      "filePath": "src/main.tsx",
+      "contentHash": "6c0dbfc1aa55f6d36781c6b202d836771e8e3126a60d6a9e3d080974ffdeb92b",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "StrictMode"
+          ]
+        },
+        {
+          "source": "react-dom/client",
+          "specifiers": [
+            "createRoot"
+          ]
+        },
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "QueryClientProvider"
+          ]
+        },
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "RouterProvider"
+          ]
+        },
+        {
+          "source": "./lib/queryClient",
+          "specifiers": [
+            "createQueryClient"
+          ]
+        },
+        {
+          "source": "./router",
+          "specifiers": [
+            "createAppRouter"
+          ]
+        },
+        {
+          "source": "./styles/global.css",
+          "specifiers": []
+        }
+      ],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "src/router.tsx": {
+      "filePath": "src/router.tsx",
+      "contentHash": "2a8b5878791a54d18ac77039852374e320cccef9fd11884834512dba90ac3ad3",
+      "functions": [
+        {
+          "name": "parseSearch",
+          "params": [
+            "searchStr"
+          ],
+          "returnType": "Record<string, string>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "stringifySearch",
+          "params": [
+            "search"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "createAppRouter",
+          "params": [
+            "history"
+          ],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createBrowserHistory",
+            "createRootRoute",
+            "createRoute",
+            "createRouter",
+            "lazyRouteComponent",
+            "RouterHistory"
+          ]
+        },
+        {
+          "source": "./components/Layout",
+          "specifiers": [
+            "Layout",
+            "PageLoading"
+          ]
+        },
+        {
+          "source": "./components/RouteError",
+          "specifiers": [
+            "NotFound",
+            "RouteError"
+          ]
+        },
+        {
+          "source": "./features/catalog/CatalogPage",
+          "specifiers": [
+            "CatalogPage"
+          ]
+        },
+        {
+          "source": "./lib/types",
+          "specifiers": [
+            "Asset"
+          ]
+        }
+      ],
+      "exports": [
+        "createAppRouter"
+      ],
+      "totalLines": 77,
+      "hasStructuralAnalysis": true
+    },
+    "src/styles/global.css": {
+      "filePath": "src/styles/global.css",
+      "contentHash": "bd1cfa18eb7a98d1f5fb4460a6f3ebf82372ae2e439157bbc9245b5105ff24f5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 336,
+      "hasStructuralAnalysis": false
+    },
+    "src/test/fixtures.ts": {
+      "filePath": "src/test/fixtures.ts",
+      "contentHash": "108e097dbe8034455777864bbb530bb02d8221684ccf3f5285729b7373794c68",
+      "functions": [
+        {
+          "name": "makeAsset",
+          "params": [
+            "index",
+            "overrides"
+          ],
+          "returnType": "Asset",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "makePage",
+          "params": [
+            "start",
+            "count",
+            "total",
+            "nextCursor"
+          ],
+          "returnType": "AssetPage",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "makeFrames",
+          "params": [
+            "productId",
+            "count"
+          ],
+          "returnType": "Frame[]",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "makeJob",
+          "params": [
+            "overrides"
+          ],
+          "returnType": "Job",
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "../lib/types",
+          "specifiers": [
+            "Asset",
+            "AssetPage",
+            "Frame",
+            "Job"
+          ]
+        }
+      ],
+      "exports": [
+        "makeAsset",
+        "makePage",
+        "makeFrames",
+        "makeJob"
+      ],
+      "totalLines": 47,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/render.tsx": {
+      "filePath": "src/test/render.tsx",
+      "contentHash": "df5194db260ed6b95154311f2f3b524fef88e5a4f2a7fac60ea8fd9919d3af39",
+      "functions": [
+        {
+          "name": "createTestQueryClient",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "renderRoute",
+          "params": [
+            "path",
+            "queryClient"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "renderWithClient",
+          "params": [
+            "ui",
+            "queryClient"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "ReactElement"
+          ]
+        },
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "render"
+          ]
+        },
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "QueryClient",
+            "QueryClientProvider"
+          ]
+        },
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createMemoryHistory",
+            "RouterProvider"
+          ]
+        },
+        {
+          "source": "../router",
+          "specifiers": [
+            "createAppRouter"
+          ]
+        }
+      ],
+      "exports": [
+        "createTestQueryClient",
+        "renderRoute",
+        "renderWithClient"
+      ],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/server.ts": {
+      "filePath": "src/test/server.ts",
+      "contentHash": "c9c709778b8b7273b564dc4e1a823a1fc8854810d518f9dc1ac1e8f3a2a2c65c",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "msw/node",
+          "specifiers": [
+            "setupServer"
+          ]
+        }
+      ],
+      "exports": [
+        "server"
+      ],
+      "totalLines": 4,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/setup.ts": {
+      "filePath": "src/test/setup.ts",
+      "contentHash": "3b7b1be1da28587dce8062a16ea75159f31c617f6a5078ddc11a729e6aee3c62",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ResizeObserverStub",
+          "methods": [
+            "observe",
+            "unobserve",
+            "disconnect"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "imports": [
+        {
+          "source": "@testing-library/jest-dom/vitest",
+          "specifiers": []
+        },
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "cleanup"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterAll",
+            "afterEach",
+            "beforeAll"
+          ]
+        },
+        {
+          "source": "./server",
+          "specifiers": [
+            "server"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "src/vite-env.d.ts": {
+      "filePath": "src/vite-env.d.ts",
+      "contentHash": "227d5944220a22db58883611843467d483928e3d759a3f8a9ae700cb53174e4d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "tsconfig.app.json": {
+      "filePath": "tsconfig.app.json",
+      "contentHash": "a2ca25a885b219d65f8ae2518e94d6ef470af7a693f16b5f8f449225d1b0bc5b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 27,
+      "hasStructuralAnalysis": false
+    },
+    "tsconfig.json": {
+      "filePath": "tsconfig.json",
+      "contentHash": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    },
+    "tsconfig.node.json": {
+      "filePath": "tsconfig.node.json",
+      "contentHash": "97bc6c4198f86bd48eefd651390a87a70e7a459c0bffce032eab5f01a387e349",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": false
+    },
+    "vite.config.ts": {
+      "filePath": "vite.config.ts",
+      "contentHash": "8f58c182911e3f926de6f81853d3031a2392a88b7a13200d974c9a5367a8b728",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@vitejs/plugin-react",
+          "specifiers": [
+            "react"
+          ]
+        },
+        {
+          "source": "vite",
+          "specifiers": [
+            "defineConfig",
+            "loadEnv"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

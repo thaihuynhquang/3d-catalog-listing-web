@@ -1,0 +1,761 @@
+{
+ "scriptCompleted": true,
+ "entryPointCandidates": [
+  {
+   "id": "document:README.md",
+   "score": 5,
+   "name": "README.md",
+   "summary": "Tài liệu tổng quan frontend Oak & Atlas (tiếng Việt): cách chạy backend fork và frontend, test, build, Docker, cùng giải thích hiệu năng Catalog, trình xem 360°, Jobs, accessibility và cấu trúc thư mục.",
+   "type": "document"
+  },
+  {
+   "id": "file:src/main.tsx",
+   "score": 4,
+   "name": "main.tsx",
+   "summary": "Entry point của ứng dụng: tạo QueryClient và router, rồi mount cây React với StrictMode, QueryClientProvider và RouterProvider vào phần tử #root; nạp global CSS.",
+   "type": "file"
+  },
+  {
+   "id": "file:src/test/server.ts",
+   "score": 3,
+   "name": "server.ts",
+   "summary": "Khởi tạo một instance MSW server dùng chung (chưa có handler mặc định) để các test đăng ký mock HTTP riêng qua server.use.",
+   "type": "file"
+  },
+  {
+   "id": "file:src/features/catalog/CatalogGrid.tsx",
+   "score": 2,
+   "name": "CatalogGrid.tsx",
+   "summary": "Lưới sản phẩm ảo hóa theo cửa sổ (window virtualization) dùng TanStack Virtual: chia sản phẩm thành hàng theo layout đáp ứng, khôi phục vị trí cuộn theo history và tự động tải trang kế tiếp khi gần cuối danh sách.",
+   "type": "file"
+  },
+  {
+   "id": "file:src/features/jobs/JobRow.tsx",
+   "score": 2,
+   "name": "JobRow.tsx",
+   "summary": "Component hiển thị một dòng job trong danh sách: tiêu đề liên kết tới sản phẩm, trạng thái, thanh tiến độ và nút hủy job đang chạy với thông báo lỗi theo mã HTTP.",
+   "type": "file"
+  }
+ ],
+ "fanInRanking": [
+  {
+   "id": "file:src/lib/api.ts",
+   "fanIn": 14,
+   "name": "api.ts"
+  },
+  {
+   "id": "file:src/lib/types.ts",
+   "fanIn": 13,
+   "name": "types.ts"
+  },
+  {
+   "id": "file:src/features/jobs/jobArchive.ts",
+   "fanIn": 7,
+   "name": "jobArchive.ts"
+  },
+  {
+   "id": "file:src/main.tsx",
+   "fanIn": 7,
+   "name": "main.tsx"
+  },
+  {
+   "id": "file:src/test/server.ts",
+   "fanIn": 5,
+   "name": "server.ts"
+  },
+  {
+   "id": "file:src/features/jobs/jobStatus.ts",
+   "fanIn": 4,
+   "name": "jobStatus.ts"
+  },
+  {
+   "id": "file:src/test/fixtures.ts",
+   "fanIn": 4,
+   "name": "fixtures.ts"
+  },
+  {
+   "id": "file:src/features/catalog/gridLayout.ts",
+   "fanIn": 4,
+   "name": "gridLayout.ts"
+  },
+  {
+   "id": "file:vite.config.ts",
+   "fanIn": 4,
+   "name": "vite.config.ts"
+  },
+  {
+   "id": "file:src/features/product/frameMath.ts",
+   "fanIn": 3,
+   "name": "frameMath.ts"
+  },
+  {
+   "id": "file:src/lib/api.test.ts",
+   "fanIn": 3,
+   "name": "api.test.ts"
+  },
+  {
+   "id": "file:src/features/jobs/api.ts",
+   "fanIn": 3,
+   "name": "api.ts"
+  },
+  {
+   "id": "file:src/features/jobs/useJobs.ts",
+   "fanIn": 3,
+   "name": "useJobs.ts"
+  },
+  {
+   "id": "file:src/test/render.tsx",
+   "fanIn": 3,
+   "name": "render.tsx"
+  },
+  {
+   "id": "service:Dockerfile",
+   "fanIn": 3,
+   "name": "Dockerfile"
+  },
+  {
+   "id": "file:src/features/product/ProductPage.tsx",
+   "fanIn": 2,
+   "name": "ProductPage.tsx"
+  },
+  {
+   "id": "file:src/features/product/api.ts",
+   "fanIn": 2,
+   "name": "api.ts"
+  },
+  {
+   "id": "file:src/features/product/frameMath.test.ts",
+   "fanIn": 2,
+   "name": "frameMath.test.ts"
+  },
+  {
+   "id": "file:src/lib/queryClient.ts",
+   "fanIn": 2,
+   "name": "queryClient.ts"
+  },
+  {
+   "id": "file:src/components/StatusBadge.tsx",
+   "fanIn": 2,
+   "name": "StatusBadge.tsx"
+  }
+ ],
+ "fanOutRanking": [
+  {
+   "id": "document:README.md",
+   "fanOut": 12,
+   "name": "README.md"
+  },
+  {
+   "id": "file:src/features/product/ProductPage.tsx",
+   "fanOut": 8,
+   "name": "ProductPage.tsx"
+  },
+  {
+   "id": "file:src/features/catalog/CatalogPage.tsx",
+   "fanOut": 7,
+   "name": "CatalogPage.tsx"
+  },
+  {
+   "id": "file:src/router.tsx",
+   "fanOut": 6,
+   "name": "router.tsx"
+  },
+  {
+   "id": "file:src/features/catalog/CatalogGrid.tsx",
+   "fanOut": 5,
+   "name": "CatalogGrid.tsx"
+  },
+  {
+   "id": "file:src/features/jobs/JobRow.tsx",
+   "fanOut": 5,
+   "name": "JobRow.tsx"
+  },
+  {
+   "id": "file:src/features/jobs/JobsPage.tsx",
+   "fanOut": 5,
+   "name": "JobsPage.tsx"
+  },
+  {
+   "id": "file:src/features/product/Viewer360.tsx",
+   "fanOut": 4,
+   "name": "Viewer360.tsx"
+  },
+  {
+   "id": "file:src/features/jobs/jobArchive.ts",
+   "fanOut": 4,
+   "name": "jobArchive.ts"
+  },
+  {
+   "id": "file:src/features/jobs/JobsPage.test.tsx",
+   "fanOut": 4,
+   "name": "JobsPage.test.tsx"
+  },
+  {
+   "id": "file:src/features/product/ProductPage.test.tsx",
+   "fanOut": 4,
+   "name": "ProductPage.test.tsx"
+  },
+  {
+   "id": "file:src/features/product/useFrameBitmaps.ts",
+   "fanOut": 3,
+   "name": "useFrameBitmaps.ts"
+  },
+  {
+   "id": "file:src/lib/api.test.ts",
+   "fanOut": 3,
+   "name": "api.test.ts"
+  },
+  {
+   "id": "file:src/features/catalog/ProductCard.tsx",
+   "fanOut": 3,
+   "name": "ProductCard.tsx"
+  },
+  {
+   "id": "file:src/features/jobs/api.ts",
+   "fanOut": 3,
+   "name": "api.ts"
+  },
+  {
+   "id": "file:src/features/jobs/useJobs.ts",
+   "fanOut": 3,
+   "name": "useJobs.ts"
+  },
+  {
+   "id": "file:src/features/product/StartJobButton.tsx",
+   "fanOut": 3,
+   "name": "StartJobButton.tsx"
+  },
+  {
+   "id": "file:src/features/catalog/CatalogPage.test.tsx",
+   "fanOut": 3,
+   "name": "CatalogPage.test.tsx"
+  },
+  {
+   "id": "file:src/main.tsx",
+   "fanOut": 3,
+   "name": "main.tsx"
+  },
+  {
+   "id": "file:src/features/product/api.ts",
+   "fanOut": 2,
+   "name": "api.ts"
+  }
+ ],
+ "bfsTraversal": {
+  "startNode": "file:src/main.tsx",
+  "order": [
+   "file:src/main.tsx",
+   "file:src/lib/queryClient.ts",
+   "file:src/router.tsx",
+   "file:src/styles/global.css",
+   "file:src/lib/api.ts",
+   "file:src/components/Layout.tsx",
+   "file:src/components/RouteError.tsx",
+   "file:src/features/catalog/CatalogPage.tsx",
+   "file:src/lib/types.ts",
+   "file:src/features/jobs/JobsNavBadge.tsx",
+   "file:src/features/catalog/CatalogGrid.tsx",
+   "file:src/features/catalog/ProductCard.tsx",
+   "file:src/features/catalog/SearchBar.tsx",
+   "file:src/features/catalog/api.ts",
+   "file:src/features/catalog/catalog.css",
+   "file:src/features/jobs/useJobs.ts",
+   "file:src/features/catalog/gridLayout.ts",
+   "file:src/features/catalog/useGridLayout.ts",
+   "file:src/features/catalog/useHistoryScrollOffset.ts",
+   "file:src/components/StatusBadge.tsx",
+   "file:src/lib/useDebouncedValue.ts",
+   "file:src/features/jobs/api.ts",
+   "file:src/features/jobs/jobArchive.ts",
+   "file:src/features/jobs/jobStatus.ts"
+  ],
+  "depthMap": {
+   "file:src/main.tsx": 0,
+   "file:src/lib/queryClient.ts": 1,
+   "file:src/router.tsx": 1,
+   "file:src/styles/global.css": 1,
+   "file:src/lib/api.ts": 2,
+   "file:src/components/Layout.tsx": 2,
+   "file:src/components/RouteError.tsx": 2,
+   "file:src/features/catalog/CatalogPage.tsx": 2,
+   "file:src/lib/types.ts": 2,
+   "file:src/features/jobs/JobsNavBadge.tsx": 3,
+   "file:src/features/catalog/CatalogGrid.tsx": 3,
+   "file:src/features/catalog/ProductCard.tsx": 3,
+   "file:src/features/catalog/SearchBar.tsx": 3,
+   "file:src/features/catalog/api.ts": 3,
+   "file:src/features/catalog/catalog.css": 3,
+   "file:src/features/jobs/useJobs.ts": 4,
+   "file:src/features/catalog/gridLayout.ts": 4,
+   "file:src/features/catalog/useGridLayout.ts": 4,
+   "file:src/features/catalog/useHistoryScrollOffset.ts": 4,
+   "file:src/components/StatusBadge.tsx": 4,
+   "file:src/lib/useDebouncedValue.ts": 4,
+   "file:src/features/jobs/api.ts": 5,
+   "file:src/features/jobs/jobArchive.ts": 5,
+   "file:src/features/jobs/jobStatus.ts": 5
+  },
+  "byDepth": {
+   "0": [
+    "file:src/main.tsx"
+   ],
+   "1": [
+    "file:src/lib/queryClient.ts",
+    "file:src/router.tsx",
+    "file:src/styles/global.css"
+   ],
+   "2": [
+    "file:src/lib/api.ts",
+    "file:src/components/Layout.tsx",
+    "file:src/components/RouteError.tsx",
+    "file:src/features/catalog/CatalogPage.tsx",
+    "file:src/lib/types.ts"
+   ],
+   "3": [
+    "file:src/features/jobs/JobsNavBadge.tsx",
+    "file:src/features/catalog/CatalogGrid.tsx",
+    "file:src/features/catalog/ProductCard.tsx",
+    "file:src/features/catalog/SearchBar.tsx",
+    "file:src/features/catalog/api.ts",
+    "file:src/features/catalog/catalog.css"
+   ],
+   "4": [
+    "file:src/features/jobs/useJobs.ts",
+    "file:src/features/catalog/gridLayout.ts",
+    "file:src/features/catalog/useGridLayout.ts",
+    "file:src/features/catalog/useHistoryScrollOffset.ts",
+    "file:src/components/StatusBadge.tsx",
+    "file:src/lib/useDebouncedValue.ts"
+   ],
+   "5": [
+    "file:src/features/jobs/api.ts",
+    "file:src/features/jobs/jobArchive.ts",
+    "file:src/features/jobs/jobStatus.ts"
+   ]
+  }
+ },
+ "nonCodeFiles": {
+  "documentation": [
+   {
+    "id": "document:README.md",
+    "name": "README.md",
+    "type": "document",
+    "summary": "Tài liệu tổng quan frontend Oak & Atlas (tiếng Việt): cách chạy backend fork và frontend, test, build, Docker, cùng giải thích hiệu năng Catalog, trình xem 360°, Jobs, accessibility và cấu trúc thư mục."
+   }
+  ],
+  "infrastructure": [
+   {
+    "id": "service:.dockerignore",
+    "name": ".dockerignore",
+    "type": "service",
+    "summary": "Danh sách loại trừ khỏi Docker build context: node_modules, dist, .git và các file log, giúp context nhẹ và tránh ghi đè dependency khi `COPY . .` trong Dockerfile."
+   },
+   {
+    "id": "service:Dockerfile",
+    "name": "Dockerfile",
+    "type": "service",
+    "summary": "Multi-stage build: stage Node 22 chạy `npm ci` và `npm run build` (Vite) để tạo `dist`, sau đó stage nginx 1.27 phục vụ file tĩnh và nạp `docker/nginx.conf.template` làm cấu hình, với `BACKEND_URL` mặc định trỏ tới host.docker.internal:8000."
+   },
+   {
+    "id": "service:docker-compose.yml",
+    "name": "docker-compose.yml",
+    "type": "service",
+    "summary": "Compose định nghĩa một service `web` build từ Dockerfile, ánh xạ cổng `${WEB_PORT:-8080}` vào 80, truyền `BACKEND_URL` và thêm host-gateway để container gọi được backend chạy trên máy host."
+   }
+  ],
+  "data": [],
+  "config": [
+   {
+    "id": "config:.env.example",
+    "name": ".env.example",
+    "type": "config",
+    "summary": "File mẫu biến môi trường: API_PROXY_TARGET đặt đích proxy /api và /img cho Vite dev/preview server, VITE_API_BASE_URL (tùy chọn) để gọi API trực tiếp qua CORS."
+   },
+   {
+    "id": "config:.oxlintrc.json",
+    "name": ".oxlintrc.json",
+    "type": "config",
+    "summary": "Cấu hình oxlint bật plugin react, typescript, oxc; báo lỗi vi phạm rules-of-hooks và cảnh báo only-export-components để Fast Refresh hoạt động đúng."
+   },
+   {
+    "id": "config:package.json",
+    "name": "package.json",
+    "type": "config",
+    "summary": "Manifest npm của furniture-catalog: script dev/build/lint/test/typecheck, phụ thuộc React 19 cùng TanStack Query/Router/Virtual, và devDependencies Vite, Vitest, Testing Library, MSW, oxlint, TypeScript."
+   },
+   {
+    "id": "config:tsconfig.app.json",
+    "name": "tsconfig.app.json",
+    "type": "config",
+    "summary": "Cấu hình TypeScript cho mã ứng dụng trong src: target ES2023 + DOM, moduleResolution bundler, jsx react-jsx, noEmit, kiểu vite/client, vitest/globals và jest-dom, cùng các rule lint nghiêm ngặt."
+   },
+   {
+    "id": "config:tsconfig.json",
+    "name": "tsconfig.json",
+    "type": "config",
+    "summary": "Cấu hình TypeScript gốc kiểu solution: không chứa file, chỉ tham chiếu tsconfig.app.json và tsconfig.node.json cho build theo project references (tsc -b)."
+   },
+   {
+    "id": "config:tsconfig.node.json",
+    "name": "tsconfig.node.json",
+    "type": "config",
+    "summary": "Cấu hình TypeScript cho môi trường Node, chỉ bao gồm vite.config.ts: module nodenext, kiểu node và vitest/config, noEmit."
+   }
+  ]
+ },
+ "clusters": [],
+ "layers": {
+  "count": 8,
+  "list": [
+   {
+    "id": "layer:app-shell",
+    "name": "Khung ứng dụng",
+    "description": "Điểm vào React, cấu hình TanStack Router, bố cục chung (Layout, RouteError, StatusBadge), CSS toàn cục và trang HTML gốc của Oak & Atlas."
+   },
+   {
+    "id": "layer:catalog",
+    "name": "Tính năng Catalog",
+    "description": "Trang danh mục nội thất với tìm kiếm debounce, lưới ảo hóa bằng TanStack Virtual, tính toán bố cục lưới và khôi phục vị trí cuộn."
+   },
+   {
+    "id": "layer:product",
+    "name": "Tính năng Chi tiết sản phẩm",
+    "description": "Trang chi tiết sản phẩm với trình xem 360°, tải và giải mã frame ảnh, tóm tắt asset và nút khởi chạy job xử lý."
+   },
+   {
+    "id": "layer:jobs",
+    "name": "Tính năng Jobs",
+    "description": "Trang theo dõi job xử lý asset với polling trạng thái, lưu trữ job đã xong và badge điều hướng hiển thị số job đang chạy."
+   },
+   {
+    "id": "layer:core",
+    "name": "Thư viện lõi",
+    "description": "API client gọi backend Phiro mock, cấu hình QueryClient của TanStack Query, các kiểu dữ liệu dùng chung và hook useDebouncedValue."
+   },
+   {
+    "id": "layer:test",
+    "name": "Kiểm thử",
+    "description": "Unit test và integration test bằng Vitest/Testing Library cùng hạ tầng test: MSW server, fixtures, hàm render bọc provider và file setup."
+   },
+   {
+    "id": "layer:config",
+    "name": "Cấu hình & Tài liệu",
+    "description": "Cấu hình build Vite, TypeScript, oxlint, biến môi trường mẫu, package.json và README hướng dẫn chạy dự án."
+   },
+   {
+    "id": "layer:infrastructure",
+    "name": "Hạ tầng triển khai",
+    "description": "Dockerfile multi-stage, docker-compose và template nginx dùng để build và phục vụ bản frontend tĩnh trong container."
+   }
+  ]
+ },
+ "nodeSummaryIndex": {
+  "file:src/features/product/ProductPage.tsx": {
+   "name": "ProductPage.tsx",
+   "type": "file",
+   "summary": "Component trang chi tiết sản phẩm: lấy productId từ route, tải tóm tắt asset và danh sách frame 360°, hiển thị Viewer360, thông tin sản phẩm, StatusBadge và nút StartJobButton; xử lý lỗi 404 và trạng thái loading."
+  },
+  "file:src/features/product/Viewer360.tsx": {
+   "name": "Viewer360.tsx",
+   "type": "file",
+   "summary": "Component trình xem 360° vẽ frame lên canvas, hỗ trợ kéo để xoay, tự quay, zoom bằng pinch/bánh xe/nút và pan; dùng useFrameBitmaps để tải ảnh dần dần."
+  },
+  "file:src/features/product/api.ts": {
+   "name": "api.ts",
+   "type": "file",
+   "summary": "Định nghĩa queryOptions của TanStack Query để lấy chi tiết asset và danh sách frame 360° của một sản phẩm qua apiRequest."
+  },
+  "file:src/features/product/frameMath.test.ts": {
+   "name": "frameMath.test.ts",
+   "type": "file",
+   "summary": "Unit test cho các hàm toán học của trình xem 360°: wrapIndex, progressiveLoadOrder, nearestLoadedIndex, indexAfterDrag, clampZoom và clampPan."
+  },
+  "file:src/features/product/frameMath.ts": {
+   "name": "frameMath.ts",
+   "type": "file",
+   "summary": "Các hàm thuần tuý cho trình xem 360°: quay vòng chỉ số frame, thứ tự tải tiến dần, tìm frame đã tải gần nhất, tính frame sau khi kéo, và giới hạn zoom/pan."
+  },
+  "file:src/features/product/useAssetSummary.ts": {
+   "name": "useAssetSummary.ts",
+   "type": "file",
+   "summary": "Hook trả về tóm tắt asset của sản phẩm, ưu tiên lấy từ state điều hướng hoặc cache trang catalog, chỉ gọi API khi deep link không có dữ liệu cache."
+  },
+  "file:src/features/product/useFrameBitmaps.ts": {
+   "name": "useFrameBitmaps.ts",
+   "type": "file",
+   "summary": "Hook tải song song (tối đa 4 luồng) các frame 360° thành ImageBitmap theo thứ tự tiến dần, gom cập nhật state qua requestAnimationFrame và giải phóng bitmap khi huỷ."
+  },
+  "file:src/lib/api.test.ts": {
+   "name": "api.test.ts",
+   "type": "file",
+   "summary": "Test tích hợp dùng MSW cho apiRequest, ApiError, errorMessage và chính sách retry (shouldRetry, retryDelay) của query client."
+  },
+  "file:src/lib/api.ts": {
+   "name": "api.ts",
+   "type": "file",
+   "summary": "Lớp HTTP client dùng chung: định nghĩa ApiError, ghép base URL từ VITE_API_BASE_URL, gửi request JSON, chuyển response lỗi sang ApiError có Retry-After, và tạo thông báo lỗi thân thiện."
+  },
+  "file:src/lib/queryClient.ts": {
+   "name": "queryClient.ts",
+   "type": "file",
+   "summary": "Factory tạo QueryClient với staleTime/gcTime mặc định và chính sách retry: chỉ thử lại với lỗi 429/5xx, tôn trọng Retry-After, backoff mũ tối đa 8 giây."
+  },
+  "file:src/components/StatusBadge.tsx": {
+   "name": "StatusBadge.tsx",
+   "type": "file",
+   "summary": "Component hiển thị nhãn trạng thái (Draft, In review, Approved, Archived) của sản phẩm, ánh xạ AssetStatus sang nhãn và CSS class tương ứng."
+  },
+  "file:src/features/catalog/CatalogGrid.tsx": {
+   "name": "CatalogGrid.tsx",
+   "type": "file",
+   "summary": "Lưới sản phẩm ảo hóa theo cửa sổ (window virtualization) dùng TanStack Virtual: chia sản phẩm thành hàng theo layout đáp ứng, khôi phục vị trí cuộn theo history và tự động tải trang kế tiếp khi gần cuối danh sách."
+  },
+  "file:src/features/catalog/CatalogPage.tsx": {
+   "name": "CatalogPage.tsx",
+   "type": "file",
+   "summary": "Trang danh mục chính: đọc từ khóa tìm kiếm từ URL search params (TanStack Router), truy vấn vô hạn danh sách sản phẩm qua TanStack Query và hiển thị các trạng thái loading, lỗi, rỗng hoặc lưới sản phẩm."
+  },
+  "file:src/features/catalog/ProductCard.tsx": {
+   "name": "ProductCard.tsx",
+   "type": "file",
+   "summary": "Thẻ sản phẩm trong lưới danh mục: ảnh, tên, dự án và trạng thái, liên kết tới trang chi tiết sản phẩm kèm asset trong router state; kèm skeleton placeholder."
+  },
+  "file:src/features/catalog/SearchBar.tsx": {
+   "name": "SearchBar.tsx",
+   "type": "file",
+   "summary": "Thanh tìm kiếm sản phẩm có debounce 300ms, đồng bộ trạng thái nhập liệu cục bộ với query từ URL và gửi ngay khi submit form."
+  },
+  "file:src/features/catalog/api.ts": {
+   "name": "api.ts",
+   "type": "file",
+   "summary": "Lớp API cho danh mục: hàm lấy một trang sản phẩm theo cursor và factory infiniteQueryOptions của TanStack Query cho danh sách có tìm kiếm."
+  },
+  "file:src/features/catalog/useHistoryScrollOffset.ts": {
+   "name": "useHistoryScrollOffset.ts",
+   "type": "file",
+   "summary": "Hook ghi nhớ vị trí cuộn theo từng entry của history (khóa __TSR_key) để khôi phục khi quay lại trang danh mục."
+  },
+  "file:src/lib/types.ts": {
+   "name": "types.ts",
+   "type": "file",
+   "summary": "Định nghĩa kiểu dữ liệu dùng chung khớp với API backend: Asset, AssetPage, Frame, ProductFrames, Job cùng các union trạng thái."
+  },
+  "file:src/lib/useDebouncedValue.ts": {
+   "name": "useDebouncedValue.ts",
+   "type": "file",
+   "summary": "Hook generic trả về giá trị được debounce sau một khoảng trễ."
+  },
+  "file:src/features/jobs/JobRow.tsx": {
+   "name": "JobRow.tsx",
+   "type": "file",
+   "summary": "Component hiển thị một dòng job trong danh sách: tiêu đề liên kết tới sản phẩm, trạng thái, thanh tiến độ và nút hủy job đang chạy với thông báo lỗi theo mã HTTP."
+  },
+  "file:src/features/jobs/JobsPage.tsx": {
+   "name": "JobsPage.tsx",
+   "type": "file",
+   "summary": "Trang Jobs liệt kê toàn bộ job export với polling 1.5s, trạng thái rỗng/đang tải/lỗi và vùng live-region thông báo thay đổi trạng thái cho screen reader."
+  },
+  "file:src/features/jobs/api.ts": {
+   "name": "api.ts",
+   "type": "file",
+   "summary": "Lớp API cho tính năng jobs: tạo và hủy job, định nghĩa query key và queryOptions để tải danh sách job đồng thời đồng bộ vào archive cục bộ."
+  },
+  "file:src/features/jobs/jobArchive.test.ts": {
+   "name": "jobArchive.test.ts",
+   "type": "file",
+   "summary": "Unit test cho jobArchive: kiểm tra mergeJob không giảm tiến độ và giữ nhãn/sản phẩm, cùng hành vi recordJobs và markMissingAsExpired trên localStorage."
+  },
+  "file:src/features/jobs/jobArchive.ts": {
+   "name": "jobArchive.ts",
+   "type": "file",
+   "summary": "Kho lưu trữ job phía client dựa trên localStorage với cache trong bộ nhớ, giới hạn 200 job, hợp nhất cập nhật đơn điệu và đồng bộ giữa các tab qua storage event; cung cấp hook useJobArchive."
+  },
+  "file:src/features/jobs/jobStatus.ts": {
+   "name": "jobStatus.ts",
+   "type": "file",
+   "summary": "Định nghĩa tập trạng thái đang hoạt động (queued, running) và nhãn hiển thị cho từng JobStatus."
+  },
+  "file:src/features/jobs/useJobs.ts": {
+   "name": "useJobs.ts",
+   "type": "file",
+   "summary": "Hook kết hợp archive cục bộ với query server: sắp xếp job, đếm job đang theo dõi và chỉ polling khi còn job hoạt động."
+  },
+  "file:src/features/product/StartJobButton.tsx": {
+   "name": "StartJobButton.tsx",
+   "type": "file",
+   "summary": "Component trên trang sản phẩm cho phép khởi chạy job export render 360°, ghi job vào archive và hiển thị liên kết tới trang Jobs khi thành công."
+  },
+  "file:src/features/catalog/CatalogPage.test.tsx": {
+   "name": "CatalogPage.test.tsx",
+   "type": "file",
+   "summary": "Bộ integration test cho trang Catalog: render route thật với MSW mock API, kiểm tra hiển thị tổng số và sản phẩm, lazy-load ảnh, phân trang bằng cursor khi cuộn tới cuối, tìm kiếm có debounce đồng bộ với URL, trạng thái rỗng và lỗi có nút thử lại."
+  },
+  "file:src/features/jobs/JobsPage.test.tsx": {
+   "name": "JobsPage.test.tsx",
+   "type": "file",
+   "summary": "Bộ integration test cho trang Jobs: kiểm tra hiển thị trạng thái/tiến độ job, polling khi job đang chạy, lưu job đã xong vào archive cục bộ, luồng hủy job (kể cả khi job đã kết thúc trước), trạng thái rỗng và badge số job đang chạy trên thanh điều hướng."
+  },
+  "file:src/features/product/ProductPage.test.tsx": {
+   "name": "ProductPage.test.tsx",
+   "type": "file",
+   "summary": "Bộ integration test cho trang chi tiết sản phẩm: dùng lại dữ liệu từ cache catalog hoặc fetch khi mở từ deep link, fallback về product id khi lỗi, xoay trình xem 360° bằng slider, trạng thái not-found và luồng tạo job với phản hồi thành công/lỗi từ backend."
+  },
+  "file:src/test/fixtures.ts": {
+   "name": "fixtures.ts",
+   "type": "file",
+   "summary": "Các factory tạo dữ liệu giả (Asset, AssetPage, Frame, Job) có kiểu chặt theo src/lib/types.ts, dùng chung cho các bộ test."
+  },
+  "file:src/test/render.tsx": {
+   "name": "render.tsx",
+   "type": "file",
+   "summary": "Tiện ích render cho test: tạo QueryClient không retry và render toàn bộ ứng dụng qua TanStack Router với memory history, hoặc render một component trong QueryClientProvider."
+  },
+  "file:src/test/server.ts": {
+   "name": "server.ts",
+   "type": "file",
+   "summary": "Khởi tạo một instance MSW server dùng chung (chưa có handler mặc định) để các test đăng ký mock HTTP riêng qua server.use."
+  },
+  "file:src/test/setup.ts": {
+   "name": "setup.ts",
+   "type": "file",
+   "summary": "File setup toàn cục cho Vitest: nạp jest-dom matcher, stub ResizeObserver, scrollTo, canvas getContext và createImageBitmap cho môi trường jsdom, đồng thời quản lý vòng đời MSW server (listen, reset handler, close) và dọn localStorage sau mỗi test."
+  },
+  "file:src/components/Layout.tsx": {
+   "name": "Layout.tsx",
+   "type": "file",
+   "summary": "Component layout gốc của ứng dụng: skip link, header thương hiệu Oak & Atlas, thanh điều hướng Catalog/Jobs kèm badge và Outlet cho route con; kèm component PageLoading dùng làm pending UI."
+  },
+  "file:src/components/RouteError.tsx": {
+   "name": "RouteError.tsx",
+   "type": "file",
+   "summary": "Định nghĩa các component thông báo lỗi cấp route: RouteError (lỗi runtime) và NotFound (404), cùng dùng PageMessage nội bộ với link quay về catalog."
+  },
+  "file:src/features/jobs/JobsNavBadge.tsx": {
+   "name": "JobsNavBadge.tsx",
+   "type": "file",
+   "summary": "Badge trên thanh điều hướng hiển thị số job đang chạy, polling nền mỗi 5 giây qua hook useJobs và ẩn khi không có job nào."
+  },
+  "file:src/main.tsx": {
+   "name": "main.tsx",
+   "type": "file",
+   "summary": "Entry point của ứng dụng: tạo QueryClient và router, rồi mount cây React với StrictMode, QueryClientProvider và RouterProvider vào phần tử #root; nạp global CSS."
+  },
+  "file:src/router.tsx": {
+   "name": "router.tsx",
+   "type": "file",
+   "summary": "Cấu hình TanStack Router: định nghĩa root route (Layout, RouteError, NotFound), các route catalog '/' với search q được validate, product chi tiết và jobs được lazy-load, cùng hàm parse/stringify search tùy biến và factory createAppRouter."
+  },
+  "file:src/features/catalog/gridLayout.test.ts": {
+   "name": "gridLayout.test.ts",
+   "type": "file",
+   "summary": "Bộ unit test cho computeGridLayout và chunkIntoRows: kiểm tra số cột/gap trên desktop và điện thoại, tối thiểu hai cột, công thức rowHeight và việc chia sản phẩm thành các hàng."
+  },
+  "file:src/features/catalog/gridLayout.ts": {
+   "name": "gridLayout.ts",
+   "type": "file",
+   "summary": "Module thuần tính toán bố cục lưới catalog responsive (số cột, gap, độ rộng thẻ, chiều cao hàng) từ độ rộng container và chia danh sách thành các hàng cho virtualization."
+  },
+  "file:src/features/catalog/useGridLayout.test.tsx": {
+   "name": "useGridLayout.test.tsx",
+   "type": "file",
+   "summary": "Test cho hook useGridLayout, dùng component Probe và mock clientWidth để xác nhận lần mount lại bắt đầu từ layout đo gần nhất, tránh việc vị trí cuộn được khôi phục bị kẹp."
+  },
+  "file:src/features/catalog/useGridLayout.ts": {
+   "name": "useGridLayout.ts",
+   "type": "file",
+   "summary": "React hook đo độ rộng và offsetTop của phần tử lưới qua ResizeObserver, tính GridLayout tương ứng và cache layout đo gần nhất ở cấp module để lần mount sau khởi tạo đúng."
+  },
+  "service:.dockerignore": {
+   "name": ".dockerignore",
+   "type": "service",
+   "summary": "Danh sách loại trừ khỏi Docker build context: node_modules, dist, .git và các file log, giúp context nhẹ và tránh ghi đè dependency khi `COPY . .` trong Dockerfile."
+  },
+  "service:Dockerfile": {
+   "name": "Dockerfile",
+   "type": "service",
+   "summary": "Multi-stage build: stage Node 22 chạy `npm ci` và `npm run build` (Vite) để tạo `dist`, sau đó stage nginx 1.27 phục vụ file tĩnh và nạp `docker/nginx.conf.template` làm cấu hình, với `BACKEND_URL` mặc định trỏ tới host.docker.internal:8000."
+  },
+  "service:docker-compose.yml": {
+   "name": "docker-compose.yml",
+   "type": "service",
+   "summary": "Compose định nghĩa một service `web` build từ Dockerfile, ánh xạ cổng `${WEB_PORT:-8080}` vào 80, truyền `BACKEND_URL` và thêm host-gateway để container gọi được backend chạy trên máy host."
+  },
+  "config:.env.example": {
+   "name": ".env.example",
+   "type": "config",
+   "summary": "File mẫu biến môi trường: API_PROXY_TARGET đặt đích proxy /api và /img cho Vite dev/preview server, VITE_API_BASE_URL (tùy chọn) để gọi API trực tiếp qua CORS."
+  },
+  "config:.oxlintrc.json": {
+   "name": ".oxlintrc.json",
+   "type": "config",
+   "summary": "Cấu hình oxlint bật plugin react, typescript, oxc; báo lỗi vi phạm rules-of-hooks và cảnh báo only-export-components để Fast Refresh hoạt động đúng."
+  },
+  "document:README.md": {
+   "name": "README.md",
+   "type": "document",
+   "summary": "Tài liệu tổng quan frontend Oak & Atlas (tiếng Việt): cách chạy backend fork và frontend, test, build, Docker, cùng giải thích hiệu năng Catalog, trình xem 360°, Jobs, accessibility và cấu trúc thư mục."
+  },
+  "file:index.html": {
+   "name": "index.html",
+   "type": "file",
+   "summary": "HTML shell của ứng dụng Vite: khai báo meta (description, theme-color), favicon, tiêu đề 'Oak & Atlas · Furniture Catalog', thẻ #root và nạp module /src/main.tsx."
+  },
+  "config:package.json": {
+   "name": "package.json",
+   "type": "config",
+   "summary": "Manifest npm của furniture-catalog: script dev/build/lint/test/typecheck, phụ thuộc React 19 cùng TanStack Query/Router/Virtual, và devDependencies Vite, Vitest, Testing Library, MSW, oxlint, TypeScript."
+  },
+  "config:tsconfig.app.json": {
+   "name": "tsconfig.app.json",
+   "type": "config",
+   "summary": "Cấu hình TypeScript cho mã ứng dụng trong src: target ES2023 + DOM, moduleResolution bundler, jsx react-jsx, noEmit, kiểu vite/client, vitest/globals và jest-dom, cùng các rule lint nghiêm ngặt."
+  },
+  "config:tsconfig.json": {
+   "name": "tsconfig.json",
+   "type": "config",
+   "summary": "Cấu hình TypeScript gốc kiểu solution: không chứa file, chỉ tham chiếu tsconfig.app.json và tsconfig.node.json cho build theo project references (tsc -b)."
+  },
+  "config:tsconfig.node.json": {
+   "name": "tsconfig.node.json",
+   "type": "config",
+   "summary": "Cấu hình TypeScript cho môi trường Node, chỉ bao gồm vite.config.ts: module nodenext, kiểu node và vitest/config, noEmit."
+  },
+  "file:docker/nginx.conf.template": {
+   "name": "nginx.conf.template",
+   "type": "file",
+   "summary": "Template cấu hình nginx cho image production: phục vụ SPA tĩnh với fallback về index.html, cache immutable cho /assets/, bật gzip và reverse proxy các đường dẫn /api và /img tới ${BACKEND_URL}."
+  },
+  "file:src/features/catalog/catalog.css": {
+   "name": "catalog.css",
+   "type": "file",
+   "summary": "Stylesheet cho trang Catalog: toolbar và thanh tìm kiếm, lưới sản phẩm ảo hoá theo hàng, thẻ sản phẩm, skeleton loading với hiệu ứng shimmer và các breakpoint responsive."
+  },
+  "file:src/features/jobs/jobs.css": {
+   "name": "jobs.css",
+   "type": "file",
+   "summary": "Stylesheet cho trang Jobs: header, danh sách job với thanh tiến độ, các biến thể trạng thái (queued, done, failed, cancelled), ghi chú thành công/lỗi và layout rộng hơn từ 900px."
+  },
+  "file:src/features/product/product.css": {
+   "name": "product.css",
+   "type": "file",
+   "summary": "Stylesheet cho trang chi tiết sản phẩm: breadcrumb, layout hai cột, bảng thông tin sản phẩm, khu vực kích hoạt job, thông báo và toàn bộ giao diện trình xem 360° (stage, canvas, slider góc, zoom, tải ảnh hi-res)."
+  },
+  "file:src/styles/global.css": {
+   "name": "global.css",
+   "type": "file",
+   "summary": "Stylesheet toàn cục định nghĩa design token (màu, bo góc) bằng CSS custom properties, reset cơ bản, skip-link truy cập, header/điều hướng site và các thành phần dùng chung như button và badge."
+  },
+  "file:src/vite-env.d.ts": {
+   "name": "vite-env.d.ts",
+   "type": "file",
+   "summary": "File khai báo kiểu ambient tham chiếu type của vite/client và mở rộng ImportMetaEnv với biến tuỳ chọn VITE_API_BASE_URL."
+  },
+  "file:vite.config.ts": {
+   "name": "vite.config.ts",
+   "type": "file",
+   "summary": "Cấu hình Vite: plugin React, proxy /api và /img tới API_PROXY_TARGET (mặc định http://localhost:8000) cho cả dev server và preview, cùng cấu hình Vitest với jsdom, globals và file setup src/test/setup.ts."
+  }
+ },
+ "totalNodes": 61,
+ "totalEdges": 360
+}

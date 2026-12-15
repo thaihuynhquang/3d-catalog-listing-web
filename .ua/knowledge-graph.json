@@ -1,0 +1,5163 @@
+{
+  "version": "1.0.0",
+  "analysis": {
+    "version": 1,
+    "runId": "41af97b2-95b3-487f-81e6-c27551f647e2",
+    "status": "complete",
+    "expectedFiles": [
+      ".dockerignore",
+      ".env.example",
+      ".oxlintrc.json",
+      "Dockerfile",
+      "README.md",
+      "docker-compose.yml",
+      "docker/nginx.conf.template",
+      "index.html",
+      "package.json",
+      "src/components/Layout.tsx",
+      "src/components/RouteError.tsx",
+      "src/components/StatusBadge.tsx",
+      "src/features/catalog/CatalogGrid.tsx",
+      "src/features/catalog/CatalogPage.test.tsx",
+      "src/features/catalog/CatalogPage.tsx",
+      "src/features/catalog/ProductCard.tsx",
+      "src/features/catalog/SearchBar.tsx",
+      "src/features/catalog/api.ts",
+      "src/features/catalog/catalog.css",
+      "src/features/catalog/gridLayout.test.ts",
+      "src/features/catalog/gridLayout.ts",
+      "src/features/catalog/useGridLayout.test.tsx",
+      "src/features/catalog/useGridLayout.ts",
+      "src/features/catalog/useHistoryScrollOffset.ts",
+      "src/features/jobs/JobRow.tsx",
+      "src/features/jobs/JobsNavBadge.tsx",
+      "src/features/jobs/JobsPage.test.tsx",
+      "src/features/jobs/JobsPage.tsx",
+      "src/features/jobs/api.ts",
+      "src/features/jobs/jobArchive.test.ts",
+      "src/features/jobs/jobArchive.ts",
+      "src/features/jobs/jobStatus.ts",
+      "src/features/jobs/jobs.css",
+      "src/features/jobs/useJobs.ts",
+      "src/features/product/ProductPage.test.tsx",
+      "src/features/product/ProductPage.tsx",
+      "src/features/product/StartJobButton.tsx",
+      "src/features/product/Viewer360.tsx",
+      "src/features/product/api.ts",
+      "src/features/product/frameMath.test.ts",
+      "src/features/product/frameMath.ts",
+      "src/features/product/product.css",
+      "src/features/product/useAssetSummary.ts",
+      "src/features/product/useFrameBitmaps.ts",
+      "src/lib/api.test.ts",
+      "src/lib/api.ts",
+      "src/lib/queryClient.ts",
+      "src/lib/types.ts",
+      "src/lib/useDebouncedValue.ts",
+      "src/main.tsx",
+      "src/router.tsx",
+      "src/styles/global.css",
+      "src/test/fixtures.ts",
+      "src/test/render.tsx",
+      "src/test/server.ts",
+      "src/test/setup.ts",
+      "src/vite-env.d.ts",
+      "tsconfig.app.json",
+      "tsconfig.json",
+      "tsconfig.node.json",
+      "vite.config.ts"
+    ],
+    "completedFiles": [
+      ".dockerignore",
+      ".env.example",
+      ".oxlintrc.json",
+      "Dockerfile",
+      "README.md",
+      "docker-compose.yml",
+      "docker/nginx.conf.template",
+      "index.html",
+      "package.json",
+      "src/components/Layout.tsx",
+      "src/components/RouteError.tsx",
+      "src/components/StatusBadge.tsx",
+      "src/features/catalog/CatalogGrid.tsx",
+      "src/features/catalog/CatalogPage.test.tsx",
+      "src/features/catalog/CatalogPage.tsx",
+      "src/features/catalog/ProductCard.tsx",
+      "src/features/catalog/SearchBar.tsx",
+      "src/features/catalog/api.ts",
+      "src/features/catalog/catalog.css",
+      "src/features/catalog/gridLayout.test.ts",
+      "src/features/catalog/gridLayout.ts",
+      "src/features/catalog/useGridLayout.test.tsx",
+      "src/features/catalog/useGridLayout.ts",
+      "src/features/catalog/useHistoryScrollOffset.ts",
+      "src/features/jobs/JobRow.tsx",
+      "src/features/jobs/JobsNavBadge.tsx",
+      "src/features/jobs/JobsPage.test.tsx",
+      "src/features/jobs/JobsPage.tsx",
+      "src/features/jobs/api.ts",
+      "src/features/jobs/jobArchive.test.ts",
+      "src/features/jobs/jobArchive.ts",
+      "src/features/jobs/jobStatus.ts",
+      "src/features/jobs/jobs.css",
+      "src/features/jobs/useJobs.ts",
+      "src/features/product/ProductPage.test.tsx",
+      "src/features/product/ProductPage.tsx",
+      "src/features/product/StartJobButton.tsx",
+      "src/features/product/Viewer360.tsx",
+      "src/features/product/api.ts",
+      "src/features/product/frameMath.test.ts",
+      "src/features/product/frameMath.ts",
+      "src/features/product/product.css",
+      "src/features/product/useAssetSummary.ts",
+      "src/features/product/useFrameBitmaps.ts",
+      "src/lib/api.test.ts",
+      "src/lib/api.ts",
+      "src/lib/queryClient.ts",
+      "src/lib/types.ts",
+      "src/lib/useDebouncedValue.ts",
+      "src/main.tsx",
+      "src/router.tsx",
+      "src/styles/global.css",
+      "src/test/fixtures.ts",
+      "src/test/render.tsx",
+      "src/test/server.ts",
+      "src/test/setup.ts",
+      "src/vite-env.d.ts",
+      "tsconfig.app.json",
+      "tsconfig.json",
+      "tsconfig.node.json",
+      "vite.config.ts"
+    ],
+    "failures": []
+  },
+  "project": {
+    "name": "furniture-catalog",
+    "languages": [
+      "css",
+      "dockerfile",
+      "html",
+      "json",
+      "markdown",
+      "typescript",
+      "yaml"
+    ],
+    "frameworks": [
+      "React",
+      "TanStack Query",
+      "TanStack Router",
+      "TanStack Virtual",
+      "Vite",
+      "Vitest",
+      "Testing Library",
+      "MSW",
+      "Docker",
+      "Docker Compose"
+    ],
+    "description": "Frontend React + Vite + TanStack Query/Router cho danh mục nội thất Oak & Atlas, gồm trang Catalog (10.000 sản phẩm, infinite scroll, tìm kiếm), trang chi tiết sản phẩm với trình xem 360° và trang theo dõi các render-publish job. Ứng dụng chạy trên desktop, tablet và điện thoại, kết nối tới backend FastAPI mock (bản fork).",
+    "analyzedAt": "2026-12-15T17:41:22.120Z",
+    "gitCommitHash": "529fdbd2eb22b0cb361bba66475502eeaeba0904"
+  },
+  "nodes": [
+    {
+      "id": "file:src/features/product/ProductPage.tsx",
+      "type": "file",
+      "name": "ProductPage.tsx",
+      "filePath": "src/features/product/ProductPage.tsx",
+      "summary": "Component trang chi tiết sản phẩm: lấy productId từ route, tải tóm tắt asset và danh sách frame 360°, hiển thị Viewer360, thông tin sản phẩm, StatusBadge và nút StartJobButton; xử lý lỗi 404 và trạng thái loading.",
+      "tags": [
+        "component",
+        "trang-chi-tiết",
+        "react-query",
+        "routing",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/features/product/Viewer360.tsx",
+      "type": "file",
+      "name": "Viewer360.tsx",
+      "filePath": "src/features/product/Viewer360.tsx",
+      "summary": "Component trình xem 360° vẽ frame lên canvas, hỗ trợ kéo để xoay, tự quay, zoom bằng pinch/bánh xe/nút và pan; dùng useFrameBitmaps để tải ảnh dần dần.",
+      "tags": [
+        "component",
+        "trình-xem-360",
+        "canvas",
+        "tương-tác-pointer"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Dùng useLayoutEffect để vẽ canvas đồng bộ trước khi paint và useRef để theo dõi gesture đa con trỏ (pinch) mà không gây re-render."
+    },
+    {
+      "id": "file:src/features/product/api.ts",
+      "type": "file",
+      "name": "api.ts",
+      "filePath": "src/features/product/api.ts",
+      "summary": "Định nghĩa queryOptions của TanStack Query để lấy chi tiết asset và danh sách frame 360° của một sản phẩm qua apiRequest.",
+      "tags": [
+        "api-client",
+        "react-query",
+        "query-options",
+        "sản-phẩm"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/product/frameMath.test.ts",
+      "type": "file",
+      "name": "frameMath.test.ts",
+      "filePath": "src/features/product/frameMath.test.ts",
+      "summary": "Unit test cho các hàm toán học của trình xem 360°: wrapIndex, progressiveLoadOrder, nearestLoadedIndex, indexAfterDrag, clampZoom và clampPan.",
+      "tags": [
+        "test",
+        "unit-test",
+        "toán-học-frame"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/product/frameMath.ts",
+      "type": "file",
+      "name": "frameMath.ts",
+      "filePath": "src/features/product/frameMath.ts",
+      "summary": "Các hàm thuần tuý cho trình xem 360°: quay vòng chỉ số frame, thứ tự tải tiến dần, tìm frame đã tải gần nhất, tính frame sau khi kéo, và giới hạn zoom/pan.",
+      "tags": [
+        "utility",
+        "pure-function",
+        "toán-học-frame",
+        "trình-xem-360",
+        "tested"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/product/useAssetSummary.ts",
+      "type": "file",
+      "name": "useAssetSummary.ts",
+      "filePath": "src/features/product/useAssetSummary.ts",
+      "summary": "Hook trả về tóm tắt asset của sản phẩm, ưu tiên lấy từ state điều hướng hoặc cache trang catalog, chỉ gọi API khi deep link không có dữ liệu cache.",
+      "tags": [
+        "hook",
+        "react-query",
+        "cache",
+        "deep-link"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/product/useFrameBitmaps.ts",
+      "type": "file",
+      "name": "useFrameBitmaps.ts",
+      "filePath": "src/features/product/useFrameBitmaps.ts",
+      "summary": "Hook tải song song (tối đa 4 luồng) các frame 360° thành ImageBitmap theo thứ tự tiến dần, gom cập nhật state qua requestAnimationFrame và giải phóng bitmap khi huỷ.",
+      "tags": [
+        "hook",
+        "tải-ảnh",
+        "concurrency",
+        "hiệu-năng"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Mẫu worker pool đơn giản bằng nhiều async function dùng chung một hàng đợi; AbortController huỷ fetch khi effect cleanup."
+    },
+    {
+      "id": "file:src/lib/api.test.ts",
+      "type": "file",
+      "name": "api.test.ts",
+      "filePath": "src/lib/api.test.ts",
+      "summary": "Test tích hợp dùng MSW cho apiRequest, ApiError, errorMessage và chính sách retry (shouldRetry, retryDelay) của query client.",
+      "tags": [
+        "test",
+        "msw",
+        "api-client",
+        "retry"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/api.ts",
+      "type": "file",
+      "name": "api.ts",
+      "filePath": "src/lib/api.ts",
+      "summary": "Lớp HTTP client dùng chung: định nghĩa ApiError, ghép base URL từ VITE_API_BASE_URL, gửi request JSON, chuyển response lỗi sang ApiError có Retry-After, và tạo thông báo lỗi thân thiện.",
+      "tags": [
+        "api-client",
+        "xử-lý-lỗi",
+        "http",
+        "utility",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/queryClient.ts",
+      "type": "file",
+      "name": "queryClient.ts",
+      "filePath": "src/lib/queryClient.ts",
+      "summary": "Factory tạo QueryClient với staleTime/gcTime mặc định và chính sách retry: chỉ thử lại với lỗi 429/5xx, tôn trọng Retry-After, backoff mũ tối đa 8 giây.",
+      "tags": [
+        "factory",
+        "config",
+        "react-query",
+        "retry",
+        "tested"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/product/ProductPage.tsx:ProductPage",
+      "type": "function",
+      "name": "ProductPage",
+      "filePath": "src/features/product/ProductPage.tsx",
+      "lineRange": [
+        13,
+        102
+      ],
+      "summary": "Component trang sản phẩm kết hợp useAssetSummary, framesQueryOptions và Viewer360; hiển thị trang 404 khi frame không tồn tại.",
+      "tags": [
+        "component",
+        "trang-chi-tiết",
+        "react"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/features/product/Viewer360.tsx:Viewer360",
+      "type": "function",
+      "name": "Viewer360",
+      "filePath": "src/features/product/Viewer360.tsx",
+      "lineRange": [
+        36,
+        254
+      ],
+      "summary": "Component trình xem 360° quản lý chỉ số frame, trạng thái zoom/pan, kéo xoay, tự quay và vẽ bitmap lên canvas.",
+      "tags": [
+        "component",
+        "canvas",
+        "tương-tác-pointer"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/features/product/api.ts:assetQueryOptions",
+      "type": "function",
+      "name": "assetQueryOptions",
+      "filePath": "src/features/product/api.ts",
+      "lineRange": [
+        5,
+        11
+      ],
+      "summary": "Tạo queryOptions lấy chi tiết asset theo productId với staleTime vô hạn.",
+      "tags": [
+        "query-options",
+        "react-query"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/product/api.ts:framesQueryOptions",
+      "type": "function",
+      "name": "framesQueryOptions",
+      "filePath": "src/features/product/api.ts",
+      "lineRange": [
+        13,
+        19
+      ],
+      "summary": "Tạo queryOptions lấy danh sách frame 360° của sản phẩm với staleTime vô hạn.",
+      "tags": [
+        "query-options",
+        "react-query"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/product/frameMath.ts:wrapIndex",
+      "type": "function",
+      "name": "wrapIndex",
+      "filePath": "src/features/product/frameMath.ts",
+      "lineRange": [
+        1,
+        3
+      ],
+      "summary": "Quay vòng chỉ số frame vào khoảng [0, count), xử lý cả số âm.",
+      "tags": [
+        "utility",
+        "pure-function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/product/frameMath.ts:progressiveLoadOrder",
+      "type": "function",
+      "name": "progressiveLoadOrder",
+      "filePath": "src/features/product/frameMath.ts",
+      "lineRange": [
+        5,
+        18
+      ],
+      "summary": "Sinh thứ tự tải frame theo bước chia đôi để có vòng xoay thô sớm trước khi tải đủ.",
+      "tags": [
+        "utility",
+        "pure-function",
+        "tải-tiến-dần"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/product/frameMath.ts:nearestLoadedIndex",
+      "type": "function",
+      "name": "nearestLoadedIndex",
+      "filePath": "src/features/product/frameMath.ts",
+      "lineRange": [
+        20,
+        28
+      ],
+      "summary": "Tìm frame đã tải gần nhất với frame mục tiêu theo cả hai chiều vòng tròn, trả về -1 nếu chưa có.",
+      "tags": [
+        "utility",
+        "pure-function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/product/frameMath.ts:indexAfterDrag",
+      "type": "function",
+      "name": "indexAfterDrag",
+      "filePath": "src/features/product/frameMath.ts",
+      "lineRange": [
+        30,
+        32
+      ],
+      "summary": "Tính chỉ số frame mới từ khoảng kéo ngang và số pixel cho mỗi frame.",
+      "tags": [
+        "utility",
+        "pure-function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/product/frameMath.ts:clampZoom",
+      "type": "function",
+      "name": "clampZoom",
+      "filePath": "src/features/product/frameMath.ts",
+      "lineRange": [
+        37,
+        39
+      ],
+      "summary": "Giới hạn mức zoom trong khoảng MIN_ZOOM đến MAX_ZOOM.",
+      "tags": [
+        "utility",
+        "pure-function",
+        "zoom"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/product/frameMath.ts:clampPan",
+      "type": "function",
+      "name": "clampPan",
+      "filePath": "src/features/product/frameMath.ts",
+      "lineRange": [
+        41,
+        45
+      ],
+      "summary": "Giới hạn độ pan theo mức zoom và kích thước khung để ảnh không trượt ra ngoài.",
+      "tags": [
+        "utility",
+        "pure-function",
+        "zoom"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/product/useAssetSummary.ts:useCachedAsset",
+      "type": "function",
+      "name": "useCachedAsset",
+      "filePath": "src/features/product/useAssetSummary.ts",
+      "lineRange": [
+        10,
+        23
+      ],
+      "summary": "Tìm asset trong state của location hoặc trong cache infinite query ['assets'] của catalog.",
+      "tags": [
+        "hook",
+        "cache"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/product/useAssetSummary.ts:useAssetSummary",
+      "type": "function",
+      "name": "useAssetSummary",
+      "filePath": "src/features/product/useAssetSummary.ts",
+      "lineRange": [
+        25,
+        29
+      ],
+      "summary": "Trả về asset từ cache nếu có, nếu không thì bật query assetQueryOptions để tải từ API.",
+      "tags": [
+        "hook",
+        "react-query",
+        "deep-link"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/product/useFrameBitmaps.ts:useFrameBitmaps",
+      "type": "function",
+      "name": "useFrameBitmaps",
+      "filePath": "src/features/product/useFrameBitmaps.ts",
+      "lineRange": [
+        25,
+        74
+      ],
+      "summary": "Hook tải các frame thành ImageBitmap với 4 worker đồng thời, báo tiến độ và lỗi, huỷ và giải phóng khi thay đổi đầu vào.",
+      "tags": [
+        "hook",
+        "concurrency",
+        "tải-ảnh"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/lib/api.ts:ApiError",
+      "type": "class",
+      "name": "ApiError",
+      "filePath": "src/lib/api.ts",
+      "lineRange": [
+        3,
+        15
+      ],
+      "summary": "Lớp lỗi API mang status, code và retryAfterMs để phục vụ hiển thị lỗi và chính sách retry.",
+      "tags": [
+        "xử-lý-lỗi",
+        "data-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/api.ts:resolveUrl",
+      "type": "function",
+      "name": "resolveUrl",
+      "filePath": "src/lib/api.ts",
+      "lineRange": [
+        17,
+        20
+      ],
+      "summary": "Ghép đường dẫn tương đối với API_BASE_URL, giữ nguyên URL tuyệt đối.",
+      "tags": [
+        "utility",
+        "url"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/api.ts:toApiError",
+      "type": "function",
+      "name": "toApiError",
+      "filePath": "src/lib/api.ts",
+      "lineRange": [
+        28,
+        40
+      ],
+      "summary": "Chuyển Response lỗi sang ApiError, đọc định dạng lỗi chung và header Retry-After, fallback về statusText.",
+      "tags": [
+        "xử-lý-lỗi",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/api.ts:apiRequest",
+      "type": "function",
+      "name": "apiRequest",
+      "filePath": "src/lib/api.ts",
+      "lineRange": [
+        48,
+        57
+      ],
+      "summary": "Hàm fetch JSON generic hỗ trợ GET/POST, AbortSignal, và ném ApiError khi response không ok.",
+      "tags": [
+        "api-client",
+        "http"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/api.ts:errorMessage",
+      "type": "function",
+      "name": "errorMessage",
+      "filePath": "src/lib/api.ts",
+      "lineRange": [
+        59,
+        66
+      ],
+      "summary": "Tạo thông báo lỗi thân thiện cho người dùng, có thông điệp riêng cho lỗi 429.",
+      "tags": [
+        "xử-lý-lỗi",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/queryClient.ts:shouldRetry",
+      "type": "function",
+      "name": "shouldRetry",
+      "filePath": "src/lib/queryClient.ts",
+      "lineRange": [
+        6,
+        10
+      ],
+      "summary": "Quyết định retry: tối đa 3 lần, chỉ với lỗi 429/5xx hoặc lỗi không phải ApiError.",
+      "tags": [
+        "retry",
+        "policy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/queryClient.ts:retryDelay",
+      "type": "function",
+      "name": "retryDelay",
+      "filePath": "src/lib/queryClient.ts",
+      "lineRange": [
+        12,
+        15
+      ],
+      "summary": "Tính độ trễ retry theo Retry-After hoặc backoff mũ giới hạn 8 giây.",
+      "tags": [
+        "retry",
+        "backoff"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/queryClient.ts:createQueryClient",
+      "type": "function",
+      "name": "createQueryClient",
+      "filePath": "src/lib/queryClient.ts",
+      "lineRange": [
+        17,
+        30
+      ],
+      "summary": "Tạo QueryClient với cấu hình mặc định cho queries và tắt retry cho mutations.",
+      "tags": [
+        "factory",
+        "react-query",
+        "config"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/StatusBadge.tsx",
+      "type": "file",
+      "name": "StatusBadge.tsx",
+      "filePath": "src/components/StatusBadge.tsx",
+      "summary": "Component hiển thị nhãn trạng thái (Draft, In review, Approved, Archived) của sản phẩm, ánh xạ AssetStatus sang nhãn và CSS class tương ứng.",
+      "tags": [
+        "component",
+        "ui",
+        "status-badge"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/StatusBadge.tsx:StatusBadge",
+      "type": "function",
+      "name": "StatusBadge",
+      "filePath": "src/components/StatusBadge.tsx",
+      "lineRange": [
+        10,
+        12
+      ],
+      "summary": "Render thẻ <span> với class badge--<status> và nhãn tiếng Anh tương ứng từ bảng LABELS.",
+      "tags": [
+        "component",
+        "ui",
+        "presentational"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/catalog/CatalogGrid.tsx",
+      "type": "file",
+      "name": "CatalogGrid.tsx",
+      "filePath": "src/features/catalog/CatalogGrid.tsx",
+      "summary": "Lưới sản phẩm ảo hóa theo cửa sổ (window virtualization) dùng TanStack Virtual: chia sản phẩm thành hàng theo layout đáp ứng, khôi phục vị trí cuộn theo history và tự động tải trang kế tiếp khi gần cuối danh sách.",
+      "tags": [
+        "component",
+        "virtualization",
+        "infinite-scroll",
+        "catalog"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Dùng useWindowVirtualizer với scrollMargin và initialOffset để kết hợp lưới CSS nhiều cột với ảo hóa theo hàng."
+    },
+    {
+      "id": "function:src/features/catalog/CatalogGrid.tsx:CatalogGrid",
+      "type": "function",
+      "name": "CatalogGrid",
+      "filePath": "src/features/catalog/CatalogGrid.tsx",
+      "lineRange": [
+        22,
+        91
+      ],
+      "summary": "Component lưới ảo hóa: tính số cột qua useGridLayout, ảo hóa các hàng, render ProductCard hoặc skeleton cho hàng loader, gọi onLoadMore khi còn PREFETCH_ROWS hàng cuối và gán độ ưu tiên tải ảnh cho các thẻ đầu.",
+      "tags": [
+        "component",
+        "virtualization",
+        "infinite-scroll",
+        "performance"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/features/catalog/CatalogPage.tsx",
+      "type": "file",
+      "name": "CatalogPage.tsx",
+      "filePath": "src/features/catalog/CatalogPage.tsx",
+      "summary": "Trang danh mục chính: đọc từ khóa tìm kiếm từ URL search params (TanStack Router), truy vấn vô hạn danh sách sản phẩm qua TanStack Query và hiển thị các trạng thái loading, lỗi, rỗng hoặc lưới sản phẩm.",
+      "tags": [
+        "component",
+        "page",
+        "catalog",
+        "data-fetching",
+        "routing",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/features/catalog/CatalogPage.tsx:CatalogPage",
+      "type": "function",
+      "name": "CatalogPage",
+      "filePath": "src/features/catalog/CatalogPage.tsx",
+      "lineRange": [
+        13,
+        101
+      ],
+      "summary": "Page component đồng bộ query với URL, dùng useInfiniteQuery(assetsQueryOptions), cuộn lên đầu khi query đổi và render toolbar tìm kiếm cùng CatalogGrid, thông báo lỗi có nút thử lại hoặc trạng thái rỗng.",
+      "tags": [
+        "component",
+        "page",
+        "data-fetching",
+        "state-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/features/catalog/CatalogPage.tsx:CatalogSkeleton",
+      "type": "function",
+      "name": "CatalogSkeleton",
+      "filePath": "src/features/catalog/CatalogPage.tsx",
+      "lineRange": [
+        105,
+        113
+      ],
+      "summary": "Khung skeleton gồm 12 ProductCardSkeleton hiển thị trong lúc tải trang đầu tiên.",
+      "tags": [
+        "component",
+        "skeleton",
+        "loading-state"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/catalog/ProductCard.tsx",
+      "type": "file",
+      "name": "ProductCard.tsx",
+      "filePath": "src/features/catalog/ProductCard.tsx",
+      "summary": "Thẻ sản phẩm trong lưới danh mục: ảnh, tên, dự án và trạng thái, liên kết tới trang chi tiết sản phẩm kèm asset trong router state; kèm skeleton placeholder.",
+      "tags": [
+        "component",
+        "ui",
+        "catalog",
+        "accessibility"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Dùng memo() để tránh render lại thẻ trong lưới ảo hóa; fetchPriority và loading tối ưu LCP."
+    },
+    {
+      "id": "function:src/features/catalog/ProductCard.tsx:ProductCard",
+      "type": "function",
+      "name": "ProductCard",
+      "filePath": "src/features/catalog/ProductCard.tsx",
+      "lineRange": [
+        14,
+        40
+      ],
+      "summary": "Component memo hóa render listitem có aria-posinset/setsize, Link tới /products/$productId truyền asset qua state, ảnh với loading/fetchPriority theo priority và StatusBadge.",
+      "tags": [
+        "component",
+        "memoized",
+        "navigation",
+        "performance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/catalog/ProductCard.tsx:ProductCardSkeleton",
+      "type": "function",
+      "name": "ProductCardSkeleton",
+      "filePath": "src/features/catalog/ProductCard.tsx",
+      "lineRange": [
+        42,
+        52
+      ],
+      "summary": "Placeholder skeleton của thẻ sản phẩm, ẩn khỏi trình đọc màn hình.",
+      "tags": [
+        "component",
+        "skeleton",
+        "loading-state"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/catalog/SearchBar.tsx",
+      "type": "file",
+      "name": "SearchBar.tsx",
+      "filePath": "src/features/catalog/SearchBar.tsx",
+      "summary": "Thanh tìm kiếm sản phẩm có debounce 300ms, đồng bộ trạng thái nhập liệu cục bộ với query từ URL và gửi ngay khi submit form.",
+      "tags": [
+        "component",
+        "search",
+        "debounce",
+        "form"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/features/catalog/SearchBar.tsx:SearchBar",
+      "type": "function",
+      "name": "SearchBar",
+      "filePath": "src/features/catalog/SearchBar.tsx",
+      "lineRange": [
+        12,
+        57
+      ],
+      "summary": "Component điều khiển ô tìm kiếm: giữ text cục bộ, đồng bộ lại khi prop query đổi (derived state trong render), gọi onQueryChange khi giá trị debounce thay đổi hoặc khi submit.",
+      "tags": [
+        "component",
+        "search",
+        "debounce",
+        "controlled-input"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/features/catalog/api.ts",
+      "type": "file",
+      "name": "api.ts",
+      "filePath": "src/features/catalog/api.ts",
+      "summary": "Lớp API cho danh mục: hàm lấy một trang sản phẩm theo cursor và factory infiniteQueryOptions của TanStack Query cho danh sách có tìm kiếm.",
+      "tags": [
+        "api-client",
+        "data-fetching",
+        "pagination",
+        "service"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/catalog/api.ts:fetchAssetPage",
+      "type": "function",
+      "name": "fetchAssetPage",
+      "filePath": "src/features/catalog/api.ts",
+      "lineRange": [
+        13,
+        18
+      ],
+      "summary": "Gọi GET /api/assets với limit=PAGE_SIZE, q và cursor tùy chọn, hỗ trợ AbortSignal.",
+      "tags": [
+        "api-client",
+        "pagination",
+        "http"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/catalog/api.ts:assetsQueryOptions",
+      "type": "function",
+      "name": "assetsQueryOptions",
+      "filePath": "src/features/catalog/api.ts",
+      "lineRange": [
+        20,
+        28
+      ],
+      "summary": "Tạo infiniteQueryOptions với queryKey [assets, {query}], phân trang theo next_cursor và giữ dữ liệu cũ (keepPreviousData) khi đổi query.",
+      "tags": [
+        "factory",
+        "data-fetching",
+        "pagination",
+        "query-options"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/catalog/useHistoryScrollOffset.ts",
+      "type": "file",
+      "name": "useHistoryScrollOffset.ts",
+      "filePath": "src/features/catalog/useHistoryScrollOffset.ts",
+      "summary": "Hook ghi nhớ vị trí cuộn theo từng entry của history (khóa __TSR_key) để khôi phục khi quay lại trang danh mục.",
+      "tags": [
+        "hook",
+        "scroll-restoration",
+        "routing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/catalog/useHistoryScrollOffset.ts:useHistoryScrollOffset",
+      "type": "function",
+      "name": "useHistoryScrollOffset",
+      "filePath": "src/features/catalog/useHistoryScrollOffset.ts",
+      "lineRange": [
+        6,
+        16
+      ],
+      "summary": "Trả về offset cuộn đã lưu cho history entry hiện tại và lưu window.scrollY vào Map module-level khi unmount hoặc đổi key.",
+      "tags": [
+        "hook",
+        "scroll-restoration",
+        "state"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/types.ts",
+      "type": "file",
+      "name": "types.ts",
+      "filePath": "src/lib/types.ts",
+      "summary": "Định nghĩa kiểu dữ liệu dùng chung khớp với API backend: Asset, AssetPage, Frame, ProductFrames, Job cùng các union trạng thái.",
+      "tags": [
+        "type-definition",
+        "data-model",
+        "shared"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/useDebouncedValue.ts",
+      "type": "file",
+      "name": "useDebouncedValue.ts",
+      "filePath": "src/lib/useDebouncedValue.ts",
+      "summary": "Hook generic trả về giá trị được debounce sau một khoảng trễ.",
+      "tags": [
+        "hook",
+        "utility",
+        "debounce"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/useDebouncedValue.ts:useDebouncedValue",
+      "type": "function",
+      "name": "useDebouncedValue",
+      "filePath": "src/lib/useDebouncedValue.ts",
+      "lineRange": [
+        3,
+        12
+      ],
+      "summary": "Hook generic dùng setTimeout trong useEffect để cập nhật giá trị sau delayMs, hủy timer khi giá trị đổi.",
+      "tags": [
+        "hook",
+        "utility",
+        "debounce"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/jobs/JobRow.tsx",
+      "type": "file",
+      "name": "JobRow.tsx",
+      "filePath": "src/features/jobs/JobRow.tsx",
+      "summary": "Component hiển thị một dòng job trong danh sách: tiêu đề liên kết tới sản phẩm, trạng thái, thanh tiến độ và nút hủy job đang chạy với thông báo lỗi theo mã HTTP.",
+      "tags": [
+        "component",
+        "jobs",
+        "mutation",
+        "accessibility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/features/jobs/JobRow.tsx:JobRow",
+      "type": "function",
+      "name": "JobRow",
+      "filePath": "src/features/jobs/JobRow.tsx",
+      "lineRange": [
+        17,
+        84
+      ],
+      "summary": "Render một job đã lưu trữ, dùng useMutation để gọi cancelJob, ghi snapshot vào archive và invalidate query danh sách job; hiển thị ghi chú cho trạng thái hủy, lỗi và job đã hết hạn.",
+      "tags": [
+        "component",
+        "mutation",
+        "jobs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/features/jobs/JobsPage.tsx",
+      "type": "file",
+      "name": "JobsPage.tsx",
+      "filePath": "src/features/jobs/JobsPage.tsx",
+      "summary": "Trang Jobs liệt kê toàn bộ job export với polling 1.5s, trạng thái rỗng/đang tải/lỗi và vùng live-region thông báo thay đổi trạng thái cho screen reader.",
+      "tags": [
+        "component",
+        "page",
+        "jobs",
+        "polling",
+        "accessibility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/features/jobs/JobsPage.tsx:JobsPage",
+      "type": "function",
+      "name": "JobsPage",
+      "filePath": "src/features/jobs/JobsPage.tsx",
+      "lineRange": [
+        11,
+        63
+      ],
+      "summary": "Component trang Jobs: lấy danh sách job qua useJobs, hiển thị tóm tắt số job đang hoạt động, chỉ báo đồng bộ, thông báo lỗi và danh sách JobRow.",
+      "tags": [
+        "component",
+        "page",
+        "jobs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/features/jobs/JobsPage.tsx:useStatusAnnouncements",
+      "type": "function",
+      "name": "useStatusAnnouncements",
+      "filePath": "src/features/jobs/JobsPage.tsx",
+      "lineRange": [
+        65,
+        79
+      ],
+      "summary": "Hook nội bộ so sánh trạng thái job giữa các lần render bằng useRef để tạo câu thông báo khi một job đổi trạng thái.",
+      "tags": [
+        "hook",
+        "accessibility",
+        "state-diff"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/jobs/api.ts",
+      "type": "file",
+      "name": "api.ts",
+      "filePath": "src/features/jobs/api.ts",
+      "summary": "Lớp API cho tính năng jobs: tạo và hủy job, định nghĩa query key và queryOptions để tải danh sách job đồng thời đồng bộ vào archive cục bộ.",
+      "tags": [
+        "api-client",
+        "service",
+        "jobs",
+        "tanstack-query"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/jobs/api.ts:createJob",
+      "type": "function",
+      "name": "createJob",
+      "filePath": "src/features/jobs/api.ts",
+      "lineRange": [
+        8,
+        13
+      ],
+      "summary": "Gửi POST /api/jobs với nhãn được cắt tối đa MAX_LABEL_LENGTH ký tự, trả về job_id mới.",
+      "tags": [
+        "api-client",
+        "jobs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/jobs/api.ts:cancelJob",
+      "type": "function",
+      "name": "cancelJob",
+      "filePath": "src/features/jobs/api.ts",
+      "lineRange": [
+        15,
+        17
+      ],
+      "summary": "Gửi POST /api/jobs/{id}/cancel với id đã encode và trả về snapshot Job.",
+      "tags": [
+        "api-client",
+        "jobs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/jobs/api.ts:jobsQueryOptions",
+      "type": "function",
+      "name": "jobsQueryOptions",
+      "filePath": "src/features/jobs/api.ts",
+      "lineRange": [
+        28,
+        34
+      ],
+      "summary": "Tạo queryOptions với staleTime 0, queryFn tải danh sách job rồi ghi vào archive và đánh dấu các job bị thiếu là expired.",
+      "tags": [
+        "tanstack-query",
+        "factory",
+        "jobs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/jobs/jobArchive.test.ts",
+      "type": "file",
+      "name": "jobArchive.test.ts",
+      "filePath": "src/features/jobs/jobArchive.test.ts",
+      "summary": "Unit test cho jobArchive: kiểm tra mergeJob không giảm tiến độ và giữ nhãn/sản phẩm, cùng hành vi recordJobs và markMissingAsExpired trên localStorage.",
+      "tags": [
+        "test",
+        "unit-test",
+        "jobs",
+        "persistence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/jobs/jobArchive.ts",
+      "type": "file",
+      "name": "jobArchive.ts",
+      "filePath": "src/features/jobs/jobArchive.ts",
+      "summary": "Kho lưu trữ job phía client dựa trên localStorage với cache trong bộ nhớ, giới hạn 200 job, hợp nhất cập nhật đơn điệu và đồng bộ giữa các tab qua storage event; cung cấp hook useJobArchive.",
+      "tags": [
+        "store",
+        "persistence",
+        "hook",
+        "jobs",
+        "state-management",
+        "tested"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Dùng useSyncExternalStore của React để nối một store ngoài (localStorage + listeners) vào cây component mà không cần context."
+    },
+    {
+      "id": "function:src/features/jobs/jobArchive.ts:read",
+      "type": "function",
+      "name": "read",
+      "filePath": "src/features/jobs/jobArchive.ts",
+      "lineRange": [
+        18,
+        27
+      ],
+      "summary": "Đọc archive từ cache hoặc parse từ localStorage, fallback về object rỗng khi dữ liệu lỗi.",
+      "tags": [
+        "persistence",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/jobs/jobArchive.ts:write",
+      "type": "function",
+      "name": "write",
+      "filePath": "src/features/jobs/jobArchive.ts",
+      "lineRange": [
+        29,
+        40
+      ],
+      "summary": "Sắp xếp job mới nhất trước, cắt còn MAX_JOBS, cập nhật cache, ghi localStorage (bỏ qua lỗi quota) và thông báo listener.",
+      "tags": [
+        "persistence",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/jobs/jobArchive.ts:mergeJob",
+      "type": "function",
+      "name": "mergeJob",
+      "filePath": "src/features/jobs/jobArchive.ts",
+      "lineRange": [
+        42,
+        55
+      ],
+      "summary": "Hợp nhất cập nhật vào job đã lưu: tạo mặc định khi chưa có, bỏ qua cập nhật làm job đã kết thúc quay lại trạng thái hoạt động, giữ nhãn/productId và không giảm progress.",
+      "tags": [
+        "merge",
+        "validation",
+        "jobs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/features/jobs/jobArchive.ts:recordJobs",
+      "type": "function",
+      "name": "recordJobs",
+      "filePath": "src/features/jobs/jobArchive.ts",
+      "lineRange": [
+        57,
+        70
+      ],
+      "summary": "Áp dụng danh sách cập nhật qua mergeJob và chỉ ghi lại archive khi có thay đổi thực sự.",
+      "tags": [
+        "persistence",
+        "jobs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/jobs/jobArchive.ts:markMissingAsExpired",
+      "type": "function",
+      "name": "markMissingAsExpired",
+      "filePath": "src/features/jobs/jobArchive.ts",
+      "lineRange": [
+        72,
+        80
+      ],
+      "summary": "Đánh dấu expired cho các job không còn trên server, trừ job đang hoạt động còn trong thời gian ân hạn 2 phút.",
+      "tags": [
+        "jobs",
+        "reconciliation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/jobs/jobArchive.ts:subscribe",
+      "type": "function",
+      "name": "subscribe",
+      "filePath": "src/features/jobs/jobArchive.ts",
+      "lineRange": [
+        82,
+        94
+      ],
+      "summary": "Đăng ký listener và lắng nghe storage event để vô hiệu cache khi tab khác thay đổi archive.",
+      "tags": [
+        "event-handler",
+        "cross-tab-sync"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/jobs/jobArchive.ts:useJobArchive",
+      "type": "function",
+      "name": "useJobArchive",
+      "filePath": "src/features/jobs/jobArchive.ts",
+      "lineRange": [
+        96,
+        98
+      ],
+      "summary": "Hook trả về archive hiện tại thông qua useSyncExternalStore.",
+      "tags": [
+        "hook",
+        "state-management"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/jobs/jobArchive.ts:resetJobArchiveForTests",
+      "type": "function",
+      "name": "resetJobArchiveForTests",
+      "filePath": "src/features/jobs/jobArchive.ts",
+      "lineRange": [
+        100,
+        102
+      ],
+      "summary": "Xóa cache trong bộ nhớ để cô lập trạng thái giữa các test.",
+      "tags": [
+        "test-helper",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/jobs/jobStatus.ts",
+      "type": "file",
+      "name": "jobStatus.ts",
+      "filePath": "src/features/jobs/jobStatus.ts",
+      "summary": "Định nghĩa tập trạng thái đang hoạt động (queued, running) và nhãn hiển thị cho từng JobStatus.",
+      "tags": [
+        "utility",
+        "constants",
+        "jobs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/jobs/jobStatus.ts:isActive",
+      "type": "function",
+      "name": "isActive",
+      "filePath": "src/features/jobs/jobStatus.ts",
+      "lineRange": [
+        5,
+        7
+      ],
+      "summary": "Kiểm tra job có ở trạng thái queued hoặc running hay không.",
+      "tags": [
+        "utility",
+        "predicate"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/jobs/useJobs.ts",
+      "type": "file",
+      "name": "useJobs.ts",
+      "filePath": "src/features/jobs/useJobs.ts",
+      "summary": "Hook kết hợp archive cục bộ với query server: sắp xếp job, đếm job đang theo dõi và chỉ polling khi còn job hoạt động.",
+      "tags": [
+        "hook",
+        "jobs",
+        "polling",
+        "tanstack-query"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/jobs/useJobs.ts:useJobs",
+      "type": "function",
+      "name": "useJobs",
+      "filePath": "src/features/jobs/useJobs.ts",
+      "lineRange": [
+        7,
+        19
+      ],
+      "summary": "Trả về danh sách job đã sắp xếp, số job đang theo dõi và query với refetchInterval bật chỉ khi có job hoạt động.",
+      "tags": [
+        "hook",
+        "polling",
+        "jobs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/jobs/useJobs.ts:isTracked",
+      "type": "function",
+      "name": "isTracked",
+      "filePath": "src/features/jobs/useJobs.ts",
+      "lineRange": [
+        21,
+        23
+      ],
+      "summary": "Job được theo dõi khi đang hoạt động và chưa bị đánh dấu expired.",
+      "tags": [
+        "utility",
+        "predicate"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/product/StartJobButton.tsx",
+      "type": "file",
+      "name": "StartJobButton.tsx",
+      "filePath": "src/features/product/StartJobButton.tsx",
+      "summary": "Component trên trang sản phẩm cho phép khởi chạy job export render 360°, ghi job vào archive và hiển thị liên kết tới trang Jobs khi thành công.",
+      "tags": [
+        "component",
+        "mutation",
+        "jobs",
+        "product"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/product/StartJobButton.tsx:StartJobButton",
+      "type": "function",
+      "name": "StartJobButton",
+      "filePath": "src/features/product/StartJobButton.tsx",
+      "lineRange": [
+        12,
+        51
+      ],
+      "summary": "Nút bắt đầu job: gọi createJob qua useMutation, ghi bản ghi queued vào archive, invalidate query jobs và hiển thị trạng thái/ lỗi.",
+      "tags": [
+        "component",
+        "mutation",
+        "jobs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/catalog/CatalogPage.test.tsx",
+      "type": "file",
+      "name": "CatalogPage.test.tsx",
+      "filePath": "src/features/catalog/CatalogPage.test.tsx",
+      "summary": "Bộ integration test cho trang Catalog: render route thật với MSW mock API, kiểm tra hiển thị tổng số và sản phẩm, lazy-load ảnh, phân trang bằng cursor khi cuộn tới cuối, tìm kiếm có debounce đồng bộ với URL, trạng thái rỗng và lỗi có nút thử lại.",
+      "tags": [
+        "test",
+        "integration-test",
+        "catalog",
+        "msw",
+        "phân-trang"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/features/jobs/JobsPage.test.tsx",
+      "type": "file",
+      "name": "JobsPage.test.tsx",
+      "filePath": "src/features/jobs/JobsPage.test.tsx",
+      "summary": "Bộ integration test cho trang Jobs: kiểm tra hiển thị trạng thái/tiến độ job, polling khi job đang chạy, lưu job đã xong vào archive cục bộ, luồng hủy job (kể cả khi job đã kết thúc trước), trạng thái rỗng và badge số job đang chạy trên thanh điều hướng.",
+      "tags": [
+        "test",
+        "integration-test",
+        "jobs",
+        "polling",
+        "msw"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/features/product/ProductPage.test.tsx",
+      "type": "file",
+      "name": "ProductPage.test.tsx",
+      "filePath": "src/features/product/ProductPage.test.tsx",
+      "summary": "Bộ integration test cho trang chi tiết sản phẩm: dùng lại dữ liệu từ cache catalog hoặc fetch khi mở từ deep link, fallback về product id khi lỗi, xoay trình xem 360° bằng slider, trạng thái not-found và luồng tạo job với phản hồi thành công/lỗi từ backend.",
+      "tags": [
+        "test",
+        "integration-test",
+        "product",
+        "viewer-360",
+        "msw"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/test/fixtures.ts",
+      "type": "file",
+      "name": "fixtures.ts",
+      "filePath": "src/test/fixtures.ts",
+      "summary": "Các factory tạo dữ liệu giả (Asset, AssetPage, Frame, Job) có kiểu chặt theo src/lib/types.ts, dùng chung cho các bộ test.",
+      "tags": [
+        "test",
+        "factory",
+        "fixture",
+        "test-utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/render.tsx",
+      "type": "file",
+      "name": "render.tsx",
+      "filePath": "src/test/render.tsx",
+      "summary": "Tiện ích render cho test: tạo QueryClient không retry và render toàn bộ ứng dụng qua TanStack Router với memory history, hoặc render một component trong QueryClientProvider.",
+      "tags": [
+        "test",
+        "test-utility",
+        "render-helper",
+        "tanstack-router",
+        "tanstack-query"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/server.ts",
+      "type": "file",
+      "name": "server.ts",
+      "filePath": "src/test/server.ts",
+      "summary": "Khởi tạo một instance MSW server dùng chung (chưa có handler mặc định) để các test đăng ký mock HTTP riêng qua server.use.",
+      "tags": [
+        "test",
+        "msw",
+        "mock-server",
+        "singleton"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/setup.ts",
+      "type": "file",
+      "name": "setup.ts",
+      "filePath": "src/test/setup.ts",
+      "summary": "File setup toàn cục cho Vitest: nạp jest-dom matcher, stub ResizeObserver, scrollTo, canvas getContext và createImageBitmap cho môi trường jsdom, đồng thời quản lý vòng đời MSW server (listen, reset handler, close) và dọn localStorage sau mỗi test.",
+      "tags": [
+        "test",
+        "setup",
+        "configuration",
+        "polyfill",
+        "msw"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/product/ProductPage.test.tsx:useFrameHandlers",
+      "type": "function",
+      "name": "useFrameHandlers",
+      "filePath": "src/features/product/ProductPage.test.tsx",
+      "lineRange": [
+        11,
+        25
+      ],
+      "summary": "Đăng ký các MSW handler cho API frames, API asset và ảnh frame; trả 404 cho product id không khớp PRODUCT_ID.",
+      "tags": [
+        "test",
+        "msw",
+        "mock-handler"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/fixtures.ts:makeAsset",
+      "type": "function",
+      "name": "makeAsset",
+      "filePath": "src/test/fixtures.ts",
+      "lineRange": [
+        3,
+        16
+      ],
+      "summary": "Tạo một Asset giả với id/tên định dạng theo chỉ số, cho phép ghi đè từng trường.",
+      "tags": [
+        "factory",
+        "fixture",
+        "test-utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/fixtures.ts:makePage",
+      "type": "function",
+      "name": "makePage",
+      "filePath": "src/test/fixtures.ts",
+      "lineRange": [
+        18,
+        24
+      ],
+      "summary": "Tạo một AssetPage giả gồm dãy asset liên tiếp, next_cursor và tổng số để mô phỏng phân trang cursor.",
+      "tags": [
+        "factory",
+        "fixture",
+        "phân-trang"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/fixtures.ts:makeFrames",
+      "type": "function",
+      "name": "makeFrames",
+      "filePath": "src/test/fixtures.ts",
+      "lineRange": [
+        26,
+        34
+      ],
+      "summary": "Tạo danh sách Frame cho trình xem 360°, mặc định 36 frame cách nhau 10 độ.",
+      "tags": [
+        "factory",
+        "fixture",
+        "viewer-360"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/fixtures.ts:makeJob",
+      "type": "function",
+      "name": "makeJob",
+      "filePath": "src/test/fixtures.ts",
+      "lineRange": [
+        36,
+        46
+      ],
+      "summary": "Tạo một Job giả ở trạng thái queued với các trường có thể ghi đè.",
+      "tags": [
+        "factory",
+        "fixture",
+        "jobs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/render.tsx:createTestQueryClient",
+      "type": "function",
+      "name": "createTestQueryClient",
+      "filePath": "src/test/render.tsx",
+      "lineRange": [
+        7,
+        14
+      ],
+      "summary": "Tạo QueryClient cho test với retry tắt và gcTime vô hạn để kết quả xác định.",
+      "tags": [
+        "test-utility",
+        "tanstack-query",
+        "factory"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/render.tsx:renderRoute",
+      "type": "function",
+      "name": "renderRoute",
+      "filePath": "src/test/render.tsx",
+      "lineRange": [
+        16,
+        24
+      ],
+      "summary": "Render toàn bộ ứng dụng tại một đường dẫn bằng createAppRouter với memory history, trả về kết quả render cùng router và queryClient.",
+      "tags": [
+        "test-utility",
+        "render-helper",
+        "tanstack-router"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/render.tsx:renderWithClient",
+      "type": "function",
+      "name": "renderWithClient",
+      "filePath": "src/test/render.tsx",
+      "lineRange": [
+        26,
+        28
+      ],
+      "summary": "Render một React element bên trong QueryClientProvider cho test component riêng lẻ.",
+      "tags": [
+        "test-utility",
+        "render-helper",
+        "tanstack-query"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/test/setup.ts:ResizeObserverStub",
+      "type": "class",
+      "name": "ResizeObserverStub",
+      "filePath": "src/test/setup.ts",
+      "lineRange": [
+        6,
+        10
+      ],
+      "summary": "Stub rỗng của ResizeObserver cho jsdom, cần cho các thành phần đo layout như lưới ảo hóa.",
+      "tags": [
+        "test",
+        "polyfill",
+        "stub"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/Layout.tsx",
+      "type": "file",
+      "name": "Layout.tsx",
+      "filePath": "src/components/Layout.tsx",
+      "summary": "Component layout gốc của ứng dụng: skip link, header thương hiệu Oak & Atlas, thanh điều hướng Catalog/Jobs kèm badge và Outlet cho route con; kèm component PageLoading dùng làm pending UI.",
+      "tags": [
+        "component",
+        "layout",
+        "navigation",
+        "accessibility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Layout.tsx:Layout",
+      "type": "function",
+      "name": "Layout",
+      "filePath": "src/components/Layout.tsx",
+      "lineRange": [
+        4,
+        37
+      ],
+      "summary": "Render khung trang chung với header, nav dùng Link của TanStack Router (kèm JobsNavBadge) và vùng main chứa Outlet.",
+      "tags": [
+        "component",
+        "layout",
+        "navigation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Layout.tsx:PageLoading",
+      "type": "function",
+      "name": "PageLoading",
+      "filePath": "src/components/Layout.tsx",
+      "lineRange": [
+        39,
+        41
+      ],
+      "summary": "Component hiển thị thông báo 'Loading…' khi route đang tải, dùng làm defaultPendingComponent của router.",
+      "tags": [
+        "component",
+        "loading-state",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/RouteError.tsx",
+      "type": "file",
+      "name": "RouteError.tsx",
+      "filePath": "src/components/RouteError.tsx",
+      "summary": "Định nghĩa các component thông báo lỗi cấp route: RouteError (lỗi runtime) và NotFound (404), cùng dùng PageMessage nội bộ với link quay về catalog.",
+      "tags": [
+        "component",
+        "error-handling",
+        "routing",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/RouteError.tsx:PageMessage",
+      "type": "function",
+      "name": "PageMessage",
+      "filePath": "src/components/RouteError.tsx",
+      "lineRange": [
+        8,
+        18
+      ],
+      "summary": "Component nội bộ hiển thị tiêu đề, mô tả với role='alert' và nút quay về trang catalog.",
+      "tags": [
+        "component",
+        "ui",
+        "accessibility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/RouteError.tsx:RouteError",
+      "type": "function",
+      "name": "RouteError",
+      "filePath": "src/components/RouteError.tsx",
+      "lineRange": [
+        20,
+        23
+      ],
+      "summary": "Error component của TanStack Router: log lỗi ra console và hiển thị thông báo 'Something went wrong'.",
+      "tags": [
+        "component",
+        "error-handling",
+        "routing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/RouteError.tsx:NotFound",
+      "type": "function",
+      "name": "NotFound",
+      "filePath": "src/components/RouteError.tsx",
+      "lineRange": [
+        25,
+        27
+      ],
+      "summary": "Component trang 404 hiển thị thông báo 'Page not found' khi không khớp route nào.",
+      "tags": [
+        "component",
+        "routing",
+        "not-found"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/jobs/JobsNavBadge.tsx",
+      "type": "file",
+      "name": "JobsNavBadge.tsx",
+      "filePath": "src/features/jobs/JobsNavBadge.tsx",
+      "summary": "Badge trên thanh điều hướng hiển thị số job đang chạy, polling nền mỗi 5 giây qua hook useJobs và ẩn khi không có job nào.",
+      "tags": [
+        "component",
+        "polling",
+        "navigation",
+        "jobs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/jobs/JobsNavBadge.tsx:JobsNavBadge",
+      "type": "function",
+      "name": "JobsNavBadge",
+      "filePath": "src/features/jobs/JobsNavBadge.tsx",
+      "lineRange": [
+        5,
+        14
+      ],
+      "summary": "Gọi useJobs với chu kỳ poll 5000ms và render số activeCount kèm text ẩn cho screen reader; trả về null khi activeCount bằng 0.",
+      "tags": [
+        "component",
+        "hook-consumer",
+        "polling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main.tsx",
+      "type": "file",
+      "name": "main.tsx",
+      "filePath": "src/main.tsx",
+      "summary": "Entry point của ứng dụng: tạo QueryClient và router, rồi mount cây React với StrictMode, QueryClientProvider và RouterProvider vào phần tử #root; nạp global CSS.",
+      "tags": [
+        "entry-point",
+        "bootstrap",
+        "providers",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/router.tsx",
+      "type": "file",
+      "name": "router.tsx",
+      "filePath": "src/router.tsx",
+      "summary": "Cấu hình TanStack Router: định nghĩa root route (Layout, RouteError, NotFound), các route catalog '/' với search q được validate, product chi tiết và jobs được lazy-load, cùng hàm parse/stringify search tùy biến và factory createAppRouter.",
+      "tags": [
+        "routing",
+        "factory",
+        "config",
+        "lazy-loading",
+        "type-definition"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Dùng declaration merging với `declare module '@tanstack/react-router'` để đăng ký kiểu router (Register) và mở rộng HistoryState với asset, giúp Link/navigate được type-safe toàn ứng dụng."
+    },
+    {
+      "id": "function:src/router.tsx:createAppRouter",
+      "type": "function",
+      "name": "createAppRouter",
+      "filePath": "src/router.tsx",
+      "lineRange": [
+        61,
+        70
+      ],
+      "summary": "Factory tạo router với routeTree, history có thể inject (mặc định browser history, tiện cho test), parse/stringify search tùy biến, scroll restoration và PageLoading làm pending component.",
+      "tags": [
+        "factory",
+        "routing",
+        "dependency-injection"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/catalog/gridLayout.test.ts",
+      "type": "file",
+      "name": "gridLayout.test.ts",
+      "filePath": "src/features/catalog/gridLayout.test.ts",
+      "summary": "Bộ unit test cho computeGridLayout và chunkIntoRows: kiểm tra số cột/gap trên desktop và điện thoại, tối thiểu hai cột, công thức rowHeight và việc chia sản phẩm thành các hàng.",
+      "tags": [
+        "test",
+        "unit-test",
+        "bố-cục-lưới",
+        "catalog"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/catalog/gridLayout.ts",
+      "type": "file",
+      "name": "gridLayout.ts",
+      "filePath": "src/features/catalog/gridLayout.ts",
+      "summary": "Module thuần tính toán bố cục lưới catalog responsive (số cột, gap, độ rộng thẻ, chiều cao hàng) từ độ rộng container và chia danh sách thành các hàng cho virtualization.",
+      "tags": [
+        "utility",
+        "bố-cục-lưới",
+        "responsive",
+        "pure-function",
+        "catalog",
+        "tested"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/catalog/useGridLayout.test.tsx",
+      "type": "file",
+      "name": "useGridLayout.test.tsx",
+      "filePath": "src/features/catalog/useGridLayout.test.tsx",
+      "summary": "Test cho hook useGridLayout, dùng component Probe và mock clientWidth để xác nhận lần mount lại bắt đầu từ layout đo gần nhất, tránh việc vị trí cuộn được khôi phục bị kẹp.",
+      "tags": [
+        "test",
+        "hook",
+        "bố-cục-lưới",
+        "khôi-phục-cuộn"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/features/catalog/useGridLayout.ts",
+      "type": "file",
+      "name": "useGridLayout.ts",
+      "filePath": "src/features/catalog/useGridLayout.ts",
+      "summary": "React hook đo độ rộng và offsetTop của phần tử lưới qua ResizeObserver, tính GridLayout tương ứng và cache layout đo gần nhất ở cấp module để lần mount sau khởi tạo đúng.",
+      "tags": [
+        "hook",
+        "bố-cục-lưới",
+        "resize-observer",
+        "responsive",
+        "catalog",
+        "tested"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Dùng biến module-level làm cache giữa các lần mount và useLayoutEffect để đo trước khi trình duyệt paint; setState trả về previous khi không đổi để tránh re-render thừa."
+    },
+    {
+      "id": "function:src/features/catalog/gridLayout.ts:computeGridLayout",
+      "type": "function",
+      "name": "computeGridLayout",
+      "filePath": "src/features/catalog/gridLayout.ts",
+      "lineRange": [
+        10,
+        17
+      ],
+      "summary": "Tính số cột (tối thiểu 2), gap (12 hoặc 20 theo breakpoint 640px), độ rộng thẻ và chiều cao hàng gồm ảnh vuông, khối thông tin và gap.",
+      "tags": [
+        "utility",
+        "bố-cục-lưới",
+        "responsive"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/catalog/gridLayout.ts:chunkIntoRows",
+      "type": "function",
+      "name": "chunkIntoRows",
+      "filePath": "src/features/catalog/gridLayout.ts",
+      "lineRange": [
+        19,
+        25
+      ],
+      "summary": "Hàm generic chia mảng phần tử thành các hàng có kích thước bằng số cột, hàng cuối giữ phần dư.",
+      "tags": [
+        "utility",
+        "generic",
+        "mảng"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/features/catalog/useGridLayout.ts:useGridLayout",
+      "type": "function",
+      "name": "useGridLayout",
+      "filePath": "src/features/catalog/useGridLayout.ts",
+      "lineRange": [
+        10,
+        38
+      ],
+      "summary": "Hook trả về layout lưới kèm offsetTop, cập nhật khi phần tử resize và chỉ setState khi số cột, chiều cao hàng hoặc offsetTop thay đổi.",
+      "tags": [
+        "hook",
+        "resize-observer",
+        "bố-cục-lưới"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "service:.dockerignore",
+      "type": "service",
+      "name": ".dockerignore",
+      "filePath": ".dockerignore",
+      "summary": "Danh sách loại trừ khỏi Docker build context: node_modules, dist, .git và các file log, giúp context nhẹ và tránh ghi đè dependency khi `COPY . .` trong Dockerfile.",
+      "tags": [
+        "containerization",
+        "infrastructure",
+        "build-system",
+        "cau-hinh-docker"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:Dockerfile",
+      "type": "service",
+      "name": "Dockerfile",
+      "filePath": "Dockerfile",
+      "summary": "Multi-stage build: stage Node 22 chạy `npm ci` và `npm run build` (Vite) để tạo `dist`, sau đó stage nginx 1.27 phục vụ file tĩnh và nạp `docker/nginx.conf.template` làm cấu hình, với `BACKEND_URL` mặc định trỏ tới host.docker.internal:8000.",
+      "tags": [
+        "containerization",
+        "infrastructure",
+        "deployment",
+        "multi-stage-build",
+        "nginx"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Multi-stage build tách toolchain Node khỏi image runtime; file đặt trong /etc/nginx/templates được image nginx chính thức xử lý bằng envsubst lúc khởi động, nên `BACKEND_URL` được thế vào cấu hình proxy tại runtime."
+    },
+    {
+      "id": "service:Dockerfile:build",
+      "type": "service",
+      "name": "build",
+      "filePath": "Dockerfile",
+      "summary": "Stage build dựa trên node:22-alpine: cài dependency từ package-lock.json bằng `npm ci` rồi build bundle production của Vite vào /app/dist.",
+      "tags": [
+        "build-stage",
+        "nodejs",
+        "build-system",
+        "containerization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:Dockerfile:nginx",
+      "type": "service",
+      "name": "nginx",
+      "filePath": "Dockerfile",
+      "summary": "Stage runtime nginx:1.27-alpine: sao chép `dist` từ stage build vào thư mục web root, cài template cấu hình nginx và mở cổng 80.",
+      "tags": [
+        "runtime-stage",
+        "nginx",
+        "web-server",
+        "containerization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:docker-compose.yml",
+      "type": "service",
+      "name": "docker-compose.yml",
+      "filePath": "docker-compose.yml",
+      "summary": "Compose định nghĩa một service `web` build từ Dockerfile, ánh xạ cổng `${WEB_PORT:-8080}` vào 80, truyền `BACKEND_URL` và thêm host-gateway để container gọi được backend chạy trên máy host.",
+      "tags": [
+        "orchestration",
+        "infrastructure",
+        "deployment",
+        "local-dev"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": ".env.example",
+      "summary": "File mẫu biến môi trường: API_PROXY_TARGET đặt đích proxy /api và /img cho Vite dev/preview server, VITE_API_BASE_URL (tùy chọn) để gọi API trực tiếp qua CORS.",
+      "tags": [
+        "configuration",
+        "environment",
+        "proxy",
+        "cau-hinh-moi-truong"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.oxlintrc.json",
+      "type": "config",
+      "name": ".oxlintrc.json",
+      "filePath": ".oxlintrc.json",
+      "summary": "Cấu hình oxlint bật plugin react, typescript, oxc; báo lỗi vi phạm rules-of-hooks và cảnh báo only-export-components để Fast Refresh hoạt động đúng.",
+      "tags": [
+        "configuration",
+        "linting",
+        "code-quality",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Tài liệu tổng quan frontend Oak & Atlas (tiếng Việt): cách chạy backend fork và frontend, test, build, Docker, cùng giải thích hiệu năng Catalog, trình xem 360°, Jobs, accessibility và cấu trúc thư mục.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "huong-dan",
+        "overview"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "index.html",
+      "summary": "HTML shell của ứng dụng Vite: khai báo meta (description, theme-color), favicon, tiêu đề 'Oak & Atlas · Furniture Catalog', thẻ #root và nạp module /src/main.tsx.",
+      "tags": [
+        "entry-point",
+        "html-shell",
+        "vite",
+        "markup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "package.json",
+      "summary": "Manifest npm của furniture-catalog: script dev/build/lint/test/typecheck, phụ thuộc React 19 cùng TanStack Query/Router/Virtual, và devDependencies Vite, Vitest, Testing Library, MSW, oxlint, TypeScript.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "dependencies",
+        "npm-scripts"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:tsconfig.app.json",
+      "type": "config",
+      "name": "tsconfig.app.json",
+      "filePath": "tsconfig.app.json",
+      "summary": "Cấu hình TypeScript cho mã ứng dụng trong src: target ES2023 + DOM, moduleResolution bundler, jsx react-jsx, noEmit, kiểu vite/client, vitest/globals và jest-dom, cùng các rule lint nghiêm ngặt.",
+      "tags": [
+        "configuration",
+        "typescript",
+        "build-system",
+        "compiler"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Dùng verbatimModuleSyntax và erasableSyntaxOnly: chỉ cho phép cú pháp TS có thể xóa bỏ, tương thích chạy trực tiếp bằng type-stripping."
+    },
+    {
+      "id": "config:tsconfig.json",
+      "type": "config",
+      "name": "tsconfig.json",
+      "filePath": "tsconfig.json",
+      "summary": "Cấu hình TypeScript gốc kiểu solution: không chứa file, chỉ tham chiếu tsconfig.app.json và tsconfig.node.json cho build theo project references (tsc -b).",
+      "tags": [
+        "configuration",
+        "typescript",
+        "project-references",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:tsconfig.node.json",
+      "type": "config",
+      "name": "tsconfig.node.json",
+      "filePath": "tsconfig.node.json",
+      "summary": "Cấu hình TypeScript cho môi trường Node, chỉ bao gồm vite.config.ts: module nodenext, kiểu node và vitest/config, noEmit.",
+      "tags": [
+        "configuration",
+        "typescript",
+        "node",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:docker/nginx.conf.template",
+      "type": "file",
+      "name": "nginx.conf.template",
+      "filePath": "docker/nginx.conf.template",
+      "summary": "Template cấu hình nginx cho image production: phục vụ SPA tĩnh với fallback về index.html, cache immutable cho /assets/, bật gzip và reverse proxy các đường dẫn /api và /img tới ${BACKEND_URL}.",
+      "tags": [
+        "infrastructure",
+        "reverse-proxy",
+        "nginx",
+        "deployment",
+        "spa-routing"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Image nginx chính thức chạy envsubst trên các file trong /etc/nginx/templates, nên ${BACKEND_URL} được thay bằng biến môi trường lúc container khởi động; proxy_buffering off giúp truyền phản hồi streaming ngay lập tức."
+    },
+    {
+      "id": "file:src/features/catalog/catalog.css",
+      "type": "file",
+      "name": "catalog.css",
+      "filePath": "src/features/catalog/catalog.css",
+      "summary": "Stylesheet cho trang Catalog: toolbar và thanh tìm kiếm, lưới sản phẩm ảo hoá theo hàng, thẻ sản phẩm, skeleton loading với hiệu ứng shimmer và các breakpoint responsive.",
+      "tags": [
+        "styling",
+        "css",
+        "catalog",
+        "responsive",
+        "skeleton-loading"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Dùng quy ước đặt tên BEM (block__element--modifier) và tôn trọng prefers-reduced-motion để tắt animation shimmer."
+    },
+    {
+      "id": "file:src/features/jobs/jobs.css",
+      "type": "file",
+      "name": "jobs.css",
+      "filePath": "src/features/jobs/jobs.css",
+      "summary": "Stylesheet cho trang Jobs: header, danh sách job với thanh tiến độ, các biến thể trạng thái (queued, done, failed, cancelled), ghi chú thành công/lỗi và layout rộng hơn từ 900px.",
+      "tags": [
+        "styling",
+        "css",
+        "jobs",
+        "status-indicator",
+        "responsive"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/features/product/product.css",
+      "type": "file",
+      "name": "product.css",
+      "filePath": "src/features/product/product.css",
+      "summary": "Stylesheet cho trang chi tiết sản phẩm: breadcrumb, layout hai cột, bảng thông tin sản phẩm, khu vực kích hoạt job, thông báo và toàn bộ giao diện trình xem 360° (stage, canvas, slider góc, zoom, tải ảnh hi-res).",
+      "tags": [
+        "styling",
+        "css",
+        "product-detail",
+        "viewer-360",
+        "responsive"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/styles/global.css",
+      "type": "file",
+      "name": "global.css",
+      "filePath": "src/styles/global.css",
+      "summary": "Stylesheet toàn cục định nghĩa design token (màu, bo góc) bằng CSS custom properties, reset cơ bản, skip-link truy cập, header/điều hướng site và các thành phần dùng chung như button và badge.",
+      "tags": [
+        "styling",
+        "design-tokens",
+        "global-styles",
+        "accessibility",
+        "css"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Design token khai báo trên :root dưới dạng CSS custom properties để các stylesheet theo feature tái sử dụng qua var()."
+    },
+    {
+      "id": "file:src/vite-env.d.ts",
+      "type": "file",
+      "name": "vite-env.d.ts",
+      "filePath": "src/vite-env.d.ts",
+      "summary": "File khai báo kiểu ambient tham chiếu type của vite/client và mở rộng ImportMetaEnv với biến tuỳ chọn VITE_API_BASE_URL.",
+      "tags": [
+        "type-definition",
+        "vite",
+        "environment",
+        "typescript"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Dùng declaration merging của TypeScript trên interface ImportMeta/ImportMetaEnv để import.meta.env có kiểu an toàn."
+    },
+    {
+      "id": "file:vite.config.ts",
+      "type": "file",
+      "name": "vite.config.ts",
+      "filePath": "vite.config.ts",
+      "summary": "Cấu hình Vite: plugin React, proxy /api và /img tới API_PROXY_TARGET (mặc định http://localhost:8000) cho cả dev server và preview, cùng cấu hình Vitest với jsdom, globals và file setup src/test/setup.ts.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "vite",
+        "dev-proxy",
+        "testing"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/features/product/ProductPage.tsx",
+      "target": "file:src/components/StatusBadge.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/ProductPage.tsx",
+      "target": "file:src/features/product/StartJobButton.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/ProductPage.tsx",
+      "target": "file:src/features/product/Viewer360.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/ProductPage.tsx",
+      "target": "file:src/features/product/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/ProductPage.tsx",
+      "target": "file:src/features/product/product.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/ProductPage.tsx",
+      "target": "file:src/features/product/useAssetSummary.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/ProductPage.tsx",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/Viewer360.tsx",
+      "target": "file:src/features/product/frameMath.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/Viewer360.tsx",
+      "target": "file:src/features/product/useFrameBitmaps.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/Viewer360.tsx",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/Viewer360.tsx",
+      "target": "file:src/lib/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/api.ts",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/api.ts",
+      "target": "file:src/lib/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/frameMath.test.ts",
+      "target": "file:src/features/product/frameMath.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/useAssetSummary.ts",
+      "target": "file:src/features/product/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/useAssetSummary.ts",
+      "target": "file:src/lib/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/useFrameBitmaps.ts",
+      "target": "file:src/features/product/frameMath.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/useFrameBitmaps.ts",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/useFrameBitmaps.ts",
+      "target": "file:src/lib/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/api.test.ts",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/api.test.ts",
+      "target": "file:src/lib/queryClient.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/api.test.ts",
+      "target": "file:src/test/server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/queryClient.ts",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/ProductPage.tsx",
+      "target": "function:src/features/product/ProductPage.tsx:ProductPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/product/ProductPage.tsx",
+      "target": "function:src/features/product/ProductPage.tsx:ProductPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/product/Viewer360.tsx",
+      "target": "function:src/features/product/Viewer360.tsx:Viewer360",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/product/Viewer360.tsx",
+      "target": "function:src/features/product/Viewer360.tsx:Viewer360",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/product/api.ts",
+      "target": "function:src/features/product/api.ts:assetQueryOptions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/product/api.ts",
+      "target": "function:src/features/product/api.ts:assetQueryOptions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/product/api.ts",
+      "target": "function:src/features/product/api.ts:framesQueryOptions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/product/api.ts",
+      "target": "function:src/features/product/api.ts:framesQueryOptions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/product/frameMath.ts",
+      "target": "function:src/features/product/frameMath.ts:wrapIndex",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/product/frameMath.ts",
+      "target": "function:src/features/product/frameMath.ts:wrapIndex",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/product/frameMath.ts",
+      "target": "function:src/features/product/frameMath.ts:progressiveLoadOrder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/product/frameMath.ts",
+      "target": "function:src/features/product/frameMath.ts:progressiveLoadOrder",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/product/frameMath.ts",
+      "target": "function:src/features/product/frameMath.ts:nearestLoadedIndex",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/product/frameMath.ts",
+      "target": "function:src/features/product/frameMath.ts:nearestLoadedIndex",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/product/frameMath.ts",
+      "target": "function:src/features/product/frameMath.ts:indexAfterDrag",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/product/frameMath.ts",
+      "target": "function:src/features/product/frameMath.ts:indexAfterDrag",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/product/frameMath.ts",
+      "target": "function:src/features/product/frameMath.ts:clampZoom",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/product/frameMath.ts",
+      "target": "function:src/features/product/frameMath.ts:clampZoom",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/product/frameMath.ts",
+      "target": "function:src/features/product/frameMath.ts:clampPan",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/product/frameMath.ts",
+      "target": "function:src/features/product/frameMath.ts:clampPan",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/product/useAssetSummary.ts",
+      "target": "function:src/features/product/useAssetSummary.ts:useCachedAsset",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/product/useAssetSummary.ts",
+      "target": "function:src/features/product/useAssetSummary.ts:useAssetSummary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/product/useAssetSummary.ts",
+      "target": "function:src/features/product/useAssetSummary.ts:useAssetSummary",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/product/useFrameBitmaps.ts",
+      "target": "function:src/features/product/useFrameBitmaps.ts:useFrameBitmaps",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/product/useFrameBitmaps.ts",
+      "target": "function:src/features/product/useFrameBitmaps.ts:useFrameBitmaps",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/api.ts",
+      "target": "class:src/lib/api.ts:ApiError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/api.ts",
+      "target": "class:src/lib/api.ts:ApiError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/api.ts",
+      "target": "function:src/lib/api.ts:resolveUrl",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/api.ts",
+      "target": "function:src/lib/api.ts:resolveUrl",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/api.ts",
+      "target": "function:src/lib/api.ts:toApiError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/api.ts",
+      "target": "function:src/lib/api.ts:apiRequest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/api.ts",
+      "target": "function:src/lib/api.ts:apiRequest",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/api.ts",
+      "target": "function:src/lib/api.ts:errorMessage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/api.ts",
+      "target": "function:src/lib/api.ts:errorMessage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/queryClient.ts",
+      "target": "function:src/lib/queryClient.ts:shouldRetry",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/queryClient.ts",
+      "target": "function:src/lib/queryClient.ts:shouldRetry",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/queryClient.ts",
+      "target": "function:src/lib/queryClient.ts:retryDelay",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/queryClient.ts",
+      "target": "function:src/lib/queryClient.ts:retryDelay",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/queryClient.ts",
+      "target": "function:src/lib/queryClient.ts:createQueryClient",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/queryClient.ts",
+      "target": "function:src/lib/queryClient.ts:createQueryClient",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/ProductPage.tsx:ProductPage",
+      "target": "function:src/features/product/useAssetSummary.ts:useAssetSummary",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/ProductPage.tsx:ProductPage",
+      "target": "function:src/features/product/api.ts:framesQueryOptions",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/ProductPage.tsx:ProductPage",
+      "target": "function:src/lib/api.ts:errorMessage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/ProductPage.tsx:ProductPage",
+      "target": "function:src/features/product/StartJobButton.tsx:StartJobButton",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/ProductPage.tsx:ProductPage",
+      "target": "function:src/components/StatusBadge.tsx:StatusBadge",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/ProductPage.tsx:ProductPage",
+      "target": "function:src/features/product/Viewer360.tsx:Viewer360",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/Viewer360.tsx:Viewer360",
+      "target": "function:src/features/product/useFrameBitmaps.ts:useFrameBitmaps",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/Viewer360.tsx:Viewer360",
+      "target": "function:src/features/product/frameMath.ts:nearestLoadedIndex",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/Viewer360.tsx:Viewer360",
+      "target": "function:src/features/product/frameMath.ts:wrapIndex",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/Viewer360.tsx:Viewer360",
+      "target": "function:src/features/product/frameMath.ts:indexAfterDrag",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/Viewer360.tsx:Viewer360",
+      "target": "function:src/lib/api.ts:resolveUrl",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/api.ts:assetQueryOptions",
+      "target": "function:src/lib/api.ts:apiRequest",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/api.ts:framesQueryOptions",
+      "target": "function:src/lib/api.ts:apiRequest",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/useAssetSummary.ts:useAssetSummary",
+      "target": "function:src/features/product/useAssetSummary.ts:useCachedAsset",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/useAssetSummary.ts:useAssetSummary",
+      "target": "function:src/features/product/api.ts:assetQueryOptions",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/useFrameBitmaps.ts:useFrameBitmaps",
+      "target": "function:src/features/product/frameMath.ts:progressiveLoadOrder",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/frameMath.ts:nearestLoadedIndex",
+      "target": "function:src/features/product/frameMath.ts:wrapIndex",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/frameMath.ts:indexAfterDrag",
+      "target": "function:src/features/product/frameMath.ts:wrapIndex",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/api.ts:apiRequest",
+      "target": "function:src/lib/api.ts:resolveUrl",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/api.ts:apiRequest",
+      "target": "function:src/lib/api.ts:toApiError",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/queryClient.ts:createQueryClient",
+      "target": "function:src/lib/queryClient.ts:shouldRetry",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/queryClient.ts:createQueryClient",
+      "target": "function:src/lib/queryClient.ts:retryDelay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/product/frameMath.ts",
+      "target": "file:src/features/product/frameMath.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/api.ts",
+      "target": "file:src/lib/api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/queryClient.ts",
+      "target": "file:src/lib/api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/components/StatusBadge.tsx",
+      "target": "function:src/components/StatusBadge.tsx:StatusBadge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/StatusBadge.tsx",
+      "target": "function:src/components/StatusBadge.tsx:StatusBadge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/catalog/CatalogGrid.tsx",
+      "target": "function:src/features/catalog/CatalogGrid.tsx:CatalogGrid",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/catalog/CatalogGrid.tsx",
+      "target": "function:src/features/catalog/CatalogGrid.tsx:CatalogGrid",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/catalog/CatalogPage.tsx",
+      "target": "function:src/features/catalog/CatalogPage.tsx:CatalogPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/catalog/CatalogPage.tsx",
+      "target": "function:src/features/catalog/CatalogPage.tsx:CatalogPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/catalog/CatalogPage.tsx",
+      "target": "function:src/features/catalog/CatalogPage.tsx:CatalogSkeleton",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/catalog/ProductCard.tsx",
+      "target": "function:src/features/catalog/ProductCard.tsx:ProductCard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/catalog/ProductCard.tsx",
+      "target": "function:src/features/catalog/ProductCard.tsx:ProductCard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/catalog/ProductCard.tsx",
+      "target": "function:src/features/catalog/ProductCard.tsx:ProductCardSkeleton",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/catalog/ProductCard.tsx",
+      "target": "function:src/features/catalog/ProductCard.tsx:ProductCardSkeleton",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/catalog/SearchBar.tsx",
+      "target": "function:src/features/catalog/SearchBar.tsx:SearchBar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/catalog/SearchBar.tsx",
+      "target": "function:src/features/catalog/SearchBar.tsx:SearchBar",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/catalog/api.ts",
+      "target": "function:src/features/catalog/api.ts:fetchAssetPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/catalog/api.ts",
+      "target": "function:src/features/catalog/api.ts:fetchAssetPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/catalog/api.ts",
+      "target": "function:src/features/catalog/api.ts:assetsQueryOptions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/catalog/api.ts",
+      "target": "function:src/features/catalog/api.ts:assetsQueryOptions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/catalog/useHistoryScrollOffset.ts",
+      "target": "function:src/features/catalog/useHistoryScrollOffset.ts:useHistoryScrollOffset",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/catalog/useHistoryScrollOffset.ts",
+      "target": "function:src/features/catalog/useHistoryScrollOffset.ts:useHistoryScrollOffset",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/useDebouncedValue.ts",
+      "target": "function:src/lib/useDebouncedValue.ts:useDebouncedValue",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/useDebouncedValue.ts",
+      "target": "function:src/lib/useDebouncedValue.ts:useDebouncedValue",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/StatusBadge.tsx",
+      "target": "file:src/lib/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/CatalogGrid.tsx",
+      "target": "file:src/features/catalog/ProductCard.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/CatalogGrid.tsx",
+      "target": "file:src/features/catalog/gridLayout.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/CatalogGrid.tsx",
+      "target": "file:src/features/catalog/useGridLayout.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/CatalogGrid.tsx",
+      "target": "file:src/features/catalog/useHistoryScrollOffset.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/CatalogGrid.tsx",
+      "target": "file:src/lib/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/CatalogPage.tsx",
+      "target": "file:src/features/catalog/CatalogGrid.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/CatalogPage.tsx",
+      "target": "file:src/features/catalog/ProductCard.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/CatalogPage.tsx",
+      "target": "file:src/features/catalog/SearchBar.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/CatalogPage.tsx",
+      "target": "file:src/features/catalog/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/CatalogPage.tsx",
+      "target": "file:src/features/catalog/catalog.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/CatalogPage.tsx",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/ProductCard.tsx",
+      "target": "file:src/components/StatusBadge.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/ProductCard.tsx",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/ProductCard.tsx",
+      "target": "file:src/lib/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/SearchBar.tsx",
+      "target": "file:src/lib/useDebouncedValue.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/api.ts",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/api.ts",
+      "target": "file:src/lib/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src/features/catalog/CatalogGrid.tsx:CatalogGrid",
+      "target": "function:src/features/catalog/gridLayout.ts:chunkIntoRows",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/catalog/CatalogGrid.tsx:CatalogGrid",
+      "target": "function:src/features/catalog/useGridLayout.ts:useGridLayout",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/catalog/CatalogGrid.tsx:CatalogGrid",
+      "target": "function:src/features/catalog/useHistoryScrollOffset.ts:useHistoryScrollOffset",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/catalog/CatalogGrid.tsx:CatalogGrid",
+      "target": "function:src/features/catalog/ProductCard.tsx:ProductCard",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/catalog/CatalogGrid.tsx:CatalogGrid",
+      "target": "function:src/features/catalog/ProductCard.tsx:ProductCardSkeleton",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/catalog/CatalogPage.tsx:CatalogPage",
+      "target": "function:src/features/catalog/api.ts:assetsQueryOptions",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/catalog/CatalogPage.tsx:CatalogPage",
+      "target": "function:src/lib/api.ts:errorMessage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/catalog/CatalogPage.tsx:CatalogPage",
+      "target": "function:src/features/catalog/CatalogGrid.tsx:CatalogGrid",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/catalog/CatalogPage.tsx:CatalogPage",
+      "target": "function:src/features/catalog/SearchBar.tsx:SearchBar",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/catalog/CatalogPage.tsx:CatalogPage",
+      "target": "function:src/features/catalog/CatalogPage.tsx:CatalogSkeleton",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/catalog/CatalogPage.tsx:CatalogSkeleton",
+      "target": "function:src/features/catalog/ProductCard.tsx:ProductCardSkeleton",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/catalog/ProductCard.tsx:ProductCard",
+      "target": "function:src/lib/api.ts:resolveUrl",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/catalog/ProductCard.tsx:ProductCard",
+      "target": "function:src/components/StatusBadge.tsx:StatusBadge",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/catalog/SearchBar.tsx:SearchBar",
+      "target": "function:src/lib/useDebouncedValue.ts:useDebouncedValue",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/catalog/api.ts:fetchAssetPage",
+      "target": "function:src/lib/api.ts:apiRequest",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/catalog/api.ts:assetsQueryOptions",
+      "target": "function:src/features/catalog/api.ts:fetchAssetPage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/catalog/CatalogPage.tsx",
+      "target": "file:src/features/catalog/catalog.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/features/jobs/JobRow.tsx",
+      "target": "function:src/features/jobs/JobRow.tsx:JobRow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/jobs/JobRow.tsx",
+      "target": "function:src/features/jobs/JobRow.tsx:JobRow",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/JobsPage.tsx",
+      "target": "function:src/features/jobs/JobsPage.tsx:JobsPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/jobs/JobsPage.tsx",
+      "target": "function:src/features/jobs/JobsPage.tsx:JobsPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/JobsPage.tsx",
+      "target": "function:src/features/jobs/JobsPage.tsx:useStatusAnnouncements",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/jobs/api.ts",
+      "target": "function:src/features/jobs/api.ts:createJob",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/jobs/api.ts",
+      "target": "function:src/features/jobs/api.ts:createJob",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/api.ts",
+      "target": "function:src/features/jobs/api.ts:cancelJob",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/jobs/api.ts",
+      "target": "function:src/features/jobs/api.ts:cancelJob",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/api.ts",
+      "target": "function:src/features/jobs/api.ts:jobsQueryOptions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/jobs/api.ts",
+      "target": "function:src/features/jobs/api.ts:jobsQueryOptions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/jobArchive.ts",
+      "target": "function:src/features/jobs/jobArchive.ts:read",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/jobs/jobArchive.ts",
+      "target": "function:src/features/jobs/jobArchive.ts:write",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/jobs/jobArchive.ts",
+      "target": "function:src/features/jobs/jobArchive.ts:mergeJob",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/jobs/jobArchive.ts",
+      "target": "function:src/features/jobs/jobArchive.ts:mergeJob",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/jobArchive.ts",
+      "target": "function:src/features/jobs/jobArchive.ts:recordJobs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/jobs/jobArchive.ts",
+      "target": "function:src/features/jobs/jobArchive.ts:recordJobs",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/jobArchive.ts",
+      "target": "function:src/features/jobs/jobArchive.ts:markMissingAsExpired",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/jobs/jobArchive.ts",
+      "target": "function:src/features/jobs/jobArchive.ts:markMissingAsExpired",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/jobArchive.ts",
+      "target": "function:src/features/jobs/jobArchive.ts:subscribe",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/jobs/jobArchive.ts",
+      "target": "function:src/features/jobs/jobArchive.ts:useJobArchive",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/jobs/jobArchive.ts",
+      "target": "function:src/features/jobs/jobArchive.ts:useJobArchive",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/jobArchive.ts",
+      "target": "function:src/features/jobs/jobArchive.ts:resetJobArchiveForTests",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/jobs/jobArchive.ts",
+      "target": "function:src/features/jobs/jobArchive.ts:resetJobArchiveForTests",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/jobStatus.ts",
+      "target": "function:src/features/jobs/jobStatus.ts:isActive",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/jobs/jobStatus.ts",
+      "target": "function:src/features/jobs/jobStatus.ts:isActive",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/useJobs.ts",
+      "target": "function:src/features/jobs/useJobs.ts:useJobs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/jobs/useJobs.ts",
+      "target": "function:src/features/jobs/useJobs.ts:useJobs",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/useJobs.ts",
+      "target": "function:src/features/jobs/useJobs.ts:isTracked",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/jobs/useJobs.ts",
+      "target": "function:src/features/jobs/useJobs.ts:isTracked",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/product/StartJobButton.tsx",
+      "target": "function:src/features/product/StartJobButton.tsx:StartJobButton",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/product/StartJobButton.tsx",
+      "target": "function:src/features/product/StartJobButton.tsx:StartJobButton",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/JobRow.tsx",
+      "target": "file:src/features/jobs/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/JobRow.tsx",
+      "target": "file:src/features/jobs/jobArchive.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/JobRow.tsx",
+      "target": "file:src/features/jobs/jobStatus.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/JobRow.tsx",
+      "target": "file:src/features/jobs/useJobs.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/JobRow.tsx",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/JobsPage.tsx",
+      "target": "file:src/features/jobs/JobRow.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/JobsPage.tsx",
+      "target": "file:src/features/jobs/jobStatus.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/JobsPage.tsx",
+      "target": "file:src/features/jobs/jobs.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/JobsPage.tsx",
+      "target": "file:src/features/jobs/useJobs.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/JobsPage.tsx",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/api.ts",
+      "target": "file:src/features/jobs/jobArchive.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/api.ts",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/api.ts",
+      "target": "file:src/lib/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/jobArchive.test.ts",
+      "target": "file:src/features/jobs/jobArchive.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/jobArchive.test.ts",
+      "target": "file:src/test/fixtures.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/jobArchive.ts",
+      "target": "file:src/features/jobs/jobStatus.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/jobArchive.ts",
+      "target": "file:src/lib/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/jobStatus.ts",
+      "target": "file:src/lib/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/useJobs.ts",
+      "target": "file:src/features/jobs/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/useJobs.ts",
+      "target": "file:src/features/jobs/jobArchive.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/useJobs.ts",
+      "target": "file:src/features/jobs/jobStatus.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/StartJobButton.tsx",
+      "target": "file:src/features/jobs/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/StartJobButton.tsx",
+      "target": "file:src/features/jobs/jobArchive.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/StartJobButton.tsx",
+      "target": "file:src/lib/api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src/features/jobs/JobRow.tsx:JobRow",
+      "target": "function:src/features/jobs/api.ts:cancelJob",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/jobs/JobRow.tsx:JobRow",
+      "target": "function:src/features/jobs/jobArchive.ts:recordJobs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/jobs/JobRow.tsx:JobRow",
+      "target": "function:src/features/jobs/useJobs.ts:isTracked",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/jobs/JobRow.tsx:JobRow",
+      "target": "function:src/lib/api.ts:errorMessage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/jobs/JobsPage.tsx:JobsPage",
+      "target": "function:src/features/jobs/useJobs.ts:useJobs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/jobs/JobsPage.tsx:JobsPage",
+      "target": "function:src/features/jobs/JobsPage.tsx:useStatusAnnouncements",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/jobs/JobsPage.tsx:JobsPage",
+      "target": "function:src/lib/api.ts:errorMessage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/jobs/api.ts:createJob",
+      "target": "function:src/lib/api.ts:apiRequest",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/jobs/api.ts:cancelJob",
+      "target": "function:src/lib/api.ts:apiRequest",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/jobs/api.ts:jobsQueryOptions",
+      "target": "function:src/features/jobs/jobArchive.ts:recordJobs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/jobs/api.ts:jobsQueryOptions",
+      "target": "function:src/features/jobs/jobArchive.ts:markMissingAsExpired",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/jobs/jobArchive.ts:mergeJob",
+      "target": "function:src/features/jobs/jobStatus.ts:isActive",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/jobs/jobArchive.ts:recordJobs",
+      "target": "function:src/features/jobs/jobArchive.ts:mergeJob",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/jobs/jobArchive.ts:recordJobs",
+      "target": "function:src/features/jobs/jobArchive.ts:read",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/jobs/jobArchive.ts:recordJobs",
+      "target": "function:src/features/jobs/jobArchive.ts:write",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/jobs/jobArchive.ts:markMissingAsExpired",
+      "target": "function:src/features/jobs/jobArchive.ts:recordJobs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/jobs/jobArchive.ts:markMissingAsExpired",
+      "target": "function:src/features/jobs/jobStatus.ts:isActive",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/jobs/useJobs.ts:useJobs",
+      "target": "function:src/features/jobs/jobArchive.ts:useJobArchive",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/jobs/useJobs.ts:useJobs",
+      "target": "function:src/features/jobs/api.ts:jobsQueryOptions",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/jobs/useJobs.ts:isTracked",
+      "target": "function:src/features/jobs/jobStatus.ts:isActive",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/StartJobButton.tsx:StartJobButton",
+      "target": "function:src/features/jobs/api.ts:createJob",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/StartJobButton.tsx:StartJobButton",
+      "target": "function:src/features/jobs/jobArchive.ts:recordJobs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/StartJobButton.tsx:StartJobButton",
+      "target": "function:src/lib/api.ts:errorMessage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/jobArchive.test.ts",
+      "target": "function:src/test/fixtures.ts:makeJob",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/jobArchive.ts",
+      "target": "file:src/features/jobs/jobArchive.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/features/jobs/JobsPage.tsx",
+      "target": "file:src/features/jobs/useJobs.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/features/jobs/JobRow.tsx",
+      "target": "file:src/features/jobs/useJobs.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/features/catalog/CatalogPage.test.tsx",
+      "target": "file:src/test/fixtures.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/CatalogPage.test.tsx",
+      "target": "file:src/test/render.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/CatalogPage.test.tsx",
+      "target": "file:src/test/server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/JobsPage.test.tsx",
+      "target": "file:src/features/jobs/jobArchive.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/JobsPage.test.tsx",
+      "target": "file:src/test/fixtures.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/JobsPage.test.tsx",
+      "target": "file:src/test/render.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/JobsPage.test.tsx",
+      "target": "file:src/test/server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/ProductPage.test.tsx",
+      "target": "file:src/features/jobs/jobArchive.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/ProductPage.test.tsx",
+      "target": "file:src/test/fixtures.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/ProductPage.test.tsx",
+      "target": "file:src/test/render.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/ProductPage.test.tsx",
+      "target": "file:src/test/server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/fixtures.ts",
+      "target": "file:src/lib/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/render.tsx",
+      "target": "file:src/router.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/test/setup.ts",
+      "target": "file:src/test/server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/product/ProductPage.test.tsx",
+      "target": "function:src/features/product/ProductPage.test.tsx:useFrameHandlers",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/fixtures.ts",
+      "target": "function:src/test/fixtures.ts:makeAsset",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/fixtures.ts",
+      "target": "function:src/test/fixtures.ts:makeAsset",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/test/fixtures.ts",
+      "target": "function:src/test/fixtures.ts:makePage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/fixtures.ts",
+      "target": "function:src/test/fixtures.ts:makePage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/test/fixtures.ts",
+      "target": "function:src/test/fixtures.ts:makeFrames",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/fixtures.ts",
+      "target": "function:src/test/fixtures.ts:makeFrames",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/test/fixtures.ts",
+      "target": "function:src/test/fixtures.ts:makeJob",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/fixtures.ts",
+      "target": "function:src/test/fixtures.ts:makeJob",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/test/render.tsx",
+      "target": "function:src/test/render.tsx:createTestQueryClient",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/render.tsx",
+      "target": "function:src/test/render.tsx:createTestQueryClient",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/test/render.tsx",
+      "target": "function:src/test/render.tsx:renderRoute",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/render.tsx",
+      "target": "function:src/test/render.tsx:renderRoute",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/test/render.tsx",
+      "target": "function:src/test/render.tsx:renderWithClient",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/render.tsx",
+      "target": "function:src/test/render.tsx:renderWithClient",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/test/setup.ts",
+      "target": "class:src/test/setup.ts:ResizeObserverStub",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/test/render.tsx:renderRoute",
+      "target": "function:src/router.tsx:createAppRouter",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/test/render.tsx:renderRoute",
+      "target": "function:src/test/render.tsx:createTestQueryClient",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/test/render.tsx:renderWithClient",
+      "target": "function:src/test/render.tsx:createTestQueryClient",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/test/fixtures.ts:makePage",
+      "target": "function:src/test/fixtures.ts:makeAsset",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/ProductPage.test.tsx:useFrameHandlers",
+      "target": "function:src/test/fixtures.ts:makeFrames",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/product/ProductPage.test.tsx:useFrameHandlers",
+      "target": "function:src/test/fixtures.ts:makeAsset",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/catalog/CatalogPage.test.tsx",
+      "target": "function:src/test/render.tsx:renderRoute",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/JobsPage.test.tsx",
+      "target": "function:src/test/render.tsx:renderRoute",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/product/ProductPage.test.tsx",
+      "target": "function:src/test/render.tsx:renderRoute",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/catalog/CatalogPage.test.tsx",
+      "target": "function:src/test/fixtures.ts:makePage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/JobsPage.test.tsx",
+      "target": "function:src/test/fixtures.ts:makeJob",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/product/ProductPage.test.tsx",
+      "target": "function:src/test/fixtures.ts:makePage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/product/ProductPage.test.tsx",
+      "target": "function:src/test/render.tsx:createTestQueryClient",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/JobsPage.test.tsx",
+      "target": "function:src/features/jobs/jobArchive.ts:recordJobs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/JobsPage.test.tsx",
+      "target": "function:src/features/jobs/jobArchive.ts:resetJobArchiveForTests",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/product/ProductPage.test.tsx",
+      "target": "function:src/features/jobs/jobArchive.ts:resetJobArchiveForTests",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/jobArchive.ts",
+      "target": "file:src/features/jobs/JobsPage.test.tsx",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/test/render.tsx",
+      "target": "file:src/router.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/components/Layout.tsx",
+      "target": "function:src/components/Layout.tsx:Layout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/Layout.tsx",
+      "target": "function:src/components/Layout.tsx:Layout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/Layout.tsx",
+      "target": "function:src/components/Layout.tsx:PageLoading",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/Layout.tsx",
+      "target": "function:src/components/Layout.tsx:PageLoading",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/Layout.tsx",
+      "target": "file:src/features/jobs/JobsNavBadge.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src/components/Layout.tsx:Layout",
+      "target": "function:src/features/jobs/JobsNavBadge.tsx:JobsNavBadge",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/RouteError.tsx",
+      "target": "function:src/components/RouteError.tsx:PageMessage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/RouteError.tsx",
+      "target": "function:src/components/RouteError.tsx:RouteError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/RouteError.tsx",
+      "target": "function:src/components/RouteError.tsx:RouteError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/RouteError.tsx:RouteError",
+      "target": "function:src/components/RouteError.tsx:PageMessage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/RouteError.tsx",
+      "target": "function:src/components/RouteError.tsx:NotFound",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/RouteError.tsx",
+      "target": "function:src/components/RouteError.tsx:NotFound",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/RouteError.tsx:NotFound",
+      "target": "function:src/components/RouteError.tsx:PageMessage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/JobsNavBadge.tsx",
+      "target": "function:src/features/jobs/JobsNavBadge.tsx:JobsNavBadge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/jobs/JobsNavBadge.tsx",
+      "target": "function:src/features/jobs/JobsNavBadge.tsx:JobsNavBadge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/jobs/JobsNavBadge.tsx",
+      "target": "file:src/features/jobs/useJobs.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/jobs/JobsNavBadge.tsx",
+      "target": "file:src/features/jobs/useJobs.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:src/features/jobs/JobsNavBadge.tsx:JobsNavBadge",
+      "target": "function:src/features/jobs/useJobs.ts:useJobs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main.tsx",
+      "target": "file:src/lib/queryClient.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main.tsx",
+      "target": "file:src/router.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main.tsx",
+      "target": "file:src/styles/global.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main.tsx",
+      "target": "function:src/lib/queryClient.ts:createQueryClient",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main.tsx",
+      "target": "function:src/router.tsx:createAppRouter",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/router.tsx",
+      "target": "function:src/router.tsx:createAppRouter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/router.tsx",
+      "target": "function:src/router.tsx:createAppRouter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/router.tsx",
+      "target": "file:src/components/Layout.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/router.tsx",
+      "target": "file:src/components/RouteError.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/router.tsx",
+      "target": "file:src/features/catalog/CatalogPage.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/router.tsx",
+      "target": "file:src/lib/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/router.tsx",
+      "target": "file:src/features/product/ProductPage.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/router.tsx",
+      "target": "file:src/features/jobs/JobsPage.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/features/catalog/gridLayout.test.ts",
+      "target": "file:src/features/catalog/gridLayout.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/useGridLayout.test.tsx",
+      "target": "file:src/features/catalog/gridLayout.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/useGridLayout.test.tsx",
+      "target": "file:src/features/catalog/useGridLayout.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/useGridLayout.ts",
+      "target": "file:src/features/catalog/gridLayout.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/features/catalog/gridLayout.ts",
+      "target": "function:src/features/catalog/gridLayout.ts:computeGridLayout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/catalog/gridLayout.ts",
+      "target": "function:src/features/catalog/gridLayout.ts:chunkIntoRows",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/catalog/useGridLayout.ts",
+      "target": "function:src/features/catalog/useGridLayout.ts:useGridLayout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/features/catalog/gridLayout.ts",
+      "target": "function:src/features/catalog/gridLayout.ts:computeGridLayout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/catalog/gridLayout.ts",
+      "target": "function:src/features/catalog/gridLayout.ts:chunkIntoRows",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/catalog/useGridLayout.ts",
+      "target": "function:src/features/catalog/useGridLayout.ts:useGridLayout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/features/catalog/useGridLayout.ts:useGridLayout",
+      "target": "function:src/features/catalog/gridLayout.ts:computeGridLayout",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/features/catalog/gridLayout.ts",
+      "target": "file:src/features/catalog/gridLayout.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/features/catalog/useGridLayout.ts",
+      "target": "file:src/features/catalog/useGridLayout.test.tsx",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/features/catalog/gridLayout.ts",
+      "target": "file:src/features/catalog/useGridLayout.test.tsx",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "service:Dockerfile:build",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "service:Dockerfile:nginx",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "service:Dockerfile:nginx",
+      "target": "service:Dockerfile:build",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:Dockerfile:build",
+      "target": "config:package.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:Dockerfile:build",
+      "target": "file:vite.config.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "file:index.html",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "file:src/main.tsx",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "service:Dockerfile:nginx",
+      "target": "file:docker/nginx.conf.template",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:.dockerignore",
+      "target": "service:Dockerfile",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker-compose.yml",
+      "target": "service:Dockerfile",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker-compose.yml",
+      "target": "file:docker/nginx.conf.template",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.env.example",
+      "target": "file:vite.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.env.example",
+      "target": "file:src/lib/api.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.oxlintrc.json",
+      "target": "file:src/main.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:index.html",
+      "target": "file:src/main.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:package.json",
+      "target": "file:vite.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:package.json",
+      "target": "file:src/main.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tsconfig.json",
+      "target": "config:tsconfig.app.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tsconfig.json",
+      "target": "config:tsconfig.node.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tsconfig.app.json",
+      "target": "file:src/main.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tsconfig.node.json",
+      "target": "file:vite.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/lib/api.test.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/features/catalog/gridLayout.test.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/features/catalog/CatalogPage.test.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/features/product/frameMath.test.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/features/product/ProductPage.test.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/features/jobs/jobArchive.test.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/features/jobs/JobsPage.test.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:vite.config.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/main.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:.env.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "service:Dockerfile",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "service:docker-compose.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/features/catalog/catalog.css",
+      "target": "file:src/features/catalog/CatalogPage.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/features/jobs/jobs.css",
+      "target": "file:src/features/jobs/JobsPage.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/features/product/product.css",
+      "target": "file:src/features/product/ProductPage.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/styles/global.css",
+      "target": "file:src/main.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/features/catalog/CatalogPage.tsx",
+      "target": "file:src/features/catalog/CatalogPage.test.tsx",
+      "type": "tested_by",
+      "direction": "forward",
+      "description": "Path-based pairing (deterministic)",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/features/product/ProductPage.tsx",
+      "target": "file:src/features/product/ProductPage.test.tsx",
+      "type": "tested_by",
+      "direction": "forward",
+      "description": "Path-based pairing (deterministic)",
+      "weight": 0.5
+    },
+    {
+      "source": "file:vite.config.ts",
+      "target": "file:src/test/setup.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:app-shell",
+      "name": "Khung ứng dụng",
+      "description": "Điểm vào React, cấu hình TanStack Router, bố cục chung (Layout, RouteError, StatusBadge), CSS toàn cục và trang HTML gốc của Oak & Atlas.",
+      "nodeIds": [
+        "file:src/components/StatusBadge.tsx",
+        "file:src/components/Layout.tsx",
+        "file:src/components/RouteError.tsx",
+        "file:src/main.tsx",
+        "file:src/router.tsx",
+        "file:index.html",
+        "file:src/styles/global.css",
+        "file:src/vite-env.d.ts"
+      ],
+      "containerLabels": [
+        {
+          "name": "Khởi động & routing",
+          "nodeIds": [
+            "file:src/main.tsx",
+            "file:src/router.tsx",
+            "file:index.html",
+            "file:src/vite-env.d.ts"
+          ]
+        },
+        {
+          "name": "Layout & UI dùng chung",
+          "nodeIds": [
+            "file:src/components/Layout.tsx",
+            "file:src/components/RouteError.tsx",
+            "file:src/components/StatusBadge.tsx",
+            "file:src/styles/global.css"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layer:catalog",
+      "name": "Tính năng Catalog",
+      "description": "Trang danh mục nội thất với tìm kiếm debounce, lưới ảo hóa bằng TanStack Virtual, tính toán bố cục lưới và khôi phục vị trí cuộn.",
+      "nodeIds": [
+        "file:src/features/catalog/CatalogGrid.tsx",
+        "file:src/features/catalog/CatalogPage.tsx",
+        "file:src/features/catalog/ProductCard.tsx",
+        "file:src/features/catalog/SearchBar.tsx",
+        "file:src/features/catalog/api.ts",
+        "file:src/features/catalog/useHistoryScrollOffset.ts",
+        "file:src/features/catalog/gridLayout.ts",
+        "file:src/features/catalog/useGridLayout.ts",
+        "file:src/features/catalog/catalog.css"
+      ],
+      "containerLabels": [
+        {
+          "name": "Trang & tìm kiếm",
+          "nodeIds": [
+            "file:src/features/catalog/CatalogPage.tsx",
+            "file:src/features/catalog/SearchBar.tsx",
+            "file:src/features/catalog/api.ts",
+            "file:src/features/catalog/catalog.css"
+          ]
+        },
+        {
+          "name": "Lưới ảo hóa",
+          "nodeIds": [
+            "file:src/features/catalog/CatalogGrid.tsx",
+            "file:src/features/catalog/ProductCard.tsx",
+            "file:src/features/catalog/gridLayout.ts",
+            "file:src/features/catalog/useGridLayout.ts",
+            "file:src/features/catalog/useHistoryScrollOffset.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layer:product",
+      "name": "Tính năng Chi tiết sản phẩm",
+      "description": "Trang chi tiết sản phẩm với trình xem 360°, tải và giải mã frame ảnh, tóm tắt asset và nút khởi chạy job xử lý.",
+      "nodeIds": [
+        "file:src/features/product/ProductPage.tsx",
+        "file:src/features/product/Viewer360.tsx",
+        "file:src/features/product/api.ts",
+        "file:src/features/product/frameMath.ts",
+        "file:src/features/product/useAssetSummary.ts",
+        "file:src/features/product/useFrameBitmaps.ts",
+        "file:src/features/product/StartJobButton.tsx",
+        "file:src/features/product/product.css"
+      ],
+      "containerLabels": [
+        {
+          "name": "Trang chi tiết sản phẩm",
+          "nodeIds": [
+            "file:src/features/product/ProductPage.tsx",
+            "file:src/features/product/api.ts",
+            "file:src/features/product/useAssetSummary.ts",
+            "file:src/features/product/StartJobButton.tsx",
+            "file:src/features/product/product.css"
+          ]
+        },
+        {
+          "name": "Trình xem 360°",
+          "nodeIds": [
+            "file:src/features/product/Viewer360.tsx",
+            "file:src/features/product/frameMath.ts",
+            "file:src/features/product/useFrameBitmaps.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layer:jobs",
+      "name": "Tính năng Jobs",
+      "description": "Trang theo dõi job xử lý asset với polling trạng thái, lưu trữ job đã xong và badge điều hướng hiển thị số job đang chạy.",
+      "nodeIds": [
+        "file:src/features/jobs/JobRow.tsx",
+        "file:src/features/jobs/JobsPage.tsx",
+        "file:src/features/jobs/api.ts",
+        "file:src/features/jobs/jobArchive.ts",
+        "file:src/features/jobs/jobStatus.ts",
+        "file:src/features/jobs/useJobs.ts",
+        "file:src/features/jobs/JobsNavBadge.tsx",
+        "file:src/features/jobs/jobs.css"
+      ],
+      "containerLabels": [
+        {
+          "name": "Giao diện Jobs",
+          "nodeIds": [
+            "file:src/features/jobs/JobsPage.tsx",
+            "file:src/features/jobs/JobRow.tsx",
+            "file:src/features/jobs/JobsNavBadge.tsx",
+            "file:src/features/jobs/jobs.css"
+          ]
+        },
+        {
+          "name": "Dữ liệu & lưu trữ job",
+          "nodeIds": [
+            "file:src/features/jobs/api.ts",
+            "file:src/features/jobs/jobArchive.ts",
+            "file:src/features/jobs/jobStatus.ts",
+            "file:src/features/jobs/useJobs.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layer:core",
+      "name": "Thư viện lõi",
+      "description": "API client gọi backend Phiro mock, cấu hình QueryClient của TanStack Query, các kiểu dữ liệu dùng chung và hook useDebouncedValue.",
+      "nodeIds": [
+        "file:src/lib/api.ts",
+        "file:src/lib/queryClient.ts",
+        "file:src/lib/types.ts",
+        "file:src/lib/useDebouncedValue.ts"
+      ]
+    },
+    {
+      "id": "layer:test",
+      "name": "Kiểm thử",
+      "description": "Unit test và integration test bằng Vitest/Testing Library cùng hạ tầng test: MSW server, fixtures, hàm render bọc provider và file setup.",
+      "nodeIds": [
+        "file:src/features/product/frameMath.test.ts",
+        "file:src/lib/api.test.ts",
+        "file:src/features/jobs/jobArchive.test.ts",
+        "file:src/features/catalog/CatalogPage.test.tsx",
+        "file:src/features/jobs/JobsPage.test.tsx",
+        "file:src/features/product/ProductPage.test.tsx",
+        "file:src/test/fixtures.ts",
+        "file:src/test/render.tsx",
+        "file:src/test/server.ts",
+        "file:src/test/setup.ts",
+        "file:src/features/catalog/gridLayout.test.ts",
+        "file:src/features/catalog/useGridLayout.test.tsx"
+      ],
+      "containerLabels": [
+        {
+          "name": "Hạ tầng test",
+          "nodeIds": [
+            "file:src/test/fixtures.ts",
+            "file:src/test/render.tsx",
+            "file:src/test/server.ts",
+            "file:src/test/setup.ts",
+            "file:src/lib/api.test.ts"
+          ]
+        },
+        {
+          "name": "Test Catalog",
+          "nodeIds": [
+            "file:src/features/catalog/CatalogPage.test.tsx",
+            "file:src/features/catalog/gridLayout.test.ts",
+            "file:src/features/catalog/useGridLayout.test.tsx"
+          ]
+        },
+        {
+          "name": "Test sản phẩm",
+          "nodeIds": [
+            "file:src/features/product/frameMath.test.ts",
+            "file:src/features/product/ProductPage.test.tsx"
+          ]
+        },
+        {
+          "name": "Test Jobs",
+          "nodeIds": [
+            "file:src/features/jobs/jobArchive.test.ts",
+            "file:src/features/jobs/JobsPage.test.tsx"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layer:config",
+      "name": "Cấu hình & Tài liệu",
+      "description": "Cấu hình build Vite, TypeScript, oxlint, biến môi trường mẫu, package.json và README hướng dẫn chạy dự án.",
+      "nodeIds": [
+        "config:.env.example",
+        "config:.oxlintrc.json",
+        "document:README.md",
+        "config:package.json",
+        "config:tsconfig.app.json",
+        "config:tsconfig.json",
+        "config:tsconfig.node.json",
+        "file:vite.config.ts"
+      ],
+      "containerLabels": [
+        {
+          "name": "Cấu hình TypeScript",
+          "nodeIds": [
+            "config:tsconfig.json",
+            "config:tsconfig.app.json",
+            "config:tsconfig.node.json"
+          ]
+        },
+        {
+          "name": "Build & môi trường",
+          "nodeIds": [
+            "file:vite.config.ts",
+            "config:.env.example",
+            "config:package.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layer:infrastructure",
+      "name": "Hạ tầng triển khai",
+      "description": "Dockerfile multi-stage, docker-compose và template nginx dùng để build và phục vụ bản frontend tĩnh trong container.",
+      "nodeIds": [
+        "service:.dockerignore",
+        "service:Dockerfile",
+        "service:docker-compose.yml",
+        "file:docker/nginx.conf.template"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Tổng quan dự án",
+      "description": "README là điểm khởi đầu: frontend Oak & Atlas cho danh mục nội thất, gồm ba trang Catalog (10.000 sản phẩm với cuộn vô hạn và tìm kiếm), Chi tiết sản phẩm với trình xem 360° và trang Jobs theo dõi job render. Tài liệu cũng hướng dẫn chạy backend FastAPI bản fork, chạy test, build và Docker, nên đây là bản đồ cho cả hành trình phía sau.",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Công cụ build và cấu hình",
+      "description": "package.json cho thấy stack chính: React 19 cùng TanStack Query/Router/Virtual, với các script dev, build, lint, test và typecheck. vite.config.ts bật plugin React và proxy /api, /img tới API_PROXY_TARGET (mặc định http://localhost:8000), còn .env.example mô tả các biến môi trường cần thiết. Hiểu cơ chế proxy này giúp bạn biết frontend nói chuyện với backend như thế nào ở bước tiếp theo.",
+      "nodeIds": [
+        "config:package.json",
+        "file:vite.config.ts",
+        "config:.env.example",
+        "config:tsconfig.app.json"
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Điểm vào ứng dụng",
+      "description": "index.html là HTML shell chứa thẻ #root và nạp src/main.tsx. main.tsx tạo QueryClient và router rồi mount cây React với StrictMode, QueryClientProvider và RouterProvider. Đây là nơi hai trụ cột kiến trúc, TanStack Query cho dữ liệu server và TanStack Router cho điều hướng, được nối vào ứng dụng.",
+      "nodeIds": [
+        "file:index.html",
+        "file:src/main.tsx"
+      ],
+      "languageLesson": "Trong React, Provider (như QueryClientProvider) dùng Context để chia sẻ một đối tượng cho toàn bộ cây component con mà không cần truyền props qua từng tầng. StrictMode chạy một số logic hai lần ở môi trường dev để phát hiện side effect không an toàn."
+    },
+    {
+      "order": 4,
+      "title": "Định tuyến và khung trang",
+      "description": "router.tsx định nghĩa root route với Layout, RouteError và NotFound, cùng các route '/' (search param q được validate), chi tiết sản phẩm và Jobs. Layout cung cấp skip link, header thương hiệu, thanh điều hướng Catalog/Jobs và Outlet để render route con, còn RouteError xử lý lỗi runtime và trang 404. Mọi tính năng ở các bước sau đều được gắn vào cây route này.",
+      "nodeIds": [
+        "file:src/router.tsx",
+        "file:src/components/Layout.tsx",
+        "file:src/components/RouteError.tsx",
+        "file:src/styles/global.css"
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Lớp lõi: kiểu và HTTP client",
+      "description": "types.ts và api.ts là hai file được phụ thuộc nhiều nhất trong dự án. types.ts định nghĩa Asset, AssetPage, Frame, ProductFrames và Job khớp với API backend; api.ts định nghĩa ApiError, ghép base URL từ VITE_API_BASE_URL và chuyển response lỗi thành ApiError. Mọi lớp API của từng tính năng ở các bước sau đều xây dựng trên hai module này.",
+      "nodeIds": [
+        "file:src/lib/types.ts",
+        "file:src/lib/api.ts",
+        "file:src/vite-env.d.ts"
+      ],
+      "languageLesson": "Union type trong TypeScript (ví dụ các trạng thái 'queued' | 'running' | ...) giới hạn giá trị hợp lệ ngay ở compile time, giúp switch/mapping trên trạng thái được kiểm tra đầy đủ."
+    },
+    {
+      "order": 6,
+      "title": "QueryClient và chính sách retry",
+      "description": "queryClient.ts là factory tạo QueryClient mà main.tsx ở bước 3 sử dụng. Nó đặt staleTime/gcTime mặc định và chỉ thử lại với lỗi 429/5xx, tôn trọng header Retry-After với backoff mũ, dựa trên ApiError từ bước 5. Quyết định này tránh retry vô ích với lỗi 4xx trong khi vẫn chịu được backend quá tải tạm thời.",
+      "nodeIds": [
+        "file:src/lib/queryClient.ts"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Trang Catalog và tìm kiếm",
+      "description": "CatalogPage đọc từ khóa tìm kiếm từ URL search params của TanStack Router và gọi infinite query trong catalog/api.ts để tải sản phẩm theo cursor. SearchBar debounce 300ms nhờ hook generic useDebouncedValue và đồng bộ với query trên URL. Lưu trạng thái tìm kiếm trên URL giúp link có thể chia sẻ và nút Back hoạt động đúng.",
+      "nodeIds": [
+        "file:src/features/catalog/CatalogPage.tsx",
+        "file:src/features/catalog/api.ts",
+        "file:src/features/catalog/SearchBar.tsx",
+        "file:src/lib/useDebouncedValue.ts"
+      ],
+      "languageLesson": "infiniteQueryOptions của TanStack Query nhận getNextPageParam để lấy cursor trang kế tiếp; dữ liệu trả về là mảng pages, mỗi lần fetchNextPage sẽ nối thêm một trang."
+    },
+    {
+      "order": 8,
+      "title": "Lưới ảo hóa hiệu năng cao",
+      "description": "Để hiển thị 10.000 sản phẩm mượt mà, CatalogGrid dùng window virtualization của TanStack Virtual và chỉ render các hàng đang hiển thị. gridLayout.ts là module thuần tính số cột, gap và chiều cao hàng từ độ rộng container, còn useGridLayout đo kích thước qua ResizeObserver. useHistoryScrollOffset ghi nhớ vị trí cuộn theo từng history entry để khôi phục khi quay lại; ProductCard truyền asset qua router state sang trang chi tiết.",
+      "nodeIds": [
+        "file:src/features/catalog/CatalogGrid.tsx",
+        "file:src/features/catalog/gridLayout.ts",
+        "file:src/features/catalog/useGridLayout.ts",
+        "file:src/features/catalog/useHistoryScrollOffset.ts",
+        "file:src/features/catalog/ProductCard.tsx"
+      ]
+    },
+    {
+      "order": 9,
+      "title": "Trang chi tiết sản phẩm",
+      "description": "ProductPage lấy productId từ route rồi tải tóm tắt asset và danh sách frame 360° qua queryOptions trong product/api.ts. useAssetSummary ưu tiên dữ liệu từ router state hoặc cache catalog (do ProductCard ở bước 8 truyền sang) và chỉ gọi API khi mở bằng deep link. StatusBadge ánh xạ trạng thái sản phẩm thành nhãn hiển thị.",
+      "nodeIds": [
+        "file:src/features/product/ProductPage.tsx",
+        "file:src/features/product/api.ts",
+        "file:src/features/product/useAssetSummary.ts",
+        "file:src/components/StatusBadge.tsx"
+      ]
+    },
+    {
+      "order": 10,
+      "title": "Trình xem 360°",
+      "description": "Viewer360 vẽ frame lên canvas, hỗ trợ kéo để xoay, tự quay, zoom bằng pinch/bánh xe/nút và pan. useFrameBitmaps tải song song tối đa 4 luồng các frame thành ImageBitmap theo thứ tự tiến dần và gom cập nhật state qua requestAnimationFrame. Toàn bộ logic tính toán (wrapIndex, thứ tự tải, frame sau khi kéo, giới hạn zoom) được tách vào frameMath.ts thuần tuý để dễ unit test.",
+      "nodeIds": [
+        "file:src/features/product/Viewer360.tsx",
+        "file:src/features/product/useFrameBitmaps.ts",
+        "file:src/features/product/frameMath.ts",
+        "file:src/features/product/frameMath.test.ts"
+      ],
+      "languageLesson": "Tách hàm thuần (pure function) khỏi component React giúp test logic mà không cần render DOM. requestAnimationFrame cho phép gom nhiều cập nhật state vào một lần vẽ, giảm số lần re-render."
+    },
+    {
+      "order": 11,
+      "title": "Khởi chạy và lưu trữ job",
+      "description": "StartJobButton trên trang sản phẩm tạo job export render 360° qua jobs/api.ts và ghi job vào jobArchive. jobArchive là kho lưu trữ phía client dựa trên localStorage, giới hạn 200 job, hợp nhất cập nhật đơn điệu (tiến độ không bao giờ giảm) và đồng bộ giữa các tab. jobStatus.ts định nghĩa trạng thái đang hoạt động (queued, running) và nhãn hiển thị.",
+      "nodeIds": [
+        "file:src/features/product/StartJobButton.tsx",
+        "file:src/features/jobs/api.ts",
+        "file:src/features/jobs/jobArchive.ts",
+        "file:src/features/jobs/jobStatus.ts"
+      ]
+    },
+    {
+      "order": 12,
+      "title": "Trang Jobs và polling",
+      "description": "useJobs kết hợp archive cục bộ từ bước 11 với query server, sắp xếp job và chỉ polling khi còn job hoạt động. JobsPage polling mỗi 1.5s với live-region thông báo thay đổi cho trình đọc màn hình, JobRow hiển thị thanh tiến độ và nút hủy. JobsNavBadge trong Layout (bước 4) polling nền mỗi 5 giây để hiện số job đang chạy.",
+      "nodeIds": [
+        "file:src/features/jobs/useJobs.ts",
+        "file:src/features/jobs/JobsPage.tsx",
+        "file:src/features/jobs/JobRow.tsx",
+        "file:src/features/jobs/JobsNavBadge.tsx"
+      ]
+    },
+    {
+      "order": 13,
+      "title": "Hạ tầng kiểm thử",
+      "description": "setup.ts cấu hình Vitest với jest-dom và stub ResizeObserver, canvas, createImageBitmap cho jsdom. server.ts tạo MSW server dùng chung, fixtures.ts cung cấp dữ liệu giả có kiểu chặt theo types.ts, và render.tsx render toàn bộ ứng dụng qua TanStack Router với memory history. CatalogPage.test.tsx là ví dụ integration test chạy route thật với API được mock.",
+      "nodeIds": [
+        "file:src/test/setup.ts",
+        "file:src/test/server.ts",
+        "file:src/test/fixtures.ts",
+        "file:src/test/render.tsx",
+        "file:src/features/catalog/CatalogPage.test.tsx"
+      ],
+      "languageLesson": "MSW (Mock Service Worker) chặn request ở tầng mạng thay vì mock hàm fetch, nên test chạy qua đúng code apiRequest thật. Đây là cách 'không mock thứ bạn không sở hữu'."
+    },
+    {
+      "order": 14,
+      "title": "Đóng gói và triển khai",
+      "description": "Dockerfile dùng multi-stage build: stage Node 22 chạy npm ci và npm run build để tạo dist, sau đó stage nginx 1.27 phục vụ file tĩnh. nginx.conf.template thêm fallback về index.html cho SPA, cache immutable cho /assets/, gzip và reverse proxy tới backend. docker-compose.yml định nghĩa service web, ánh xạ cổng WEB_PORT và truyền BACKEND_URL.",
+      "nodeIds": [
+        "service:Dockerfile",
+        "file:docker/nginx.conf.template",
+        "service:docker-compose.yml"
+      ],
+      "languageLesson": "Multi-stage build trong Docker tách môi trường build (Node, devDependencies) khỏi image chạy thật (chỉ nginx và file tĩnh), giúp image nhỏ và an toàn hơn. SPA cần fallback về index.html vì router chạy phía client."
+    }
+  ]
+}

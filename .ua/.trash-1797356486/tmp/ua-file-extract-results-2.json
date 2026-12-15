@@ -1,0 +1,640 @@
+{
+  "scriptCompleted": true,
+  "analysisStatus": "complete",
+  "failures": [],
+  "filesAnalyzed": 9,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 9,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 9,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/components/StatusBadge.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 12,
+      "nonEmptyLines": 10,
+      "functions": [
+        {
+          "name": "StatusBadge",
+          "startLine": 10,
+          "endLine": 12,
+          "params": [
+            "{ status }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "StatusBadge",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/catalog/CatalogGrid.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 91,
+      "nonEmptyLines": 83,
+      "functions": [
+        {
+          "name": "CatalogGrid",
+          "startLine": 22,
+          "endLine": 91,
+          "params": [
+            "{ items, total, hasNextPage, isFetchingNextPage, nextPageFailed, onLoadMore }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "CatalogGrid",
+          "line": 22,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "CatalogGrid",
+          "callee": "useRef",
+          "lineNumber": 23
+        },
+        {
+          "caller": "CatalogGrid",
+          "callee": "useGridLayout",
+          "lineNumber": 24
+        },
+        {
+          "caller": "CatalogGrid",
+          "callee": "useMemo",
+          "lineNumber": 25
+        },
+        {
+          "caller": "CatalogGrid",
+          "callee": "chunkIntoRows",
+          "lineNumber": 25
+        },
+        {
+          "caller": "CatalogGrid",
+          "callee": "useHistoryScrollOffset",
+          "lineNumber": 28
+        },
+        {
+          "caller": "CatalogGrid",
+          "callee": "useWindowVirtualizer",
+          "lineNumber": 30
+        },
+        {
+          "caller": "CatalogGrid",
+          "callee": "useEffect",
+          "lineNumber": 38
+        },
+        {
+          "caller": "CatalogGrid",
+          "callee": "virtualizer.measure",
+          "lineNumber": 39
+        },
+        {
+          "caller": "CatalogGrid",
+          "callee": "virtualizer.getVirtualItems",
+          "lineNumber": 42
+        },
+        {
+          "caller": "CatalogGrid",
+          "callee": "virtualRows.at",
+          "lineNumber": 43
+        },
+        {
+          "caller": "CatalogGrid",
+          "callee": "useEffect",
+          "lineNumber": 45
+        },
+        {
+          "caller": "CatalogGrid",
+          "callee": "onLoadMore",
+          "lineNumber": 47
+        },
+        {
+          "caller": "CatalogGrid",
+          "callee": "virtualizer.getTotalSize",
+          "lineNumber": 56
+        },
+        {
+          "caller": "CatalogGrid",
+          "callee": "virtualRows.map",
+          "lineNumber": 58
+        },
+        {
+          "caller": "CatalogGrid",
+          "callee": "row.map",
+          "lineNumber": 73
+        },
+        {
+          "caller": "CatalogGrid",
+          "callee": "Array.from",
+          "lineNumber": 85
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/catalog/CatalogPage.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 113,
+      "nonEmptyLines": 102,
+      "functions": [
+        {
+          "name": "CatalogPage",
+          "startLine": 13,
+          "endLine": 101,
+          "params": []
+        },
+        {
+          "name": "CatalogSkeleton",
+          "startLine": 105,
+          "endLine": 113,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CatalogPage",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "CatalogPage",
+          "callee": "useSearch",
+          "lineNumber": 14
+        },
+        {
+          "caller": "CatalogPage",
+          "callee": "useNavigate",
+          "lineNumber": 15
+        },
+        {
+          "caller": "CatalogPage",
+          "callee": "search.q?.trim",
+          "lineNumber": 16
+        },
+        {
+          "caller": "CatalogPage",
+          "callee": "useInfiniteQuery",
+          "lineNumber": 17
+        },
+        {
+          "caller": "CatalogPage",
+          "callee": "assetsQueryOptions",
+          "lineNumber": 17
+        },
+        {
+          "caller": "CatalogPage",
+          "callee": "catalog.data?.pages.flatMap",
+          "lineNumber": 20
+        },
+        {
+          "caller": "CatalogPage",
+          "callee": "useCallback",
+          "lineNumber": 23
+        },
+        {
+          "caller": "CatalogPage",
+          "callee": "navigate",
+          "lineNumber": 25
+        },
+        {
+          "caller": "CatalogPage",
+          "callee": "useRef",
+          "lineNumber": 30
+        },
+        {
+          "caller": "CatalogPage",
+          "callee": "useEffect",
+          "lineNumber": 31
+        },
+        {
+          "caller": "CatalogPage",
+          "callee": "window.scrollTo",
+          "lineNumber": 34
+        },
+        {
+          "caller": "CatalogPage",
+          "callee": "useCallback",
+          "lineNumber": 37
+        },
+        {
+          "caller": "CatalogPage",
+          "callee": "fetchNextPage",
+          "lineNumber": 38
+        },
+        {
+          "caller": "CatalogPage",
+          "callee": "numberFormat.format",
+          "lineNumber": 54
+        },
+        {
+          "caller": "CatalogPage",
+          "callee": "numberFormat.format",
+          "lineNumber": 55
+        },
+        {
+          "caller": "CatalogPage",
+          "callee": "errorMessage",
+          "lineNumber": 63
+        },
+        {
+          "caller": "CatalogPage",
+          "callee": "catalog.refetch",
+          "lineNumber": 64
+        },
+        {
+          "caller": "CatalogPage",
+          "callee": "setQuery",
+          "lineNumber": 73
+        },
+        {
+          "caller": "CatalogPage",
+          "callee": "errorMessage",
+          "lineNumber": 89
+        },
+        {
+          "caller": "CatalogPage",
+          "callee": "numberFormat.format",
+          "lineNumber": 95
+        },
+        {
+          "caller": "CatalogSkeleton",
+          "callee": "Array.from",
+          "lineNumber": 108
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/catalog/ProductCard.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 52,
+      "nonEmptyLines": 49,
+      "functions": [
+        {
+          "name": "ProductCardSkeleton",
+          "startLine": 42,
+          "endLine": 52,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ProductCard",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "ProductCardSkeleton",
+          "line": 42,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/catalog/SearchBar.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 57,
+      "nonEmptyLines": 50,
+      "functions": [
+        {
+          "name": "SearchBar",
+          "startLine": 12,
+          "endLine": 57,
+          "params": [
+            "{ query, onQueryChange }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "SEARCH_DEBOUNCE_MS",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "SearchBar",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "SearchBar",
+          "callee": "useState",
+          "lineNumber": 13
+        },
+        {
+          "caller": "SearchBar",
+          "callee": "useState",
+          "lineNumber": 14
+        },
+        {
+          "caller": "SearchBar",
+          "callee": "useDebouncedValue",
+          "lineNumber": 15
+        },
+        {
+          "caller": "SearchBar",
+          "callee": "text.trim",
+          "lineNumber": 15
+        },
+        {
+          "caller": "SearchBar",
+          "callee": "setSyncedQuery",
+          "lineNumber": 18
+        },
+        {
+          "caller": "SearchBar",
+          "callee": "setText",
+          "lineNumber": 19
+        },
+        {
+          "caller": "SearchBar",
+          "callee": "useRef",
+          "lineNumber": 22
+        },
+        {
+          "caller": "SearchBar",
+          "callee": "useEffect",
+          "lineNumber": 23
+        },
+        {
+          "caller": "SearchBar",
+          "callee": "onQueryChange",
+          "lineNumber": 26
+        },
+        {
+          "caller": "submit",
+          "callee": "event.preventDefault",
+          "lineNumber": 30
+        },
+        {
+          "caller": "submit",
+          "callee": "onQueryChange",
+          "lineNumber": 31
+        },
+        {
+          "caller": "submit",
+          "callee": "text.trim",
+          "lineNumber": 31
+        },
+        {
+          "caller": "SearchBar",
+          "callee": "setText",
+          "lineNumber": 52
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/catalog/api.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 28,
+      "nonEmptyLines": 24,
+      "functions": [
+        {
+          "name": "fetchAssetPage",
+          "startLine": 13,
+          "endLine": 18,
+          "params": [
+            "{ query, cursor, signal }"
+          ]
+        },
+        {
+          "name": "assetsQueryOptions",
+          "startLine": 20,
+          "endLine": 28,
+          "params": [
+            "query"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "PAGE_SIZE",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "fetchAssetPage",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "assetsQueryOptions",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "fetchAssetPage",
+          "callee": "String",
+          "lineNumber": 14
+        },
+        {
+          "caller": "fetchAssetPage",
+          "callee": "params.set",
+          "lineNumber": 15
+        },
+        {
+          "caller": "fetchAssetPage",
+          "callee": "params.set",
+          "lineNumber": 16
+        },
+        {
+          "caller": "fetchAssetPage",
+          "callee": "apiRequest",
+          "lineNumber": 17
+        },
+        {
+          "caller": "assetsQueryOptions",
+          "callee": "infiniteQueryOptions",
+          "lineNumber": 21
+        },
+        {
+          "caller": "assetsQueryOptions",
+          "callee": "fetchAssetPage",
+          "lineNumber": 23
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/catalog/useHistoryScrollOffset.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 12,
+      "functions": [
+        {
+          "name": "useHistoryScrollOffset",
+          "startLine": 6,
+          "endLine": 16,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "useHistoryScrollOffset",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useHistoryScrollOffset",
+          "callee": "useLocation",
+          "lineNumber": 7
+        },
+        {
+          "caller": "useHistoryScrollOffset",
+          "callee": "useLayoutEffect",
+          "lineNumber": 9
+        },
+        {
+          "caller": "useHistoryScrollOffset",
+          "callee": "offsetsByHistoryEntry.set",
+          "lineNumber": 11
+        },
+        {
+          "caller": "useHistoryScrollOffset",
+          "callee": "offsetsByHistoryEntry.get",
+          "lineNumber": 15
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/types.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 42,
+      "nonEmptyLines": 36,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/useDebouncedValue.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 12,
+      "nonEmptyLines": 9,
+      "functions": [
+        {
+          "name": "useDebouncedValue",
+          "startLine": 3,
+          "endLine": 12,
+          "params": [
+            "value",
+            "delayMs"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "useDebouncedValue",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useDebouncedValue",
+          "callee": "useState",
+          "lineNumber": 4
+        },
+        {
+          "caller": "useDebouncedValue",
+          "callee": "useEffect",
+          "lineNumber": 6
+        },
+        {
+          "caller": "useDebouncedValue",
+          "callee": "window.setTimeout",
+          "lineNumber": 7
+        },
+        {
+          "caller": "useDebouncedValue",
+          "callee": "setDebounced",
+          "lineNumber": 7
+        },
+        {
+          "caller": "useDebouncedValue",
+          "callee": "window.clearTimeout",
+          "lineNumber": 8
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

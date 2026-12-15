@@ -1,0 +1,26 @@
+Found 9 batch files (9 logical batches, 0 multi-part):
+  batch-1.json: 31 nodes, 88 edges
+  batch-2.json: 20 nodes, 56 edges
+  batch-3.json: 26 nodes, 83 edges
+  batch-4.json: 16 nodes, 48 edges
+  batch-5.json: 12 nodes, 32 edges
+  batch-6.json: 7 nodes, 14 edges
+  batch-7.json: 5 nodes, 11 edges
+  batch-8.json: 8 nodes, 22 edges
+  batch-9.json: 7 nodes, 4 edges
+
+Input: 132 nodes, 358 edges
+
+Fixed (1 corrections):
+     1 × tested_by edges dropped (orphan endpoint or test↔test / prod↔prod pair)
+
+Tested-by linker:
+     2 × tested_by edges produced (path-convention supplement, production → test)
+     8 × production nodes tagged "tested"
+
+Output: 132 nodes, 359 edges
+
+Imports edge recovery:
+  Recovered 0 `imports` edges from importMap (61 entries scanned)
+
+Written to /Users/thaihuynhquang/Desktop/learning/3d-catalog-listing-web/frontend/.ua/intermediate/assembled-graph.json (140 KB)

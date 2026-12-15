@@ -1,0 +1,247 @@
+{
+  "scriptCompleted": true,
+  "analysisStatus": "complete",
+  "failures": [],
+  "filesAnalyzed": 5,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 5,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 5,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/components/Layout.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 41,
+      "nonEmptyLines": 39,
+      "functions": [
+        {
+          "name": "Layout",
+          "startLine": 4,
+          "endLine": 37,
+          "params": []
+        },
+        {
+          "name": "PageLoading",
+          "startLine": 39,
+          "endLine": 41,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Layout",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "PageLoading",
+          "line": 39,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/RouteError.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 27,
+      "nonEmptyLines": 23,
+      "functions": [
+        {
+          "name": "PageMessage",
+          "startLine": 8,
+          "endLine": 18,
+          "params": [
+            "{ title, description }"
+          ]
+        },
+        {
+          "name": "RouteError",
+          "startLine": 20,
+          "endLine": 23,
+          "params": [
+            "{ error }"
+          ]
+        },
+        {
+          "name": "NotFound",
+          "startLine": 25,
+          "endLine": 27,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "RouteError",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "NotFound",
+          "line": 25,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "RouteError",
+          "callee": "console.error",
+          "lineNumber": 21
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/jobs/JobsNavBadge.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 14,
+      "nonEmptyLines": 12,
+      "functions": [
+        {
+          "name": "JobsNavBadge",
+          "startLine": 5,
+          "endLine": 14,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "JobsNavBadge",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "JobsNavBadge",
+          "callee": "useJobs",
+          "lineNumber": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/main.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 16,
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/router.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 76,
+      "nonEmptyLines": 66,
+      "functions": [
+        {
+          "name": "parseSearch",
+          "startLine": 45,
+          "endLine": 47,
+          "params": [
+            "searchStr"
+          ]
+        },
+        {
+          "name": "stringifySearch",
+          "startLine": 49,
+          "endLine": 56,
+          "params": [
+            "search"
+          ]
+        },
+        {
+          "name": "createAppRouter",
+          "startLine": 58,
+          "endLine": 67,
+          "params": [
+            "history"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "createAppRouter",
+          "line": 58,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "parseSearch",
+          "callee": "Object.fromEntries",
+          "lineNumber": 46
+        },
+        {
+          "caller": "stringifySearch",
+          "callee": "Object.entries",
+          "lineNumber": 51
+        },
+        {
+          "caller": "stringifySearch",
+          "callee": "params.set",
+          "lineNumber": 52
+        },
+        {
+          "caller": "stringifySearch",
+          "callee": "String",
+          "lineNumber": 52
+        },
+        {
+          "caller": "stringifySearch",
+          "callee": "params.toString",
+          "lineNumber": 54
+        },
+        {
+          "caller": "createAppRouter",
+          "callee": "createBrowserHistory",
+          "lineNumber": 58
+        },
+        {
+          "caller": "createAppRouter",
+          "callee": "createRouter",
+          "lineNumber": 59
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    }
+  ]
+}

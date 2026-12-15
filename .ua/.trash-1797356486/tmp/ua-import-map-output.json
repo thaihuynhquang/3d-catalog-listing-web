@@ -1,0 +1,199 @@
+{
+  "scriptCompleted": true,
+  "stats": {
+    "filesScanned": 61,
+    "filesWithImports": 35,
+    "totalEdges": 92
+  },
+  "failures": [],
+  "importMap": {
+    ".dockerignore": [],
+    ".env.example": [],
+    ".oxlintrc.json": [],
+    "Dockerfile": [],
+    "README.md": [],
+    "docker-compose.yml": [],
+    "docker/nginx.conf.template": [],
+    "index.html": [],
+    "package.json": [],
+    "src/components/Layout.tsx": [
+      "src/features/jobs/JobsNavBadge.tsx"
+    ],
+    "src/components/RouteError.tsx": [],
+    "src/components/StatusBadge.tsx": [
+      "src/lib/types.ts"
+    ],
+    "src/features/catalog/CatalogGrid.tsx": [
+      "src/features/catalog/ProductCard.tsx",
+      "src/features/catalog/gridLayout.ts",
+      "src/features/catalog/useGridLayout.ts",
+      "src/features/catalog/useHistoryScrollOffset.ts",
+      "src/lib/types.ts"
+    ],
+    "src/features/catalog/CatalogPage.test.tsx": [
+      "src/test/fixtures.ts",
+      "src/test/render.tsx",
+      "src/test/server.ts"
+    ],
+    "src/features/catalog/CatalogPage.tsx": [
+      "src/features/catalog/CatalogGrid.tsx",
+      "src/features/catalog/ProductCard.tsx",
+      "src/features/catalog/SearchBar.tsx",
+      "src/features/catalog/api.ts",
+      "src/features/catalog/catalog.css",
+      "src/lib/api.ts"
+    ],
+    "src/features/catalog/ProductCard.tsx": [
+      "src/components/StatusBadge.tsx",
+      "src/lib/api.ts",
+      "src/lib/types.ts"
+    ],
+    "src/features/catalog/SearchBar.tsx": [
+      "src/lib/useDebouncedValue.ts"
+    ],
+    "src/features/catalog/api.ts": [
+      "src/lib/api.ts",
+      "src/lib/types.ts"
+    ],
+    "src/features/catalog/catalog.css": [],
+    "src/features/catalog/gridLayout.test.ts": [
+      "src/features/catalog/gridLayout.ts"
+    ],
+    "src/features/catalog/gridLayout.ts": [],
+    "src/features/catalog/useGridLayout.test.tsx": [
+      "src/features/catalog/gridLayout.ts",
+      "src/features/catalog/useGridLayout.ts"
+    ],
+    "src/features/catalog/useGridLayout.ts": [
+      "src/features/catalog/gridLayout.ts"
+    ],
+    "src/features/catalog/useHistoryScrollOffset.ts": [],
+    "src/features/jobs/JobRow.tsx": [
+      "src/features/jobs/api.ts",
+      "src/features/jobs/jobArchive.ts",
+      "src/features/jobs/jobStatus.ts",
+      "src/features/jobs/useJobs.ts",
+      "src/lib/api.ts"
+    ],
+    "src/features/jobs/JobsNavBadge.tsx": [
+      "src/features/jobs/useJobs.ts"
+    ],
+    "src/features/jobs/JobsPage.test.tsx": [
+      "src/features/jobs/jobArchive.ts",
+      "src/test/fixtures.ts",
+      "src/test/render.tsx",
+      "src/test/server.ts"
+    ],
+    "src/features/jobs/JobsPage.tsx": [
+      "src/features/jobs/JobRow.tsx",
+      "src/features/jobs/jobStatus.ts",
+      "src/features/jobs/jobs.css",
+      "src/features/jobs/useJobs.ts",
+      "src/lib/api.ts"
+    ],
+    "src/features/jobs/api.ts": [
+      "src/features/jobs/jobArchive.ts",
+      "src/lib/api.ts",
+      "src/lib/types.ts"
+    ],
+    "src/features/jobs/jobArchive.test.ts": [
+      "src/features/jobs/jobArchive.ts",
+      "src/test/fixtures.ts"
+    ],
+    "src/features/jobs/jobArchive.ts": [
+      "src/features/jobs/jobStatus.ts",
+      "src/lib/types.ts"
+    ],
+    "src/features/jobs/jobStatus.ts": [
+      "src/lib/types.ts"
+    ],
+    "src/features/jobs/jobs.css": [],
+    "src/features/jobs/useJobs.ts": [
+      "src/features/jobs/api.ts",
+      "src/features/jobs/jobArchive.ts",
+      "src/features/jobs/jobStatus.ts"
+    ],
+    "src/features/product/ProductPage.test.tsx": [
+      "src/features/jobs/jobArchive.ts",
+      "src/test/fixtures.ts",
+      "src/test/render.tsx",
+      "src/test/server.ts"
+    ],
+    "src/features/product/ProductPage.tsx": [
+      "src/components/StatusBadge.tsx",
+      "src/features/product/StartJobButton.tsx",
+      "src/features/product/Viewer360.tsx",
+      "src/features/product/api.ts",
+      "src/features/product/product.css",
+      "src/features/product/useAssetSummary.ts",
+      "src/lib/api.ts"
+    ],
+    "src/features/product/StartJobButton.tsx": [
+      "src/features/jobs/api.ts",
+      "src/features/jobs/jobArchive.ts",
+      "src/lib/api.ts"
+    ],
+    "src/features/product/Viewer360.tsx": [
+      "src/features/product/frameMath.ts",
+      "src/features/product/useFrameBitmaps.ts",
+      "src/lib/api.ts",
+      "src/lib/types.ts"
+    ],
+    "src/features/product/api.ts": [
+      "src/lib/api.ts",
+      "src/lib/types.ts"
+    ],
+    "src/features/product/frameMath.test.ts": [
+      "src/features/product/frameMath.ts"
+    ],
+    "src/features/product/frameMath.ts": [],
+    "src/features/product/product.css": [],
+    "src/features/product/useAssetSummary.ts": [
+      "src/features/product/api.ts",
+      "src/lib/types.ts"
+    ],
+    "src/features/product/useFrameBitmaps.ts": [
+      "src/features/product/frameMath.ts",
+      "src/lib/api.ts",
+      "src/lib/types.ts"
+    ],
+    "src/lib/api.test.ts": [
+      "src/lib/api.ts",
+      "src/lib/queryClient.ts",
+      "src/test/server.ts"
+    ],
+    "src/lib/api.ts": [],
+    "src/lib/queryClient.ts": [
+      "src/lib/api.ts"
+    ],
+    "src/lib/types.ts": [],
+    "src/lib/useDebouncedValue.ts": [],
+    "src/main.tsx": [
+      "src/lib/queryClient.ts",
+      "src/router.tsx",
+      "src/styles/global.css"
+    ],
+    "src/router.tsx": [
+      "src/components/Layout.tsx",
+      "src/components/RouteError.tsx",
+      "src/features/catalog/CatalogPage.tsx",
+      "src/lib/types.ts"
+    ],
+    "src/styles/global.css": [],
+    "src/test/fixtures.ts": [
+      "src/lib/types.ts"
+    ],
+    "src/test/render.tsx": [
+      "src/router.tsx"
+    ],
+    "src/test/server.ts": [],
+    "src/test/setup.ts": [
+      "src/test/server.ts"
+    ],
+    "src/vite-env.d.ts": [],
+    "tsconfig.app.json": [],
+    "tsconfig.json": [],
+    "tsconfig.node.json": [],
+    "vite.config.ts": []
+  }
+}

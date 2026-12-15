@@ -1,0 +1,252 @@
+[
+ {
+  "id": "layer:app-shell",
+  "name": "Khung ứng dụng",
+  "description": "Điểm vào React, cấu hình TanStack Router, bố cục chung (Layout, RouteError, StatusBadge), CSS toàn cục và trang HTML gốc của Oak & Atlas.",
+  "nodeIds": [
+   "file:src/components/StatusBadge.tsx",
+   "file:src/components/Layout.tsx",
+   "file:src/components/RouteError.tsx",
+   "file:src/main.tsx",
+   "file:src/router.tsx",
+   "file:index.html",
+   "file:src/styles/global.css",
+   "file:src/vite-env.d.ts"
+  ],
+  "containerLabels": [
+   {
+    "name": "Khởi động & routing",
+    "nodeIds": [
+     "file:src/main.tsx",
+     "file:src/router.tsx",
+     "file:index.html",
+     "file:src/vite-env.d.ts"
+    ]
+   },
+   {
+    "name": "Layout & UI dùng chung",
+    "nodeIds": [
+     "file:src/components/Layout.tsx",
+     "file:src/components/RouteError.tsx",
+     "file:src/components/StatusBadge.tsx",
+     "file:src/styles/global.css"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "layer:catalog",
+  "name": "Tính năng Catalog",
+  "description": "Trang danh mục nội thất với tìm kiếm debounce, lưới ảo hóa bằng TanStack Virtual, tính toán bố cục lưới và khôi phục vị trí cuộn.",
+  "nodeIds": [
+   "file:src/features/catalog/CatalogGrid.tsx",
+   "file:src/features/catalog/CatalogPage.tsx",
+   "file:src/features/catalog/ProductCard.tsx",
+   "file:src/features/catalog/SearchBar.tsx",
+   "file:src/features/catalog/api.ts",
+   "file:src/features/catalog/useHistoryScrollOffset.ts",
+   "file:src/features/catalog/gridLayout.ts",
+   "file:src/features/catalog/useGridLayout.ts",
+   "file:src/features/catalog/catalog.css"
+  ],
+  "containerLabels": [
+   {
+    "name": "Trang & tìm kiếm",
+    "nodeIds": [
+     "file:src/features/catalog/CatalogPage.tsx",
+     "file:src/features/catalog/SearchBar.tsx",
+     "file:src/features/catalog/api.ts",
+     "file:src/features/catalog/catalog.css"
+    ]
+   },
+   {
+    "name": "Lưới ảo hóa",
+    "nodeIds": [
+     "file:src/features/catalog/CatalogGrid.tsx",
+     "file:src/features/catalog/ProductCard.tsx",
+     "file:src/features/catalog/gridLayout.ts",
+     "file:src/features/catalog/useGridLayout.ts",
+     "file:src/features/catalog/useHistoryScrollOffset.ts"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "layer:product",
+  "name": "Tính năng Chi tiết sản phẩm",
+  "description": "Trang chi tiết sản phẩm với trình xem 360°, tải và giải mã frame ảnh, tóm tắt asset và nút khởi chạy job xử lý.",
+  "nodeIds": [
+   "file:src/features/product/ProductPage.tsx",
+   "file:src/features/product/Viewer360.tsx",
+   "file:src/features/product/api.ts",
+   "file:src/features/product/frameMath.ts",
+   "file:src/features/product/useAssetSummary.ts",
+   "file:src/features/product/useFrameBitmaps.ts",
+   "file:src/features/product/StartJobButton.tsx",
+   "file:src/features/product/product.css"
+  ],
+  "containerLabels": [
+   {
+    "name": "Trang chi tiết sản phẩm",
+    "nodeIds": [
+     "file:src/features/product/ProductPage.tsx",
+     "file:src/features/product/api.ts",
+     "file:src/features/product/useAssetSummary.ts",
+     "file:src/features/product/StartJobButton.tsx",
+     "file:src/features/product/product.css"
+    ]
+   },
+   {
+    "name": "Trình xem 360°",
+    "nodeIds": [
+     "file:src/features/product/Viewer360.tsx",
+     "file:src/features/product/frameMath.ts",
+     "file:src/features/product/useFrameBitmaps.ts"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "layer:jobs",
+  "name": "Tính năng Jobs",
+  "description": "Trang theo dõi job xử lý asset với polling trạng thái, lưu trữ job đã xong và badge điều hướng hiển thị số job đang chạy.",
+  "nodeIds": [
+   "file:src/features/jobs/JobRow.tsx",
+   "file:src/features/jobs/JobsPage.tsx",
+   "file:src/features/jobs/api.ts",
+   "file:src/features/jobs/jobArchive.ts",
+   "file:src/features/jobs/jobStatus.ts",
+   "file:src/features/jobs/useJobs.ts",
+   "file:src/features/jobs/JobsNavBadge.tsx",
+   "file:src/features/jobs/jobs.css"
+  ],
+  "containerLabels": [
+   {
+    "name": "Giao diện Jobs",
+    "nodeIds": [
+     "file:src/features/jobs/JobsPage.tsx",
+     "file:src/features/jobs/JobRow.tsx",
+     "file:src/features/jobs/JobsNavBadge.tsx",
+     "file:src/features/jobs/jobs.css"
+    ]
+   },
+   {
+    "name": "Dữ liệu & lưu trữ job",
+    "nodeIds": [
+     "file:src/features/jobs/api.ts",
+     "file:src/features/jobs/jobArchive.ts",
+     "file:src/features/jobs/jobStatus.ts",
+     "file:src/features/jobs/useJobs.ts"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "layer:core",
+  "name": "Thư viện lõi",
+  "description": "API client gọi backend Phiro mock, cấu hình QueryClient của TanStack Query, các kiểu dữ liệu dùng chung và hook useDebouncedValue.",
+  "nodeIds": [
+   "file:src/lib/api.ts",
+   "file:src/lib/queryClient.ts",
+   "file:src/lib/types.ts",
+   "file:src/lib/useDebouncedValue.ts"
+  ]
+ },
+ {
+  "id": "layer:test",
+  "name": "Kiểm thử",
+  "description": "Unit test và integration test bằng Vitest/Testing Library cùng hạ tầng test: MSW server, fixtures, hàm render bọc provider và file setup.",
+  "nodeIds": [
+   "file:src/features/product/frameMath.test.ts",
+   "file:src/lib/api.test.ts",
+   "file:src/features/jobs/jobArchive.test.ts",
+   "file:src/features/catalog/CatalogPage.test.tsx",
+   "file:src/features/jobs/JobsPage.test.tsx",
+   "file:src/features/product/ProductPage.test.tsx",
+   "file:src/test/fixtures.ts",
+   "file:src/test/render.tsx",
+   "file:src/test/server.ts",
+   "file:src/test/setup.ts",
+   "file:src/features/catalog/gridLayout.test.ts",
+   "file:src/features/catalog/useGridLayout.test.tsx"
+  ],
+  "containerLabels": [
+   {
+    "name": "Hạ tầng test",
+    "nodeIds": [
+     "file:src/test/fixtures.ts",
+     "file:src/test/render.tsx",
+     "file:src/test/server.ts",
+     "file:src/test/setup.ts",
+     "file:src/lib/api.test.ts"
+    ]
+   },
+   {
+    "name": "Test Catalog",
+    "nodeIds": [
+     "file:src/features/catalog/CatalogPage.test.tsx",
+     "file:src/features/catalog/gridLayout.test.ts",
+     "file:src/features/catalog/useGridLayout.test.tsx"
+    ]
+   },
+   {
+    "name": "Test sản phẩm",
+    "nodeIds": [
+     "file:src/features/product/frameMath.test.ts",
+     "file:src/features/product/ProductPage.test.tsx"
+    ]
+   },
+   {
+    "name": "Test Jobs",
+    "nodeIds": [
+     "file:src/features/jobs/jobArchive.test.ts",
+     "file:src/features/jobs/JobsPage.test.tsx"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "layer:config",
+  "name": "Cấu hình & Tài liệu",
+  "description": "Cấu hình build Vite, TypeScript, oxlint, biến môi trường mẫu, package.json và README hướng dẫn chạy dự án.",
+  "nodeIds": [
+   "config:.env.example",
+   "config:.oxlintrc.json",
+   "document:README.md",
+   "config:package.json",
+   "config:tsconfig.app.json",
+   "config:tsconfig.json",
+   "config:tsconfig.node.json",
+   "file:vite.config.ts"
+  ],
+  "containerLabels": [
+   {
+    "name": "Cấu hình TypeScript",
+    "nodeIds": [
+     "config:tsconfig.json",
+     "config:tsconfig.app.json",
+     "config:tsconfig.node.json"
+    ]
+   },
+   {
+    "name": "Build & môi trường",
+    "nodeIds": [
+     "file:vite.config.ts",
+     "config:.env.example",
+     "config:package.json"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "layer:infrastructure",
+  "name": "Hạ tầng triển khai",
+  "description": "Dockerfile multi-stage, docker-compose và template nginx dùng để build và phục vụ bản frontend tĩnh trong container.",
+  "nodeIds": [
+   "service:.dockerignore",
+   "service:Dockerfile",
+   "service:docker-compose.yml",
+   "file:docker/nginx.conf.template"
+  ]
+ }
+]

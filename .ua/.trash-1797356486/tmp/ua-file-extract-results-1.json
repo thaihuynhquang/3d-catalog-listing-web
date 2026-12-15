@@ -1,0 +1,1245 @@
+{
+  "scriptCompleted": true,
+  "analysisStatus": "complete",
+  "failures": [],
+  "filesAnalyzed": 10,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 10,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 10,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/features/product/ProductPage.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 102,
+      "nonEmptyLines": 96,
+      "functions": [
+        {
+          "name": "ProductPage",
+          "startLine": 13,
+          "endLine": 102,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ProductPage",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ProductPage",
+          "callee": "useParams",
+          "lineNumber": 14
+        },
+        {
+          "caller": "ProductPage",
+          "callee": "useAssetSummary",
+          "lineNumber": 15
+        },
+        {
+          "caller": "ProductPage",
+          "callee": "useQuery",
+          "lineNumber": 16
+        },
+        {
+          "caller": "ProductPage",
+          "callee": "framesQueryOptions",
+          "lineNumber": 16
+        },
+        {
+          "caller": "ProductPage",
+          "callee": "errorMessage",
+          "lineNumber": 48
+        },
+        {
+          "caller": "ProductPage",
+          "callee": "frames.refetch",
+          "lineNumber": 49
+        },
+        {
+          "caller": "ProductPage",
+          "callee": "dateFormat.format",
+          "lineNumber": 85
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/product/Viewer360.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 254,
+      "nonEmptyLines": 230,
+      "functions": [
+        {
+          "name": "zoomView",
+          "startLine": 17,
+          "endLine": 20,
+          "params": [
+            "view",
+            "nextZoom",
+            "size"
+          ]
+        },
+        {
+          "name": "initialBitmapSize",
+          "startLine": 22,
+          "endLine": 25,
+          "params": []
+        },
+        {
+          "name": "distance",
+          "startLine": 27,
+          "endLine": 29,
+          "params": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "name": "Viewer360",
+          "startLine": 36,
+          "endLine": 254,
+          "params": [
+            "{ frames, productName }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Viewer360",
+          "line": 36,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "zoomView",
+          "callee": "clampZoom",
+          "lineNumber": 18
+        },
+        {
+          "caller": "zoomView",
+          "callee": "clampPan",
+          "lineNumber": 19
+        },
+        {
+          "caller": "initialBitmapSize",
+          "callee": "Math.min",
+          "lineNumber": 23
+        },
+        {
+          "caller": "initialBitmapSize",
+          "callee": "Math.min",
+          "lineNumber": 24
+        },
+        {
+          "caller": "initialBitmapSize",
+          "callee": "Math.ceil",
+          "lineNumber": 24
+        },
+        {
+          "caller": "distance",
+          "callee": "Math.hypot",
+          "lineNumber": 28
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "useState",
+          "lineNumber": 38
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "useFrameBitmaps",
+          "lineNumber": 39
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "useState",
+          "lineNumber": 40
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "useState",
+          "lineNumber": 41
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "useState",
+          "lineNumber": 43
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "useState",
+          "lineNumber": 44
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "useRef",
+          "lineNumber": 45
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "useRef",
+          "lineNumber": 46
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "useRef",
+          "lineNumber": 47
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "useRef",
+          "lineNumber": 48
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "useId",
+          "lineNumber": 49
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "nearestLoadedIndex",
+          "lineNumber": 51
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "useLayoutEffect",
+          "lineNumber": 56
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "canvas?.getContext",
+          "lineNumber": 59
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "context.clearRect",
+          "lineNumber": 61
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "context.drawImage",
+          "lineNumber": 62
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "useEffect",
+          "lineNumber": 65
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "performance.now",
+          "lineNumber": 67
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "requestAnimationFrame",
+          "lineNumber": 68
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "setIndex",
+          "lineNumber": 71
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "wrapIndex",
+          "lineNumber": 71
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "requestAnimationFrame",
+          "lineNumber": 73
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "cancelAnimationFrame",
+          "lineNumber": 75
+        },
+        {
+          "caller": "applyZoom",
+          "callee": "stageSize",
+          "lineNumber": 81
+        },
+        {
+          "caller": "applyZoom",
+          "callee": "setView",
+          "lineNumber": 82
+        },
+        {
+          "caller": "applyZoom",
+          "callee": "zoomView",
+          "lineNumber": 82
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "useEffect",
+          "lineNumber": 85
+        },
+        {
+          "caller": "onWheel",
+          "callee": "event.preventDefault",
+          "lineNumber": 90
+        },
+        {
+          "caller": "onWheel",
+          "callee": "setView",
+          "lineNumber": 92
+        },
+        {
+          "caller": "onWheel",
+          "callee": "zoomView",
+          "lineNumber": 92
+        },
+        {
+          "caller": "onWheel",
+          "callee": "Math.exp",
+          "lineNumber": 92
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "stage.addEventListener",
+          "lineNumber": 94
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "stage.removeEventListener",
+          "lineNumber": 95
+        },
+        {
+          "caller": "startGesture",
+          "callee": "pointers.current.values",
+          "lineNumber": 99
+        },
+        {
+          "caller": "startGesture",
+          "callee": "distance",
+          "lineNumber": 106
+        },
+        {
+          "caller": "onPointerDown",
+          "callee": "event.currentTarget.setPointerCapture",
+          "lineNumber": 113
+        },
+        {
+          "caller": "onPointerDown",
+          "callee": "pointers.current.set",
+          "lineNumber": 114
+        },
+        {
+          "caller": "onPointerDown",
+          "callee": "setSpinning",
+          "lineNumber": 115
+        },
+        {
+          "caller": "onPointerDown",
+          "callee": "setDragging",
+          "lineNumber": 116
+        },
+        {
+          "caller": "onPointerDown",
+          "callee": "startGesture",
+          "lineNumber": 117
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "pointers.current.has",
+          "lineNumber": 121
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "pointers.current.set",
+          "lineNumber": 122
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "pointers.current.values",
+          "lineNumber": 123
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "stageSize",
+          "lineNumber": 125
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "applyZoom",
+          "lineNumber": 128
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "distance",
+          "lineNumber": 128
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "setView",
+          "lineNumber": 134
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "clampPan",
+          "lineNumber": 134
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "setIndex",
+          "lineNumber": 138
+        },
+        {
+          "caller": "onPointerMove",
+          "callee": "indexAfterDrag",
+          "lineNumber": 138
+        },
+        {
+          "caller": "onPointerEnd",
+          "callee": "pointers.current.delete",
+          "lineNumber": 142
+        },
+        {
+          "caller": "onPointerEnd",
+          "callee": "startGesture",
+          "lineNumber": 144
+        },
+        {
+          "caller": "onPointerEnd",
+          "callee": "setDragging",
+          "lineNumber": 148
+        },
+        {
+          "caller": "resetZoom",
+          "callee": "setView",
+          "lineNumber": 151
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "Math.round",
+          "lineNumber": 154
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "resetZoom",
+          "lineNumber": 166
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "applyZoom",
+          "lineNumber": 166
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "resolveUrl",
+          "lineNumber": 179
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "setSpinning",
+          "lineNumber": 220
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "setIndex",
+          "lineNumber": 221
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "Number",
+          "lineNumber": 221
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "setSpinning",
+          "lineNumber": 231
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "applyZoom",
+          "lineNumber": 235
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "Math.round",
+          "lineNumber": 239
+        },
+        {
+          "caller": "Viewer360",
+          "callee": "applyZoom",
+          "lineNumber": 241
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/product/api.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 19,
+      "nonEmptyLines": 17,
+      "functions": [
+        {
+          "name": "assetQueryOptions",
+          "startLine": 5,
+          "endLine": 11,
+          "params": [
+            "productId"
+          ]
+        },
+        {
+          "name": "framesQueryOptions",
+          "startLine": 13,
+          "endLine": 19,
+          "params": [
+            "productId"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "assetQueryOptions",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "framesQueryOptions",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "assetQueryOptions",
+          "callee": "queryOptions",
+          "lineNumber": 6
+        },
+        {
+          "caller": "assetQueryOptions",
+          "callee": "apiRequest",
+          "lineNumber": 8
+        },
+        {
+          "caller": "assetQueryOptions",
+          "callee": "encodeURIComponent",
+          "lineNumber": 8
+        },
+        {
+          "caller": "framesQueryOptions",
+          "callee": "queryOptions",
+          "lineNumber": 14
+        },
+        {
+          "caller": "framesQueryOptions",
+          "callee": "apiRequest",
+          "lineNumber": 16
+        },
+        {
+          "caller": "framesQueryOptions",
+          "callee": "encodeURIComponent",
+          "lineNumber": 16
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/product/frameMath.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 57,
+      "nonEmptyLines": 48,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/product/frameMath.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 45,
+      "nonEmptyLines": 39,
+      "functions": [
+        {
+          "name": "wrapIndex",
+          "startLine": 1,
+          "endLine": 3,
+          "params": [
+            "index",
+            "count"
+          ]
+        },
+        {
+          "name": "progressiveLoadOrder",
+          "startLine": 5,
+          "endLine": 18,
+          "params": [
+            "count"
+          ]
+        },
+        {
+          "name": "nearestLoadedIndex",
+          "startLine": 20,
+          "endLine": 28,
+          "params": [
+            "target",
+            "isLoaded",
+            "count"
+          ]
+        },
+        {
+          "name": "indexAfterDrag",
+          "startLine": 30,
+          "endLine": 32,
+          "params": [
+            "startIndex",
+            "deltaX",
+            "pixelsPerFrame",
+            "count"
+          ]
+        },
+        {
+          "name": "clampZoom",
+          "startLine": 37,
+          "endLine": 39,
+          "params": [
+            "zoom"
+          ]
+        },
+        {
+          "name": "clampPan",
+          "startLine": 41,
+          "endLine": 45,
+          "params": [
+            "pan",
+            "zoom",
+            "size"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "wrapIndex",
+          "line": 1,
+          "isDefault": false
+        },
+        {
+          "name": "progressiveLoadOrder",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "nearestLoadedIndex",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "indexAfterDrag",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "MIN_ZOOM",
+          "line": 34,
+          "isDefault": false
+        },
+        {
+          "name": "MAX_ZOOM",
+          "line": 35,
+          "isDefault": false
+        },
+        {
+          "name": "clampZoom",
+          "line": 37,
+          "isDefault": false
+        },
+        {
+          "name": "clampPan",
+          "line": 41,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "progressiveLoadOrder",
+          "callee": "Math.floor",
+          "lineNumber": 8
+        },
+        {
+          "caller": "progressiveLoadOrder",
+          "callee": "seen.has",
+          "lineNumber": 10
+        },
+        {
+          "caller": "progressiveLoadOrder",
+          "callee": "seen.add",
+          "lineNumber": 11
+        },
+        {
+          "caller": "progressiveLoadOrder",
+          "callee": "order.push",
+          "lineNumber": 12
+        },
+        {
+          "caller": "nearestLoadedIndex",
+          "callee": "Math.floor",
+          "lineNumber": 21
+        },
+        {
+          "caller": "nearestLoadedIndex",
+          "callee": "wrapIndex",
+          "lineNumber": 22
+        },
+        {
+          "caller": "nearestLoadedIndex",
+          "callee": "isLoaded",
+          "lineNumber": 23
+        },
+        {
+          "caller": "nearestLoadedIndex",
+          "callee": "wrapIndex",
+          "lineNumber": 24
+        },
+        {
+          "caller": "nearestLoadedIndex",
+          "callee": "isLoaded",
+          "lineNumber": 25
+        },
+        {
+          "caller": "indexAfterDrag",
+          "callee": "wrapIndex",
+          "lineNumber": 31
+        },
+        {
+          "caller": "indexAfterDrag",
+          "callee": "Math.round",
+          "lineNumber": 31
+        },
+        {
+          "caller": "clampZoom",
+          "callee": "Math.min",
+          "lineNumber": 38
+        },
+        {
+          "caller": "clampZoom",
+          "callee": "Math.max",
+          "lineNumber": 38
+        },
+        {
+          "caller": "clamp",
+          "callee": "Math.min",
+          "lineNumber": 43
+        },
+        {
+          "caller": "clamp",
+          "callee": "Math.max",
+          "lineNumber": 43
+        },
+        {
+          "caller": "clampPan",
+          "callee": "clamp",
+          "lineNumber": 44
+        },
+        {
+          "caller": "clampPan",
+          "callee": "clamp",
+          "lineNumber": 44
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 8,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/product/useAssetSummary.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 29,
+      "nonEmptyLines": 24,
+      "functions": [
+        {
+          "name": "isAsset",
+          "startLine": 6,
+          "endLine": 8,
+          "params": [
+            "value",
+            "productId"
+          ]
+        },
+        {
+          "name": "useCachedAsset",
+          "startLine": 10,
+          "endLine": 23,
+          "params": [
+            "productId"
+          ]
+        },
+        {
+          "name": "useAssetSummary",
+          "startLine": 25,
+          "endLine": 29,
+          "params": [
+            "productId"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "useAssetSummary",
+          "line": 25,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useCachedAsset",
+          "callee": "useLocation",
+          "lineNumber": 11
+        },
+        {
+          "caller": "useCachedAsset",
+          "callee": "useQueryClient",
+          "lineNumber": 12
+        },
+        {
+          "caller": "useCachedAsset",
+          "callee": "isAsset",
+          "lineNumber": 14
+        },
+        {
+          "caller": "useCachedAsset",
+          "callee": "queryClient.getQueriesData",
+          "lineNumber": 16
+        },
+        {
+          "caller": "useCachedAsset",
+          "callee": "page.items.find",
+          "lineNumber": 18
+        },
+        {
+          "caller": "useAssetSummary",
+          "callee": "useCachedAsset",
+          "lineNumber": 26
+        },
+        {
+          "caller": "useAssetSummary",
+          "callee": "useQuery",
+          "lineNumber": 27
+        },
+        {
+          "caller": "useAssetSummary",
+          "callee": "assetQueryOptions",
+          "lineNumber": 27
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/product/useFrameBitmaps.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 74,
+      "nonEmptyLines": 61,
+      "functions": [
+        {
+          "name": "loadBitmap",
+          "startLine": 14,
+          "endLine": 19,
+          "params": [
+            "frame",
+            "size",
+            "signal",
+            "highPriority"
+          ]
+        },
+        {
+          "name": "useFrameBitmaps",
+          "startLine": 25,
+          "endLine": 74,
+          "params": [
+            "frames",
+            "size"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "useFrameBitmaps",
+          "line": 25,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "loadBitmap",
+          "callee": "fetch",
+          "lineNumber": 15
+        },
+        {
+          "caller": "loadBitmap",
+          "callee": "resolveUrl",
+          "lineNumber": 15
+        },
+        {
+          "caller": "loadBitmap",
+          "callee": "response.blob",
+          "lineNumber": 17
+        },
+        {
+          "caller": "loadBitmap",
+          "callee": "createImageBitmap",
+          "lineNumber": 18
+        },
+        {
+          "caller": "useFrameBitmaps",
+          "callee": "useState",
+          "lineNumber": 26
+        },
+        {
+          "caller": "useFrameBitmaps",
+          "callee": "useEffect",
+          "lineNumber": 28
+        },
+        {
+          "caller": "useFrameBitmaps",
+          "callee": "new Array(frames.length).fill",
+          "lineNumber": 32
+        },
+        {
+          "caller": "useFrameBitmaps",
+          "callee": "progressiveLoadOrder",
+          "lineNumber": 33
+        },
+        {
+          "caller": "publish",
+          "callee": "requestAnimationFrame",
+          "lineNumber": 40
+        },
+        {
+          "caller": "publish",
+          "callee": "setState",
+          "lineNumber": 42
+        },
+        {
+          "caller": "worker",
+          "callee": "queue.shift",
+          "lineNumber": 47
+        },
+        {
+          "caller": "worker",
+          "callee": "queue.shift",
+          "lineNumber": 47
+        },
+        {
+          "caller": "worker",
+          "callee": "loadBitmap",
+          "lineNumber": 49
+        },
+        {
+          "caller": "worker",
+          "callee": "bitmap.close",
+          "lineNumber": 51
+        },
+        {
+          "caller": "worker",
+          "callee": "publish",
+          "lineNumber": 60
+        },
+        {
+          "caller": "useFrameBitmaps",
+          "callee": "worker",
+          "lineNumber": 64
+        },
+        {
+          "caller": "useFrameBitmaps",
+          "callee": "controller.abort",
+          "lineNumber": 67
+        },
+        {
+          "caller": "useFrameBitmaps",
+          "callee": "cancelAnimationFrame",
+          "lineNumber": 68
+        },
+        {
+          "caller": "useFrameBitmaps",
+          "callee": "bitmap?.close",
+          "lineNumber": 69
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/api.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 63,
+      "nonEmptyLines": 56,
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/api.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 66,
+      "nonEmptyLines": 58,
+      "functions": [
+        {
+          "name": "resolveUrl",
+          "startLine": 17,
+          "endLine": 20,
+          "params": [
+            "path"
+          ]
+        },
+        {
+          "name": "parseRetryAfter",
+          "startLine": 22,
+          "endLine": 26,
+          "params": [
+            "header"
+          ]
+        },
+        {
+          "name": "toApiError",
+          "startLine": 28,
+          "endLine": 40,
+          "params": [
+            "response"
+          ]
+        },
+        {
+          "name": "apiRequest",
+          "startLine": 48,
+          "endLine": 57,
+          "params": [
+            "path",
+            "{ method = 'GET', body, signal }"
+          ]
+        },
+        {
+          "name": "errorMessage",
+          "startLine": 59,
+          "endLine": 66,
+          "params": [
+            "error"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ApiError",
+          "startLine": 3,
+          "endLine": 15,
+          "methods": [
+            "constructor"
+          ],
+          "properties": [
+            "status",
+            "code",
+            "retryAfterMs"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ApiError",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "resolveUrl",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "apiRequest",
+          "line": 48,
+          "isDefault": false
+        },
+        {
+          "name": "errorMessage",
+          "line": 59,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 9
+        },
+        {
+          "caller": "resolveUrl",
+          "callee": "/^https?:\\/\\//.test",
+          "lineNumber": 18
+        },
+        {
+          "caller": "parseRetryAfter",
+          "callee": "Number",
+          "lineNumber": 24
+        },
+        {
+          "caller": "parseRetryAfter",
+          "callee": "Number.isFinite",
+          "lineNumber": 25
+        },
+        {
+          "caller": "toApiError",
+          "callee": "parseRetryAfter",
+          "lineNumber": 29
+        },
+        {
+          "caller": "toApiError",
+          "callee": "response.headers.get",
+          "lineNumber": 29
+        },
+        {
+          "caller": "toApiError",
+          "callee": "response.json",
+          "lineNumber": 31
+        },
+        {
+          "caller": "apiRequest",
+          "callee": "fetch",
+          "lineNumber": 49
+        },
+        {
+          "caller": "apiRequest",
+          "callee": "resolveUrl",
+          "lineNumber": 49
+        },
+        {
+          "caller": "apiRequest",
+          "callee": "JSON.stringify",
+          "lineNumber": 53
+        },
+        {
+          "caller": "apiRequest",
+          "callee": "toApiError",
+          "lineNumber": 55
+        },
+        {
+          "caller": "apiRequest",
+          "callee": "response.json",
+          "lineNumber": 56
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 5,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/lib/queryClient.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 30,
+      "nonEmptyLines": 26,
+      "functions": [
+        {
+          "name": "shouldRetry",
+          "startLine": 6,
+          "endLine": 10,
+          "params": [
+            "failureCount",
+            "error"
+          ]
+        },
+        {
+          "name": "retryDelay",
+          "startLine": 12,
+          "endLine": 15,
+          "params": [
+            "attempt",
+            "error"
+          ]
+        },
+        {
+          "name": "createQueryClient",
+          "startLine": 17,
+          "endLine": 30,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "shouldRetry",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "retryDelay",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "createQueryClient",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "retryDelay",
+          "callee": "Math.min",
+          "lineNumber": 14
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    }
+  ]
+}

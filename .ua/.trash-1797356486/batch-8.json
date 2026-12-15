@@ -1,0 +1,273 @@
+{
+ "nodes": [
+  {
+   "id": "config:.env.example",
+   "type": "config",
+   "name": ".env.example",
+   "filePath": ".env.example",
+   "summary": "File mẫu biến môi trường: API_PROXY_TARGET đặt đích proxy /api và /img cho Vite dev/preview server, VITE_API_BASE_URL (tùy chọn) để gọi API trực tiếp qua CORS.",
+   "tags": [
+    "configuration",
+    "environment",
+    "proxy",
+    "cau-hinh-moi-truong"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "config:.oxlintrc.json",
+   "type": "config",
+   "name": ".oxlintrc.json",
+   "filePath": ".oxlintrc.json",
+   "summary": "Cấu hình oxlint bật plugin react, typescript, oxc; báo lỗi vi phạm rules-of-hooks và cảnh báo only-export-components để Fast Refresh hoạt động đúng.",
+   "tags": [
+    "configuration",
+    "linting",
+    "code-quality",
+    "react"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "document:README.md",
+   "type": "document",
+   "name": "README.md",
+   "filePath": "README.md",
+   "summary": "Tài liệu tổng quan frontend Oak & Atlas (tiếng Việt): cách chạy backend fork và frontend, test, build, Docker, cùng giải thích hiệu năng Catalog, trình xem 360°, Jobs, accessibility và cấu trúc thư mục.",
+   "tags": [
+    "documentation",
+    "entry-point",
+    "huong-dan",
+    "overview"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:index.html",
+   "type": "file",
+   "name": "index.html",
+   "filePath": "index.html",
+   "summary": "HTML shell của ứng dụng Vite: khai báo meta (description, theme-color), favicon, tiêu đề 'Oak & Atlas · Furniture Catalog', thẻ #root và nạp module /src/main.tsx.",
+   "tags": [
+    "entry-point",
+    "html-shell",
+    "vite",
+    "markup"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "config:package.json",
+   "type": "config",
+   "name": "package.json",
+   "filePath": "package.json",
+   "summary": "Manifest npm của furniture-catalog: script dev/build/lint/test/typecheck, phụ thuộc React 19 cùng TanStack Query/Router/Virtual, và devDependencies Vite, Vitest, Testing Library, MSW, oxlint, TypeScript.",
+   "tags": [
+    "configuration",
+    "build-system",
+    "dependencies",
+    "npm-scripts"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "config:tsconfig.app.json",
+   "type": "config",
+   "name": "tsconfig.app.json",
+   "filePath": "tsconfig.app.json",
+   "summary": "Cấu hình TypeScript cho mã ứng dụng trong src: target ES2023 + DOM, moduleResolution bundler, jsx react-jsx, noEmit, kiểu vite/client, vitest/globals và jest-dom, cùng các rule lint nghiêm ngặt.",
+   "tags": [
+    "configuration",
+    "typescript",
+    "build-system",
+    "compiler"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Dùng verbatimModuleSyntax và erasableSyntaxOnly: chỉ cho phép cú pháp TS có thể xóa bỏ, tương thích chạy trực tiếp bằng type-stripping."
+  },
+  {
+   "id": "config:tsconfig.json",
+   "type": "config",
+   "name": "tsconfig.json",
+   "filePath": "tsconfig.json",
+   "summary": "Cấu hình TypeScript gốc kiểu solution: không chứa file, chỉ tham chiếu tsconfig.app.json và tsconfig.node.json cho build theo project references (tsc -b).",
+   "tags": [
+    "configuration",
+    "typescript",
+    "project-references",
+    "build-system"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "config:tsconfig.node.json",
+   "type": "config",
+   "name": "tsconfig.node.json",
+   "filePath": "tsconfig.node.json",
+   "summary": "Cấu hình TypeScript cho môi trường Node, chỉ bao gồm vite.config.ts: module nodenext, kiểu node và vitest/config, noEmit.",
+   "tags": [
+    "configuration",
+    "typescript",
+    "node",
+    "build-system"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "config:.env.example",
+   "target": "file:vite.config.ts",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "config:.env.example",
+   "target": "file:src/lib/api.ts",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "config:.oxlintrc.json",
+   "target": "file:src/main.tsx",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:index.html",
+   "target": "file:src/main.tsx",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "config:package.json",
+   "target": "file:vite.config.ts",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "config:package.json",
+   "target": "file:src/main.tsx",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "config:tsconfig.json",
+   "target": "config:tsconfig.app.json",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "config:tsconfig.json",
+   "target": "config:tsconfig.node.json",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "config:tsconfig.app.json",
+   "target": "file:src/main.tsx",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "config:tsconfig.node.json",
+   "target": "file:vite.config.ts",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "document:README.md",
+   "target": "file:src/lib/api.test.ts",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "file:src/features/catalog/gridLayout.test.ts",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "file:src/features/catalog/CatalogPage.test.tsx",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "file:src/features/product/frameMath.test.ts",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "file:src/features/product/ProductPage.test.tsx",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "file:src/features/jobs/jobArchive.test.ts",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "file:src/features/jobs/JobsPage.test.tsx",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "file:vite.config.ts",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "file:src/main.tsx",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "config:.env.example",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "service:Dockerfile",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:README.md",
+   "target": "service:docker-compose.yml",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  }
+ ]
+}

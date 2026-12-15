@@ -1,0 +1,865 @@
+{
+  "scriptCompleted": true,
+  "analysisStatus": "complete",
+  "failures": [],
+  "filesAnalyzed": 8,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 8,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 8,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/features/jobs/JobRow.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 84,
+      "nonEmptyLines": 75,
+      "functions": [
+        {
+          "name": "cancelErrorMessage",
+          "startLine": 11,
+          "endLine": 15,
+          "params": [
+            "error"
+          ]
+        },
+        {
+          "name": "JobRow",
+          "startLine": 17,
+          "endLine": 84,
+          "params": [
+            "{ job }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "JobRow",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "cancelErrorMessage",
+          "callee": "errorMessage",
+          "lineNumber": 14
+        },
+        {
+          "caller": "JobRow",
+          "callee": "useQueryClient",
+          "lineNumber": 18
+        },
+        {
+          "caller": "JobRow",
+          "callee": "useMutation",
+          "lineNumber": 19
+        },
+        {
+          "caller": "JobRow",
+          "callee": "cancelJob",
+          "lineNumber": 20
+        },
+        {
+          "caller": "JobRow",
+          "callee": "recordJobs",
+          "lineNumber": 21
+        },
+        {
+          "caller": "JobRow",
+          "callee": "queryClient.invalidateQueries",
+          "lineNumber": 22
+        },
+        {
+          "caller": "JobRow",
+          "callee": "isTracked",
+          "lineNumber": 25
+        },
+        {
+          "caller": "JobRow",
+          "callee": "timeFormat.format",
+          "lineNumber": 36
+        },
+        {
+          "caller": "JobRow",
+          "callee": "cancel.mutate",
+          "lineNumber": 58
+        },
+        {
+          "caller": "JobRow",
+          "callee": "cancelErrorMessage",
+          "lineNumber": 72
+        },
+        {
+          "caller": "JobRow",
+          "callee": "isTracked",
+          "lineNumber": 75
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/jobs/JobsPage.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 79,
+      "nonEmptyLines": 70,
+      "functions": [
+        {
+          "name": "JobsPage",
+          "startLine": 11,
+          "endLine": 63,
+          "params": []
+        },
+        {
+          "name": "useStatusAnnouncements",
+          "startLine": 65,
+          "endLine": 79,
+          "params": [
+            "jobs"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "JobsPage",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "JobsPage",
+          "callee": "useJobs",
+          "lineNumber": 12
+        },
+        {
+          "caller": "JobsPage",
+          "callee": "useStatusAnnouncements",
+          "lineNumber": 13
+        },
+        {
+          "caller": "JobsPage",
+          "callee": "errorMessage",
+          "lineNumber": 39
+        },
+        {
+          "caller": "JobsPage",
+          "callee": "jobs.map",
+          "lineNumber": 56
+        },
+        {
+          "caller": "useStatusAnnouncements",
+          "callee": "useRef",
+          "lineNumber": 66
+        },
+        {
+          "caller": "useStatusAnnouncements",
+          "callee": "useState",
+          "lineNumber": 67
+        },
+        {
+          "caller": "useStatusAnnouncements",
+          "callee": "useEffect",
+          "lineNumber": 69
+        },
+        {
+          "caller": "useStatusAnnouncements",
+          "callee": "jobs.map",
+          "lineNumber": 70
+        },
+        {
+          "caller": "useStatusAnnouncements",
+          "callee": "jobs.find",
+          "lineNumber": 74
+        },
+        {
+          "caller": "useStatusAnnouncements",
+          "callee": "before.has",
+          "lineNumber": 74
+        },
+        {
+          "caller": "useStatusAnnouncements",
+          "callee": "before.get",
+          "lineNumber": 74
+        },
+        {
+          "caller": "useStatusAnnouncements",
+          "callee": "setAnnouncement",
+          "lineNumber": 75
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/jobs/api.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 35,
+      "nonEmptyLines": 28,
+      "functions": [
+        {
+          "name": "createJob",
+          "startLine": 8,
+          "endLine": 13,
+          "params": [
+            "label"
+          ]
+        },
+        {
+          "name": "cancelJob",
+          "startLine": 15,
+          "endLine": 17,
+          "params": [
+            "jobId"
+          ]
+        },
+        {
+          "name": "fetchAndArchiveJobs",
+          "startLine": 21,
+          "endLine": 26,
+          "params": [
+            "signal"
+          ]
+        },
+        {
+          "name": "jobsQueryOptions",
+          "startLine": 28,
+          "endLine": 34,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "MAX_LABEL_LENGTH",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "createJob",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "cancelJob",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "jobsQueryKey",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "jobsQueryOptions",
+          "line": 28,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "createJob",
+          "callee": "apiRequest",
+          "lineNumber": 9
+        },
+        {
+          "caller": "createJob",
+          "callee": "label.slice",
+          "lineNumber": 11
+        },
+        {
+          "caller": "cancelJob",
+          "callee": "apiRequest",
+          "lineNumber": 16
+        },
+        {
+          "caller": "cancelJob",
+          "callee": "encodeURIComponent",
+          "lineNumber": 16
+        },
+        {
+          "caller": "fetchAndArchiveJobs",
+          "callee": "await apiRequest",
+          "lineNumber": 22
+        },
+        {
+          "caller": "fetchAndArchiveJobs",
+          "callee": "recordJobs",
+          "lineNumber": 23
+        },
+        {
+          "caller": "fetchAndArchiveJobs",
+          "callee": "items.map",
+          "lineNumber": 23
+        },
+        {
+          "caller": "fetchAndArchiveJobs",
+          "callee": "markMissingAsExpired",
+          "lineNumber": 24
+        },
+        {
+          "caller": "fetchAndArchiveJobs",
+          "callee": "items.map",
+          "lineNumber": 24
+        },
+        {
+          "caller": "jobsQueryOptions",
+          "callee": "queryOptions",
+          "lineNumber": 29
+        },
+        {
+          "caller": "jobsQueryOptions",
+          "callee": "fetchAndArchiveJobs",
+          "lineNumber": 31
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 5,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/jobs/jobArchive.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 53,
+      "nonEmptyLines": 43,
+      "functions": [
+        {
+          "name": "stored",
+          "startLine": 6,
+          "endLine": 8,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "stored",
+          "callee": "JSON.parse",
+          "lineNumber": 7
+        },
+        {
+          "caller": "stored",
+          "callee": "localStorage.getItem",
+          "lineNumber": 7
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/jobs/jobArchive.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 102,
+      "nonEmptyLines": 89,
+      "functions": [
+        {
+          "name": "read",
+          "startLine": 18,
+          "endLine": 27,
+          "params": []
+        },
+        {
+          "name": "write",
+          "startLine": 29,
+          "endLine": 40,
+          "params": [
+            "next"
+          ]
+        },
+        {
+          "name": "mergeJob",
+          "startLine": 42,
+          "endLine": 55,
+          "params": [
+            "previous",
+            "incoming",
+            "now"
+          ]
+        },
+        {
+          "name": "recordJobs",
+          "startLine": 57,
+          "endLine": 70,
+          "params": [
+            "updates"
+          ]
+        },
+        {
+          "name": "markMissingAsExpired",
+          "startLine": 72,
+          "endLine": 80,
+          "params": [
+            "serverJobIds",
+            "now"
+          ]
+        },
+        {
+          "name": "subscribe",
+          "startLine": 82,
+          "endLine": 94,
+          "params": [
+            "listener"
+          ]
+        },
+        {
+          "name": "useJobArchive",
+          "startLine": 96,
+          "endLine": 98,
+          "params": []
+        },
+        {
+          "name": "resetJobArchiveForTests",
+          "startLine": 100,
+          "endLine": 102,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "mergeJob",
+          "line": 42,
+          "isDefault": false
+        },
+        {
+          "name": "recordJobs",
+          "line": 57,
+          "isDefault": false
+        },
+        {
+          "name": "markMissingAsExpired",
+          "line": 72,
+          "isDefault": false
+        },
+        {
+          "name": "useJobArchive",
+          "line": 96,
+          "isDefault": false
+        },
+        {
+          "name": "resetJobArchiveForTests",
+          "line": 100,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "read",
+          "callee": "JSON.parse",
+          "lineNumber": 21
+        },
+        {
+          "caller": "read",
+          "callee": "localStorage.getItem",
+          "lineNumber": 21
+        },
+        {
+          "caller": "write",
+          "callee": "Object.values(next)\n    .sort((a, b) => b.created_at.localeCompare(a.created_at))\n    .slice",
+          "lineNumber": 30
+        },
+        {
+          "caller": "write",
+          "callee": "Object.values(next)\n    .sort",
+          "lineNumber": 30
+        },
+        {
+          "caller": "write",
+          "callee": "Object.values",
+          "lineNumber": 30
+        },
+        {
+          "caller": "write",
+          "callee": "b.created_at.localeCompare",
+          "lineNumber": 31
+        },
+        {
+          "caller": "write",
+          "callee": "Object.fromEntries",
+          "lineNumber": 33
+        },
+        {
+          "caller": "write",
+          "callee": "trimmed.map",
+          "lineNumber": 33
+        },
+        {
+          "caller": "write",
+          "callee": "localStorage.setItem",
+          "lineNumber": 35
+        },
+        {
+          "caller": "write",
+          "callee": "JSON.stringify",
+          "lineNumber": 35
+        },
+        {
+          "caller": "write",
+          "callee": "listener",
+          "lineNumber": 39
+        },
+        {
+          "caller": "mergeJob",
+          "callee": "Date.now",
+          "lineNumber": 42
+        },
+        {
+          "caller": "mergeJob",
+          "callee": "new Date(now).toISOString",
+          "lineNumber": 44
+        },
+        {
+          "caller": "mergeJob",
+          "callee": "isActive",
+          "lineNumber": 46
+        },
+        {
+          "caller": "mergeJob",
+          "callee": "isActive",
+          "lineNumber": 46
+        },
+        {
+          "caller": "mergeJob",
+          "callee": "Math.max",
+          "lineNumber": 53
+        },
+        {
+          "caller": "recordJobs",
+          "callee": "read",
+          "lineNumber": 59
+        },
+        {
+          "caller": "recordJobs",
+          "callee": "mergeJob",
+          "lineNumber": 63
+        },
+        {
+          "caller": "recordJobs",
+          "callee": "JSON.stringify",
+          "lineNumber": 64
+        },
+        {
+          "caller": "recordJobs",
+          "callee": "JSON.stringify",
+          "lineNumber": 64
+        },
+        {
+          "caller": "recordJobs",
+          "callee": "write",
+          "lineNumber": 69
+        },
+        {
+          "caller": "markMissingAsExpired",
+          "callee": "Date.now",
+          "lineNumber": 72
+        },
+        {
+          "caller": "markMissingAsExpired",
+          "callee": "Object.values(read()).filter",
+          "lineNumber": 73
+        },
+        {
+          "caller": "markMissingAsExpired",
+          "callee": "Object.values",
+          "lineNumber": 73
+        },
+        {
+          "caller": "markMissingAsExpired",
+          "callee": "read",
+          "lineNumber": 73
+        },
+        {
+          "caller": "markMissingAsExpired",
+          "callee": "serverJobIds.has",
+          "lineNumber": 76
+        },
+        {
+          "caller": "markMissingAsExpired",
+          "callee": "isActive",
+          "lineNumber": 77
+        },
+        {
+          "caller": "markMissingAsExpired",
+          "callee": "recordJobs",
+          "lineNumber": 79
+        },
+        {
+          "caller": "markMissingAsExpired",
+          "callee": "missing.map",
+          "lineNumber": 79
+        },
+        {
+          "caller": "subscribe",
+          "callee": "listeners.add",
+          "lineNumber": 83
+        },
+        {
+          "caller": "onStorage",
+          "callee": "listener",
+          "lineNumber": 87
+        },
+        {
+          "caller": "subscribe",
+          "callee": "window.addEventListener",
+          "lineNumber": 89
+        },
+        {
+          "caller": "subscribe",
+          "callee": "listeners.delete",
+          "lineNumber": 91
+        },
+        {
+          "caller": "subscribe",
+          "callee": "window.removeEventListener",
+          "lineNumber": 92
+        },
+        {
+          "caller": "useJobArchive",
+          "callee": "useSyncExternalStore",
+          "lineNumber": 97
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 5,
+        "functionCount": 8,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/jobs/jobStatus.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 12,
+      "functions": [
+        {
+          "name": "isActive",
+          "startLine": 5,
+          "endLine": 7,
+          "params": [
+            "job"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "isActive",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "STATUS_LABELS",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "isActive",
+          "callee": "ACTIVE_STATUSES.has",
+          "lineNumber": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/jobs/useJobs.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 23,
+      "nonEmptyLines": 19,
+      "functions": [
+        {
+          "name": "useJobs",
+          "startLine": 7,
+          "endLine": 19,
+          "params": [
+            "pollIntervalMs"
+          ]
+        },
+        {
+          "name": "isTracked",
+          "startLine": 21,
+          "endLine": 23,
+          "params": [
+            "job"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "useJobs",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "isTracked",
+          "line": 21,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useJobs",
+          "callee": "useJobArchive",
+          "lineNumber": 8
+        },
+        {
+          "caller": "useJobs",
+          "callee": "useMemo",
+          "lineNumber": 9
+        },
+        {
+          "caller": "useJobs",
+          "callee": "Object.values(archive).sort",
+          "lineNumber": 9
+        },
+        {
+          "caller": "useJobs",
+          "callee": "Object.values",
+          "lineNumber": 9
+        },
+        {
+          "caller": "useJobs",
+          "callee": "b.created_at.localeCompare",
+          "lineNumber": 9
+        },
+        {
+          "caller": "useJobs",
+          "callee": "jobs.filter",
+          "lineNumber": 10
+        },
+        {
+          "caller": "useJobs",
+          "callee": "isTracked",
+          "lineNumber": 10
+        },
+        {
+          "caller": "useJobs",
+          "callee": "useQuery",
+          "lineNumber": 12
+        },
+        {
+          "caller": "useJobs",
+          "callee": "jobsQueryOptions",
+          "lineNumber": 13
+        },
+        {
+          "caller": "isTracked",
+          "callee": "isActive",
+          "lineNumber": 22
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/product/StartJobButton.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 51,
+      "nonEmptyLines": 48,
+      "functions": [
+        {
+          "name": "StartJobButton",
+          "startLine": 12,
+          "endLine": 51,
+          "params": [
+            "{ productId, productName }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "StartJobButton",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "StartJobButton",
+          "callee": "useQueryClient",
+          "lineNumber": 13
+        },
+        {
+          "caller": "StartJobButton",
+          "callee": "useMutation",
+          "lineNumber": 15
+        },
+        {
+          "caller": "StartJobButton",
+          "callee": "createJob",
+          "lineNumber": 16
+        },
+        {
+          "caller": "StartJobButton",
+          "callee": "recordJobs",
+          "lineNumber": 18
+        },
+        {
+          "caller": "StartJobButton",
+          "callee": "new Date().toISOString",
+          "lineNumber": 18
+        },
+        {
+          "caller": "StartJobButton",
+          "callee": "queryClient.invalidateQueries",
+          "lineNumber": 19
+        },
+        {
+          "caller": "StartJobButton",
+          "callee": "mutation.mutate",
+          "lineNumber": 27
+        },
+        {
+          "caller": "StartJobButton",
+          "callee": "errorMessage",
+          "lineNumber": 46
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

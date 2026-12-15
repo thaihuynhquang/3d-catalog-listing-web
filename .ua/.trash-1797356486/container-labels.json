@@ -1,0 +1,46 @@
+[
+  {
+    "layerId": "layer:app-shell",
+    "labels": [
+      { "name": "Khởi động & routing", "nodeIds": ["file:src/main.tsx", "file:src/router.tsx", "file:index.html", "file:src/vite-env.d.ts"] },
+      { "name": "Layout & UI dùng chung", "nodeIds": ["file:src/components/Layout.tsx", "file:src/components/RouteError.tsx", "file:src/components/StatusBadge.tsx", "file:src/styles/global.css"] }
+    ]
+  },
+  {
+    "layerId": "layer:catalog",
+    "labels": [
+      { "name": "Trang & tìm kiếm", "nodeIds": ["file:src/features/catalog/CatalogPage.tsx", "file:src/features/catalog/SearchBar.tsx", "file:src/features/catalog/api.ts", "file:src/features/catalog/catalog.css"] },
+      { "name": "Lưới ảo hóa", "nodeIds": ["file:src/features/catalog/CatalogGrid.tsx", "file:src/features/catalog/ProductCard.tsx", "file:src/features/catalog/gridLayout.ts", "file:src/features/catalog/useGridLayout.ts", "file:src/features/catalog/useHistoryScrollOffset.ts"] }
+    ]
+  },
+  {
+    "layerId": "layer:product",
+    "labels": [
+      { "name": "Trang chi tiết sản phẩm", "nodeIds": ["file:src/features/product/ProductPage.tsx", "file:src/features/product/api.ts", "file:src/features/product/useAssetSummary.ts", "file:src/features/product/StartJobButton.tsx", "file:src/features/product/product.css"] },
+      { "name": "Trình xem 360°", "nodeIds": ["file:src/features/product/Viewer360.tsx", "file:src/features/product/frameMath.ts", "file:src/features/product/useFrameBitmaps.ts"] }
+    ]
+  },
+  {
+    "layerId": "layer:jobs",
+    "labels": [
+      { "name": "Giao diện Jobs", "nodeIds": ["file:src/features/jobs/JobsPage.tsx", "file:src/features/jobs/JobRow.tsx", "file:src/features/jobs/JobsNavBadge.tsx", "file:src/features/jobs/jobs.css"] },
+      { "name": "Dữ liệu & lưu trữ job", "nodeIds": ["file:src/features/jobs/api.ts", "file:src/features/jobs/jobArchive.ts", "file:src/features/jobs/jobStatus.ts", "file:src/features/jobs/useJobs.ts"] }
+    ]
+  },
+  {
+    "layerId": "layer:test",
+    "labels": [
+      { "name": "Hạ tầng test", "nodeIds": ["file:src/test/fixtures.ts", "file:src/test/render.tsx", "file:src/test/server.ts", "file:src/test/setup.ts", "file:src/lib/api.test.ts"] },
+      { "name": "Test Catalog", "nodeIds": ["file:src/features/catalog/CatalogPage.test.tsx", "file:src/features/catalog/gridLayout.test.ts", "file:src/features/catalog/useGridLayout.test.tsx"] },
+      { "name": "Test sản phẩm", "nodeIds": ["file:src/features/product/frameMath.test.ts", "file:src/features/product/ProductPage.test.tsx"] },
+      { "name": "Test Jobs", "nodeIds": ["file:src/features/jobs/jobArchive.test.ts", "file:src/features/jobs/JobsPage.test.tsx"] }
+    ]
+  },
+  {
+    "layerId": "layer:config",
+    "labels": [
+      { "name": "Cấu hình TypeScript", "nodeIds": ["config:tsconfig.json", "config:tsconfig.app.json", "config:tsconfig.node.json"] },
+      { "name": "Build & môi trường", "nodeIds": ["file:vite.config.ts", "config:.env.example", "config:package.json"] }
+    ]
+  }
+]

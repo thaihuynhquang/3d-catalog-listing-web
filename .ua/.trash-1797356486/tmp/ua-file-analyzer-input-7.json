@@ -1,0 +1,5 @@
+{"projectRoot":"/Users/thaihuynhquang/Desktop/learning/3d-catalog-listing-web/frontend","batchFiles":[
+{"path":".dockerignore","language":"unknown","sizeLines":4,"fileCategory":"infra"},
+{"path":"Dockerfile","language":"dockerfile","sizeLines":12,"fileCategory":"infra"},
+{"path":"docker-compose.yml","language":"yaml","sizeLines":9,"fileCategory":"infra"}],
+"batchImportData":{".dockerignore":[],"Dockerfile":[],"docker-compose.yml":[]}}

@@ -1,0 +1,154 @@
+[
+  {
+    "order": 1,
+    "title": "Tổng quan dự án",
+    "description": "README là điểm khởi đầu: frontend Oak & Atlas cho danh mục nội thất, gồm ba trang Catalog (10.000 sản phẩm với cuộn vô hạn và tìm kiếm), Chi tiết sản phẩm với trình xem 360° và trang Jobs theo dõi job render. Tài liệu cũng hướng dẫn chạy backend FastAPI bản fork, chạy test, build và Docker, nên đây là bản đồ cho cả hành trình phía sau.",
+    "nodeIds": [
+      "document:README.md"
+    ]
+  },
+  {
+    "order": 2,
+    "title": "Công cụ build và cấu hình",
+    "description": "package.json cho thấy stack chính: React 19 cùng TanStack Query/Router/Virtual, với các script dev, build, lint, test và typecheck. vite.config.ts bật plugin React và proxy /api, /img tới API_PROXY_TARGET (mặc định http://localhost:8000), còn .env.example mô tả các biến môi trường cần thiết. Hiểu cơ chế proxy này giúp bạn biết frontend nói chuyện với backend như thế nào ở bước tiếp theo.",
+    "nodeIds": [
+      "config:package.json",
+      "file:vite.config.ts",
+      "config:.env.example",
+      "config:tsconfig.app.json"
+    ]
+  },
+  {
+    "order": 3,
+    "title": "Điểm vào ứng dụng",
+    "description": "index.html là HTML shell chứa thẻ #root và nạp src/main.tsx. main.tsx tạo QueryClient và router rồi mount cây React với StrictMode, QueryClientProvider và RouterProvider. Đây là nơi hai trụ cột kiến trúc, TanStack Query cho dữ liệu server và TanStack Router cho điều hướng, được nối vào ứng dụng.",
+    "nodeIds": [
+      "file:index.html",
+      "file:src/main.tsx"
+    ],
+    "languageLesson": "Trong React, Provider (như QueryClientProvider) dùng Context để chia sẻ một đối tượng cho toàn bộ cây component con mà không cần truyền props qua từng tầng. StrictMode chạy một số logic hai lần ở môi trường dev để phát hiện side effect không an toàn."
+  },
+  {
+    "order": 4,
+    "title": "Định tuyến và khung trang",
+    "description": "router.tsx định nghĩa root route với Layout, RouteError và NotFound, cùng các route '/' (search param q được validate), chi tiết sản phẩm và Jobs. Layout cung cấp skip link, header thương hiệu, thanh điều hướng Catalog/Jobs và Outlet để render route con, còn RouteError xử lý lỗi runtime và trang 404. Mọi tính năng ở các bước sau đều được gắn vào cây route này.",
+    "nodeIds": [
+      "file:src/router.tsx",
+      "file:src/components/Layout.tsx",
+      "file:src/components/RouteError.tsx",
+      "file:src/styles/global.css"
+    ]
+  },
+  {
+    "order": 5,
+    "title": "Lớp lõi: kiểu và HTTP client",
+    "description": "types.ts và api.ts là hai file được phụ thuộc nhiều nhất trong dự án. types.ts định nghĩa Asset, AssetPage, Frame, ProductFrames và Job khớp với API backend; api.ts định nghĩa ApiError, ghép base URL từ VITE_API_BASE_URL và chuyển response lỗi thành ApiError. Mọi lớp API của từng tính năng ở các bước sau đều xây dựng trên hai module này.",
+    "nodeIds": [
+      "file:src/lib/types.ts",
+      "file:src/lib/api.ts",
+      "file:src/vite-env.d.ts"
+    ],
+    "languageLesson": "Union type trong TypeScript (ví dụ các trạng thái 'queued' | 'running' | ...) giới hạn giá trị hợp lệ ngay ở compile time, giúp switch/mapping trên trạng thái được kiểm tra đầy đủ."
+  },
+  {
+    "order": 6,
+    "title": "QueryClient và chính sách retry",
+    "description": "queryClient.ts là factory tạo QueryClient mà main.tsx ở bước 3 sử dụng. Nó đặt staleTime/gcTime mặc định và chỉ thử lại với lỗi 429/5xx, tôn trọng header Retry-After với backoff mũ, dựa trên ApiError từ bước 5. Quyết định này tránh retry vô ích với lỗi 4xx trong khi vẫn chịu được backend quá tải tạm thời.",
+    "nodeIds": [
+      "file:src/lib/queryClient.ts"
+    ]
+  },
+  {
+    "order": 7,
+    "title": "Trang Catalog và tìm kiếm",
+    "description": "CatalogPage đọc từ khóa tìm kiếm từ URL search params của TanStack Router và gọi infinite query trong catalog/api.ts để tải sản phẩm theo cursor. SearchBar debounce 300ms nhờ hook generic useDebouncedValue và đồng bộ với query trên URL. Lưu trạng thái tìm kiếm trên URL giúp link có thể chia sẻ và nút Back hoạt động đúng.",
+    "nodeIds": [
+      "file:src/features/catalog/CatalogPage.tsx",
+      "file:src/features/catalog/api.ts",
+      "file:src/features/catalog/SearchBar.tsx",
+      "file:src/lib/useDebouncedValue.ts"
+    ],
+    "languageLesson": "infiniteQueryOptions của TanStack Query nhận getNextPageParam để lấy cursor trang kế tiếp; dữ liệu trả về là mảng pages, mỗi lần fetchNextPage sẽ nối thêm một trang."
+  },
+  {
+    "order": 8,
+    "title": "Lưới ảo hóa hiệu năng cao",
+    "description": "Để hiển thị 10.000 sản phẩm mượt mà, CatalogGrid dùng window virtualization của TanStack Virtual và chỉ render các hàng đang hiển thị. gridLayout.ts là module thuần tính số cột, gap và chiều cao hàng từ độ rộng container, còn useGridLayout đo kích thước qua ResizeObserver. useHistoryScrollOffset ghi nhớ vị trí cuộn theo từng history entry để khôi phục khi quay lại; ProductCard truyền asset qua router state sang trang chi tiết.",
+    "nodeIds": [
+      "file:src/features/catalog/CatalogGrid.tsx",
+      "file:src/features/catalog/gridLayout.ts",
+      "file:src/features/catalog/useGridLayout.ts",
+      "file:src/features/catalog/useHistoryScrollOffset.ts",
+      "file:src/features/catalog/ProductCard.tsx"
+    ]
+  },
+  {
+    "order": 9,
+    "title": "Trang chi tiết sản phẩm",
+    "description": "ProductPage lấy productId từ route rồi tải tóm tắt asset và danh sách frame 360° qua queryOptions trong product/api.ts. useAssetSummary ưu tiên dữ liệu từ router state hoặc cache catalog (do ProductCard ở bước 8 truyền sang) và chỉ gọi API khi mở bằng deep link. StatusBadge ánh xạ trạng thái sản phẩm thành nhãn hiển thị.",
+    "nodeIds": [
+      "file:src/features/product/ProductPage.tsx",
+      "file:src/features/product/api.ts",
+      "file:src/features/product/useAssetSummary.ts",
+      "file:src/components/StatusBadge.tsx"
+    ]
+  },
+  {
+    "order": 10,
+    "title": "Trình xem 360°",
+    "description": "Viewer360 vẽ frame lên canvas, hỗ trợ kéo để xoay, tự quay, zoom bằng pinch/bánh xe/nút và pan. useFrameBitmaps tải song song tối đa 4 luồng các frame thành ImageBitmap theo thứ tự tiến dần và gom cập nhật state qua requestAnimationFrame. Toàn bộ logic tính toán (wrapIndex, thứ tự tải, frame sau khi kéo, giới hạn zoom) được tách vào frameMath.ts thuần tuý để dễ unit test.",
+    "nodeIds": [
+      "file:src/features/product/Viewer360.tsx",
+      "file:src/features/product/useFrameBitmaps.ts",
+      "file:src/features/product/frameMath.ts",
+      "file:src/features/product/frameMath.test.ts"
+    ],
+    "languageLesson": "Tách hàm thuần (pure function) khỏi component React giúp test logic mà không cần render DOM. requestAnimationFrame cho phép gom nhiều cập nhật state vào một lần vẽ, giảm số lần re-render."
+  },
+  {
+    "order": 11,
+    "title": "Khởi chạy và lưu trữ job",
+    "description": "StartJobButton trên trang sản phẩm tạo job export render 360° qua jobs/api.ts và ghi job vào jobArchive. jobArchive là kho lưu trữ phía client dựa trên localStorage, giới hạn 200 job, hợp nhất cập nhật đơn điệu (tiến độ không bao giờ giảm) và đồng bộ giữa các tab. jobStatus.ts định nghĩa trạng thái đang hoạt động (queued, running) và nhãn hiển thị.",
+    "nodeIds": [
+      "file:src/features/product/StartJobButton.tsx",
+      "file:src/features/jobs/api.ts",
+      "file:src/features/jobs/jobArchive.ts",
+      "file:src/features/jobs/jobStatus.ts"
+    ]
+  },
+  {
+    "order": 12,
+    "title": "Trang Jobs và polling",
+    "description": "useJobs kết hợp archive cục bộ từ bước 11 với query server, sắp xếp job và chỉ polling khi còn job hoạt động. JobsPage polling mỗi 1.5s với live-region thông báo thay đổi cho trình đọc màn hình, JobRow hiển thị thanh tiến độ và nút hủy. JobsNavBadge trong Layout (bước 4) polling nền mỗi 5 giây để hiện số job đang chạy.",
+    "nodeIds": [
+      "file:src/features/jobs/useJobs.ts",
+      "file:src/features/jobs/JobsPage.tsx",
+      "file:src/features/jobs/JobRow.tsx",
+      "file:src/features/jobs/JobsNavBadge.tsx"
+    ]
+  },
+  {
+    "order": 13,
+    "title": "Hạ tầng kiểm thử",
+    "description": "setup.ts cấu hình Vitest với jest-dom và stub ResizeObserver, canvas, createImageBitmap cho jsdom. server.ts tạo MSW server dùng chung, fixtures.ts cung cấp dữ liệu giả có kiểu chặt theo types.ts, và render.tsx render toàn bộ ứng dụng qua TanStack Router với memory history. CatalogPage.test.tsx là ví dụ integration test chạy route thật với API được mock.",
+    "nodeIds": [
+      "file:src/test/setup.ts",
+      "file:src/test/server.ts",
+      "file:src/test/fixtures.ts",
+      "file:src/test/render.tsx",
+      "file:src/features/catalog/CatalogPage.test.tsx"
+    ],
+    "languageLesson": "MSW (Mock Service Worker) chặn request ở tầng mạng thay vì mock hàm fetch, nên test chạy qua đúng code apiRequest thật. Đây là cách 'không mock thứ bạn không sở hữu'."
+  },
+  {
+    "order": 14,
+    "title": "Đóng gói và triển khai",
+    "description": "Dockerfile dùng multi-stage build: stage Node 22 chạy npm ci và npm run build để tạo dist, sau đó stage nginx 1.27 phục vụ file tĩnh. nginx.conf.template thêm fallback về index.html cho SPA, cache immutable cho /assets/, gzip và reverse proxy tới backend. docker-compose.yml định nghĩa service web, ánh xạ cổng WEB_PORT và truyền BACKEND_URL.",
+    "nodeIds": [
+      "service:Dockerfile",
+      "file:docker/nginx.conf.template",
+      "service:docker-compose.yml"
+    ],
+    "languageLesson": "Multi-stage build trong Docker tách môi trường build (Node, devDependencies) khỏi image chạy thật (chỉ nginx và file tĩnh), giúp image nhỏ và an toàn hơn. SPA cần fallback về index.html vì router chạy phía client."
+  }
+]
