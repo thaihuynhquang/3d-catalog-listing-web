@@ -1,0 +1,1840 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-15T18:32:13.581393+00:00",
+  "files": {
+    "README.md": {
+      "overview": "README là tài liệu nhập môn của frontend Oak & Atlas: mô tả ba trang (Catalog, Chi tiết sản phẩm, Jobs), cách chạy backend fork, chạy dev server, test, build và Docker. Phần sau giải thích các quyết định kỹ thuật về hiệu năng, trình xem 360°, Jobs và accessibility. Đây là bước 1 của tour, đóng vai trò bản đồ cho toàn bộ hành trình đọc code.",
+      "sections": [
+        {
+          "title": "Giới thiệu và phạm vi",
+          "lineRange": [
+            1,
+            21
+          ],
+          "explanation": "Mở đầu nêu stack (React + Vite + TanStack Query) và ba route chính: `/`, `/products/:productId`, `/jobs`. Ghi chú quan trọng là demo **bắt buộc** chạy với backend fork, vì backend gốc thiếu hai API mà frontend cần. Biết điều này trước giúp bạn hiểu vì sao một số tính năng (trang Jobs, deep link sản phẩm) phụ thuộc vào API bổ sung.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Chạy backend và thay đổi API",
+          "lineRange": [
+            25,
+            80
+          ],
+          "explanation": "Hướng dẫn clone hai repo cạnh nhau, giải nén thư viện ảnh và khởi chạy FastAPI qua Docker Compose, kiểm tra bằng `/health`. Bảng \"Backend đã thay đổi gì\" liệt kê hai API mới: `GET /api/jobs` và `GET /api/assets/{asset_id}`, kèm hậu quả nếu dùng backend gốc (`405` hoặc `404`). Lưu ý gotcha: container cũ vẫn chạy code cũ, phải `docker compose up --build -d` sau khi kéo code mới.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Dev server và proxy",
+          "lineRange": [
+            82,
+            97
+          ],
+          "explanation": "`npm run dev` chạy Vite ở cổng 5173 và proxy `/api`, `/img` tới `http://localhost:8000`, nên trình duyệt gọi API cùng origin. Muốn đổi cổng backend thì tạo `.env.local` với `API_PROXY_TARGET`. Cơ chế này được hiện thực trong `vite.config.ts` ở bước 2.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Test và phạm vi kiểm thử",
+          "lineRange": [
+            99,
+            119
+          ],
+          "explanation": "Liệt kê các script test (Vitest + Testing Library + MSW), typecheck và lint (oxlint). Test không cần backend vì MSW giả lập API. Bảng ánh xạ từng file test với phạm vi kiểm thử là chỉ mục tốt để tìm hành vi được kiểm chứng của từng module."
+        },
+        {
+          "title": "Build production và Docker",
+          "lineRange": [
+            121,
+            149
+          ],
+          "explanation": "`npm run build` chạy typecheck rồi ghi ra `dist/`; `npm run preview` dùng cùng proxy API. Bản Docker build ứng dụng bên trong image và phục vụ bằng nginx, nginx cũng proxy `/api` và `/img`. Mục kiểm tra nhanh với `/products/ast_04321` giúp phát hiện backend đang chạy bản cũ."
+        },
+        {
+          "title": "Cách hoạt động",
+          "lineRange": [
+            153,
+            207
+          ],
+          "explanation": "Đây là phần giải thích thiết kế: phân trang cursor với `useInfiniteQuery`, ảo hóa theo window, chiến lược tải ảnh (lazy, `fetchpriority`), tìm kiếm debounce 300 ms lưu trên `?q=`, retry khi gặp `429`. Trình xem 360° tải frame theo thứ tự thô đến mịn và giải mã bằng `createImageBitmap`. Jobs được polling có điều kiện và lưu vào `localStorage` để không tự biến mất khi backend xóa.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Cấu trúc project và ghi chú AI",
+          "lineRange": [
+            209,
+            231
+          ],
+          "explanation": "Cây thư mục `src/` chia theo `components/`, `features/` (catalog, product, jobs), `lib/`, `styles/` và `test/`. Cách tổ chức theo tính năng này là khung cho các bước tour tiếp theo. Cuối file ghi rõ repo được viết bằng Claude Code và khởi đầu từ template Vite React + TypeScript.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "package.json": {
+      "overview": "Manifest của gói `furniture-catalog`, khai báo script phát triển và toàn bộ dependency của frontend. Đây là nơi nhanh nhất để thấy stack: React 19, React Router, TanStack Query, TanStack Virtual, với Vite, TypeScript, oxlint, Vitest và MSW cho công cụ. Bước 2 của tour dùng file này làm điểm vào để hiểu cách build, lint và test dự án.",
+      "sections": [
+        {
+          "title": "Metadata và ES module",
+          "lineRange": [
+            1,
+            5
+          ],
+          "explanation": "`private: true` ngăn vô tình publish gói lên npm, vì đây là ứng dụng chứ không phải thư viện. `type: \"module\"` khiến các file `.js` trong dự án (ví dụ file cấu hình) được Node hiểu là ES module, phù hợp với Vite.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Các script npm",
+          "lineRange": [
+            6,
+            14
+          ],
+          "explanation": "`build` chạy `tsc -b` trước `vite build`, nên lỗi kiểu sẽ chặn bản build; Vite tự nó không kiểm tra kiểu. `typecheck` tách riêng bước kiểm tra kiểu để dùng trong CI. `test` dùng `vitest run` (chạy một lần) còn `test:watch` chạy chế độ theo dõi. Lint dùng `oxlint`, một linter viết bằng Rust thay cho ESLint.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Dependency runtime",
+          "lineRange": [
+            15,
+            21
+          ],
+          "explanation": "Chỉ có năm dependency runtime: React và React DOM, `react-router` cho điều hướng, `@tanstack/react-query` cho dữ liệu server và `@tanstack/react-virtual` cho lưới ảo hóa. Không có thư viện state toàn cục hay UI kit; trạng thái server do TanStack Query quản lý và trạng thái điều hướng nằm trên URL.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Dependency phát triển",
+          "lineRange": [
+            22,
+            36
+          ],
+          "explanation": "Bộ test gồm Vitest, jsdom và Testing Library (`react`, `user-event`, `jest-dom`), cùng `msw` để giả lập API ở tầng mạng thay vì mock module. `@vitejs/plugin-react` tích hợp React vào Vite. TypeScript được ghim bằng `~` (chỉ nhận bản patch), chặt hơn `^` của các gói khác, vì bản minor của TypeScript có thể thay đổi kết quả kiểm tra kiểu.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "vite.config.ts": {
+      "overview": "Cấu hình Vite cho dev server, preview và Vitest. Điểm chính là proxy `/api` và `/img` tới backend, với target đọc từ biến môi trường `API_PROXY_TARGET`. Bước 2 của tour dùng file này để giải thích cách frontend nói chuyện với backend.",
+      "sections": [
+        {
+          "title": "Đọc env và dựng proxy",
+          "lineRange": [
+            1,
+            10
+          ],
+          "explanation": "`defineConfig` nhận một hàm theo `mode`, cho phép gọi `loadEnv(mode, process.cwd(), '')`. Tham số prefix rỗng `''` nạp cả biến không có tiền tố `VITE_`, nên `API_PROXY_TARGET` đọc được ở config nhưng không bị lộ ra bundle client. Mặc định là `http://localhost:8000`; `changeOrigin: true` đổi header Host cho khớp backend.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Plugins, server và test",
+          "lineRange": [
+            12,
+            24
+          ],
+          "explanation": "Cùng một object `proxy` dùng cho cả `server` và `preview`, nên `npm run preview` hành xử giống dev. Khối `test` cấu hình Vitest: môi trường `jsdom`, `globals: true`, file setup `./src/test/setup.ts`, tắt xử lý CSS và `restoreMocks: true` để mock tự khôi phục sau mỗi test.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    ".env.example": {
+      "overview": "Mẫu biến môi trường để copy thành `.env.local`. Nó mô tả hai cách kết nối backend: qua proxy của Vite (`API_PROXY_TARGET`) hoặc gọi trực tiếp (`VITE_API_BASE_URL`). Liên quan tới bước 2 của tour về cấu hình.",
+      "sections": [
+        {
+          "title": "Biến proxy và base URL",
+          "lineRange": [
+            1,
+            4
+          ],
+          "explanation": "`API_PROXY_TARGET` chỉ dùng bởi dev/preview server trong `vite.config.ts`. `VITE_API_BASE_URL` bị comment: tiền tố `VITE_` khiến nó được nhúng vào code client, dùng khi muốn gọi API thẳng thay vì qua proxy (backend cho phép CORS). Biến này được `api.ts` đọc ở bước 5.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "tsconfig.app.json": {
+      "overview": "Cấu hình TypeScript cho mã nguồn trong `src`. Nó chọn chế độ bundler (Vite lo việc emit), bật các kiểm tra lint nghiêm ngặt và nạp type global cho Vite, Vitest và jest-dom. Thuộc bước 2 của tour.",
+      "sections": [
+        {
+          "title": "Target, lib và types",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "Target `es2023` với lib `ES2023` và `DOM`. Mảng `types` nạp `vite/client` (cho `import.meta.env`), `vitest/globals` và matcher của jest-dom, nên test dùng `describe`/`expect` không cần import. `tsBuildInfoFile` đặt trong `node_modules/.tmp` để build tăng dần với `tsc -b`.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Bundler mode",
+          "lineRange": [
+            11,
+            17
+          ],
+          "explanation": "`moduleResolution: bundler` và `noEmit: true` nghĩa là TypeScript chỉ kiểm tra kiểu, còn Vite biên dịch. `verbatimModuleSyntax` buộc dùng `import type` cho import chỉ chứa kiểu, như `type RouterHistory` trong `router.tsx`. `jsx: react-jsx` dùng JSX runtime mới, không cần import React.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Linting và include",
+          "lineRange": [
+            19,
+            26
+          ],
+          "explanation": "`noUnusedLocals`/`noUnusedParameters` bắt code thừa. `erasableSyntaxOnly` cấm cú pháp TS sinh runtime code như `enum`, nên dự án dùng union type (ví dụ trong `types.ts`). `include: [\"src\"]` giới hạn phạm vi vào mã ứng dụng.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "index.html": {
+      "overview": "HTML shell mà Vite phục vụ và dùng làm entry khi build. Nó chứa metadata trang, thẻ `#root` và script module nạp `src/main.tsx`. Đây là điểm đầu của bước 3 trong tour.",
+      "sections": [
+        {
+          "title": "Head và metadata",
+          "lineRange": [
+            1,
+            10
+          ],
+          "explanation": "Khai báo charset, favicon SVG, viewport cho responsive, `description` cho SEO và `theme-color` trùng với `--color-bg` (`#faf8f5`) trong `global.css`. Tiêu đề dùng `&amp;` để escape ký tự `&`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Root và script entry",
+          "lineRange": [
+            11,
+            15
+          ],
+          "explanation": "`<div id=\"root\">` là nơi React mount cây component. `<script type=\"module\" src=\"/src/main.tsx\">` trỏ thẳng tới file TSX; Vite biên dịch khi dev và thay bằng bundle khi build.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "src/main.tsx": {
+      "overview": "Điểm vào của ứng dụng, được index.html nạp. File tạo một QueryClient và một router, rồi mount cây React vào phần tử `#root`. Bước 3 của tour mô tả đây là nơi hai trụ cột kiến trúc, TanStack Query và React Router, được nối vào nhau.",
+      "sections": [
+        {
+          "title": "Import và CSS toàn cục",
+          "lineRange": [
+            1,
+            7
+          ],
+          "explanation": "`RouterProvider` được import từ `react-router/dom` vì nó cần API của React DOM. `createQueryClient` và `createAppRouter` là factory từ các module khác, nên main.tsx chỉ lắp ráp chứ không chứa cấu hình. `global.css` được import một lần ở đây để áp dụng cho mọi trang.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Tạo client và router",
+          "lineRange": [
+            9,
+            10
+          ],
+          "explanation": "QueryClient và router được tạo ở cấp module, ngoài mọi component, nên chỉ tồn tại một instance và không bị tạo lại khi render lại. Dùng factory thay vì export instance cho phép test tạo client và router riêng biệt cho từng test.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Mount cây React",
+          "lineRange": [
+            12,
+            18
+          ],
+          "explanation": "`QueryClientProvider` bọc ngoài `RouterProvider`, nên mọi component của route đều dùng được `useQuery` và `useQueryClient`. `StrictMode` chạy effect hai lần ở môi trường dev để lộ ra side effect không an toàn. Dấu `!` khẳng định `#root` luôn tồn tại trong index.html.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "src/router.tsx": {
+      "overview": "Khai báo cấu hình route của ứng dụng dưới dạng mảng `routes` và factory `createAppRouter` dùng `createBrowserRouter` của React Router. Root route dùng Layout làm khung trang và RouteError làm error boundary. Trang Catalog được import tĩnh, còn trang sản phẩm và trang Jobs được tải lười. Bước 4 của tour giải thích file này cùng Layout và RouteError.",
+      "sections": [
+        {
+          "title": "Import",
+          "lineRange": [
+            1,
+            4
+          ],
+          "explanation": "Chỉ CatalogPage được import tĩnh vì đây là trang đầu tiên người dùng thấy, nên nó nằm trong bundle chính. ProductPage và JobsPage không được import ở đây; chúng chỉ xuất hiện qua `import()` động bên dưới.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Cây route",
+          "lineRange": [
+            6,
+            24
+          ],
+          "explanation": "Root `/` gắn `Component: Layout` và `ErrorBoundary: RouteError`, nên mọi lỗi trong route con đều được RouteError hiển thị. Route `index: true` là CatalogPage. `products/:productId` và `jobs` dùng thuộc tính `lazy`, trả về Promise chứa `Component`, để Vite tách mã thành chunk riêng chỉ tải khi điều hướng tới. Route `*` bắt mọi đường dẫn còn lại và render NotFound bên trong Layout. Mảng được export riêng để test có thể dùng lại cùng cấu hình với `createMemoryRouter`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Factory router",
+          "lineRange": [
+            26,
+            28
+          ],
+          "explanation": "`createAppRouter` gói `createBrowserRouter(routes)` trong một hàm, nên router chỉ được tạo khi main.tsx gọi. Nhờ vậy, import file này trong test không tạo browser router với side effect lên lịch sử trình duyệt.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "src/components/Layout.tsx": {
+      "overview": "Khung trang chung cho mọi route con: skip link, header thương hiệu, nav chính và vùng main chứa nội dung route. Layout là `Component` của root route trong router.tsx, nên luôn hiển thị quanh mọi trang. Bước 4 của tour mô tả cách nó kết hợp Suspense, Outlet và ScrollRestoration.",
+      "sections": [
+        {
+          "title": "Import",
+          "lineRange": [
+            1,
+            3
+          ],
+          "explanation": "`NavLink`, `Outlet` và `ScrollRestoration` đến từ `react-router`. `JobsNavBadge` được import từ feature jobs để hiển thị số job đang chạy ngay trong nav.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Skip link và header",
+          "lineRange": [
+            5,
+            32
+          ],
+          "explanation": "Liên kết `Skip to content` trỏ tới `#main` giúp người dùng bàn phím bỏ qua header. Logo là `NavLink` có `aria-label`, còn phần dấu hình vuông có `aria-hidden` vì chỉ để trang trí. NavLink Catalog có prop `end` để chỉ active khi đúng `/`, nếu không nó sẽ active trên mọi đường dẫn. NavLink tự đặt `aria-current=\"page\"`, và global.css dùng thuộc tính đó để tô sáng mục đang chọn.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Vùng main và Outlet",
+          "lineRange": [
+            33,
+            41
+          ],
+          "explanation": "`<main>` có `tabIndex={-1}` để skip link có thể chuyển focus vào nó bằng script hoặc anchor. `Outlet` render route con và được bọc trong `Suspense` với thông báo `Loading…` làm fallback cho các thành phần treo khi render. `ScrollRestoration` của React Router khôi phục vị trí cuộn khi người dùng bấm Back hoặc Forward.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "src/components/RouteError.tsx": {
+      "overview": "Chứa hai trang thông báo dùng chung: RouteError làm ErrorBoundary của root route, và NotFound cho route `*`. Cả hai dựa trên component nội bộ PageMessage để có cùng giao diện và nút quay về catalog. Bước 4 của tour nhắc tới file này như cơ chế xử lý lỗi của cây route.",
+      "sections": [
+        {
+          "title": "Component PageMessage",
+          "lineRange": [
+            1,
+            18
+          ],
+          "explanation": "PageMessage nhận `title` và `description`, render trong khối có `role=\"alert\"` để trình đọc màn hình thông báo ngay. Nút `Back to catalog` là `Link` của React Router, nên quay về `/` mà không tải lại trang. Component này không được export vì chỉ là chi tiết nội bộ của hai trang bên dưới.",
+          "tourOrder": 4
+        },
+        {
+          "title": "RouteError và NotFound",
+          "lineRange": [
+            20,
+            28
+          ],
+          "explanation": "`RouteError` đọc lỗi qua `useRouteError` và ghi ra `console.error` để hỗ trợ debug, nhưng hiển thị thông điệp chung thay vì chi tiết lỗi cho người dùng. `NotFound` là component thường, được gắn vào route `*` trong router.tsx, nên nó vẫn nằm trong Layout với header đầy đủ.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "src/styles/global.css": {
+      "overview": "Stylesheet toàn cục được main.tsx import. File định nghĩa design token bằng CSS custom property, reset cơ bản, style cho Layout (skip link, header, nav, main) và các tiện ích dùng chung như `.button`, `.badge`, `.spinner`. Bước 4 của tour liệt kê file này cùng khung trang vì phần lớn style ở đây phục vụ Layout.",
+      "sections": [
+        {
+          "title": "Design token trên :root",
+          "lineRange": [
+            1,
+            37
+          ],
+          "explanation": "Màu, bán kính, shadow, độ rộng trang và font đều là biến CSS, nên các stylesheet theo feature chỉ cần tham chiếu `var(--...)`. Mỗi màu trạng thái có cặp nền nhạt (`-soft`) và màu chữ, dùng cho badge. `--page-padding` dùng `clamp()` để co giãn theo viewport mà không cần media query. `color-scheme: light` báo cho trình duyệt rằng ứng dụng chỉ có giao diện sáng."
+        },
+        {
+          "title": "Reset và phần tử cơ bản",
+          "lineRange": [
+            39,
+            95
+          ],
+          "explanation": "`box-sizing: border-box` áp cho mọi phần tử, `min-height: 100dvh` dùng đơn vị viewport động để tránh lỗi thanh địa chỉ trên mobile. `text-wrap: balance` và `pretty` cải thiện cách ngắt dòng tiêu đề và đoạn văn. `button` và `input` kế thừa font vì trình duyệt mặc định không làm vậy. `:focus-visible` hiển thị outline chỉ khi điều hướng bằng bàn phím. `.visually-hidden` ẩn nội dung khỏi mắt nhưng vẫn để trình đọc màn hình đọc được, dùng cho live region ở các trang khác."
+        },
+        {
+          "title": "Skip link, header và nav",
+          "lineRange": [
+            97,
+            198
+          ],
+          "explanation": "`.skip-link` nằm ngoài màn hình (`-4rem`) và chỉ trượt vào khi nhận focus. Header dùng `position: sticky` với nền bán trong suốt và `backdrop-filter: blur`. Link nav có `min-block-size: 44px` để đạt kích thước vùng chạm tối thiểu. Selector `a[aria-current='page']` tận dụng thuộc tính mà NavLink tự gắn, nên không cần class active riêng. Thuộc tính logic như `inset-block-start` và `inline-size` được dùng xuyên suốt thay cho top và width.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Vùng main và thông báo trang",
+          "lineRange": [
+            200,
+            220
+          ],
+          "explanation": "`.site-main` giới hạn độ rộng nội dung bằng `--page-width` và căn giữa. `.site-main:focus` bỏ outline vì main chỉ nhận focus qua skip link, không phải phần tử tương tác. `.page-loading` và `.page-message` là style chung cho fallback của Suspense trong Layout và cho PageMessage trong RouteError.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Button, badge và spinner",
+          "lineRange": [
+            222,
+            322
+          ],
+          "explanation": "`.button` có các biến thể `--secondary`, `--danger`, `--small` theo quy ước BEM. Trạng thái hover dùng `:hover:not(:disabled)` để nút bị vô hiệu không đổi màu. Badge có class theo trạng thái (`--approved`, `--queued`, `--running`, `--failed`...), dùng chung cho trạng thái sản phẩm và job. Spinner là vòng tròn viền khuyết một cạnh, quay bằng thuộc tính `rotate` trong keyframe."
+        },
+        {
+          "title": "Giảm chuyển động",
+          "lineRange": [
+            324,
+            335
+          ],
+          "explanation": "Khi người dùng bật `prefers-reduced-motion`, spinner quay chậm lại thay vì dừng hẳn, nên vẫn báo hiệu đang tải. Transition gần như bị tắt và cuộn mượt bị vô hiệu hóa cho mọi phần tử bằng `!important`."
+        }
+      ]
+    },
+    "src/lib/types.ts": {
+      "overview": "Định nghĩa các kiểu dữ liệu khớp với response của backend: Asset, AssetPage, Frame, ProductFrames và Job. Đây là một trong hai module được phụ thuộc nhiều nhất (cùng `api.ts`) và là nền tảng của bước 5. Tên trường giữ dạng snake_case của API để không cần lớp chuyển đổi.",
+      "sections": [
+        {
+          "title": "Asset và AssetPage",
+          "lineRange": [
+            1,
+            18
+          ],
+          "explanation": "`AssetStatus` là union type thay cho `enum`, phù hợp với `erasableSyntaxOnly` trong tsconfig. `Asset` mô tả một sản phẩm của catalog. `AssetPage` là một trang kết quả phân trang cursor: `next_cursor` là `null` khi hết dữ liệu, đây là tín hiệu để infinite query dừng tải.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Frame và ProductFrames",
+          "lineRange": [
+            20,
+            31
+          ],
+          "explanation": "`Frame` là một góc chụp của trình xem 360° với `index`, `angle`, URL và kích thước. `ProductFrames` gom danh sách frame theo `product_id`, là dữ liệu đầu vào cho viewer ở trang chi tiết sản phẩm.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Job và JobStatus",
+          "lineRange": [
+            33,
+            42
+          ],
+          "explanation": "`JobStatus` liệt kê năm trạng thái job; union type giúp switch hoặc mapping trên trạng thái được kiểm tra đầy đủ ở compile time. `error` là `string | null`, còn `label?: string | null` là tùy chọn vì trường này chỉ có ở backend fork.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "src/lib/api.ts": {
+      "overview": "HTTP client dùng chung của toàn bộ frontend. File định nghĩa lớp `ApiError`, hàm `resolveUrl` ghép base URL từ `VITE_API_BASE_URL`, hàm `apiRequest<T>` bọc `fetch` và `errorMessage` để chuyển lỗi thành câu thông báo cho người dùng. Đây là một trong hai module lõi của bước 5 trong tour; mọi lớp API của từng tính năng (catalog, product, jobs) và chính sách retry ở `queryClient.ts` đều dựa trên nó.",
+      "sections": [
+        {
+          "title": "Base URL từ biến môi trường",
+          "lineRange": [
+            1,
+            1
+          ],
+          "explanation": "Đọc `import.meta.env.VITE_API_BASE_URL`, mặc định là chuỗi rỗng, và bỏ dấu `/` ở cuối bằng regex `/\\/$/`. Khi chuỗi rỗng, các request đi theo đường dẫn tương đối như `/api/...` và được Vite proxy chuyển tới backend ở môi trường dev. Việc chuẩn hóa dấu `/` giúp tránh URL kiểu `http://host//api`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Lớp ApiError",
+          "lineRange": [
+            3,
+            15
+          ],
+          "explanation": "`ApiError` kế thừa `Error` và mang thêm `status` (HTTP status), `code` (mã lỗi máy đọc được) và `retryAfterMs`. Các field đều `readonly` để lỗi là bất biến sau khi tạo. Đặt `this.name = 'ApiError'` giúp stack trace và log dễ nhận diện. Nhờ `instanceof ApiError`, các tầng phía trên (như `shouldRetry`) có thể phân biệt lỗi HTTP với lỗi mạng.",
+          "tourOrder": 5
+        },
+        {
+          "title": "resolveUrl và parseRetryAfter",
+          "lineRange": [
+            17,
+            26
+          ],
+          "explanation": "`resolveUrl` giữ nguyên URL tuyệt đối (`http://` hoặc `https://`) và chỉ thêm base URL cho đường dẫn tương đối; `ProductCard` cũng dùng hàm này cho `src` của ảnh. `parseRetryAfter` chỉ hỗ trợ dạng số giây của header `Retry-After` và đổi sang mili giây; dạng ngày HTTP sẽ cho `NaN` nên trả về `null`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Chuyển response lỗi thành ApiError",
+          "lineRange": [
+            28,
+            40
+          ],
+          "explanation": "`toApiError` thử parse body theo định dạng lỗi chung `{ error: { code, message } }` và kiểm tra kiểu từng field vì body là `unknown`. Nếu body không phải JSON hoặc sai định dạng, khối `catch` bỏ qua và dùng mã `http_error` cùng `statusText`. Cách này đảm bảo luôn trả về một `ApiError` hợp lệ, kể cả khi proxy hay server trả về trang HTML lỗi.",
+          "tourOrder": 5
+        },
+        {
+          "title": "apiRequest generic",
+          "lineRange": [
+            42,
+            57
+          ],
+          "explanation": "`apiRequest<T>` chỉ hỗ trợ `GET` và `POST`, nhận `signal` để TanStack Query có thể hủy request. Header `Content-Type: application/json` chỉ được gửi khi có `body`, và body được `JSON.stringify`. Response không `ok` sẽ bị `throw` dưới dạng `ApiError`. Lưu ý kết quả được ép kiểu `as T`, tức là không có kiểm tra runtime cho dữ liệu trả về.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Thông báo lỗi cho người dùng",
+          "lineRange": [
+            59,
+            66
+          ],
+          "explanation": "`errorMessage` chuyển một lỗi bất kỳ thành chuỗi hiển thị. Lỗi 429 nhận câu riêng báo rằng ứng dụng sẽ thử lại, khớp với chính sách retry 429 trong `queryClient.ts`. Các `Error` khác dùng `message`, còn giá trị không phải `Error` nhận thông báo chung.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "src/vite-env.d.ts": {
+      "overview": "File khai báo kiểu cho môi trường Vite. Nó nạp các kiểu client của Vite và bổ sung kiểu cho `import.meta.env.VITE_API_BASE_URL`, biến mà `src/lib/api.ts` dùng để ghép base URL. Đây là phần hỗ trợ kiểu cho lớp HTTP client ở bước 5 của tour.",
+      "sections": [
+        {
+          "title": "Tham chiếu kiểu Vite client",
+          "lineRange": [
+            1,
+            1
+          ],
+          "explanation": "Triple-slash directive `/// <reference types=\"vite/client\" />` nạp các khai báo kiểu của Vite, ví dụ cho `import.meta.env` và import file tĩnh như CSS hay ảnh. Không có dòng này, TypeScript sẽ không biết `import.meta.env` tồn tại.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Mở rộng ImportMetaEnv",
+          "lineRange": [
+            3,
+            9
+          ],
+          "explanation": "Hai interface này dùng cơ chế declaration merging của TypeScript để thêm `VITE_API_BASE_URL` vào `ImportMetaEnv`. Field được khai báo optional (`?`) và `readonly`, nên `api.ts` phải xử lý trường hợp `undefined` bằng `?? ''`. Nhờ vậy truy cập biến môi trường có kiểm tra kiểu và gợi ý tự động.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "src/lib/queryClient.ts": {
+      "overview": "Factory tạo `QueryClient` của TanStack Query mà `main.tsx` dùng khi khởi động ứng dụng. File đặt các mặc định về cache (`staleTime`, `gcTime`) và chính sách retry chỉ áp dụng cho lỗi 429/5xx, có tôn trọng header `Retry-After`. Đây là nội dung chính của bước 6 trong tour và dựa trên `ApiError` từ bước 5.",
+      "sections": [
+        {
+          "title": "Quyết định có retry hay không",
+          "lineRange": [
+            1,
+            10
+          ],
+          "explanation": "`shouldRetry` dừng sau `MAX_RETRIES = 3` lần thất bại. Với `ApiError`, chỉ retry khi status là 429 (quá tải/rate limit) hoặc `>= 500` (lỗi server); lỗi 4xx khác như 404 hay 400 sẽ không retry vì thử lại cũng vô ích. Lỗi không phải `ApiError`, ví dụ lỗi mạng của `fetch`, vẫn được retry. Hàm được `export` riêng để dễ unit test.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Tính thời gian chờ retry",
+          "lineRange": [
+            12,
+            15
+          ],
+          "explanation": "Nếu server gửi `Retry-After` (đã đổi sang `retryAfterMs` trong `api.ts`), `retryDelay` dùng đúng giá trị đó. Nếu không, hàm dùng exponential backoff `1000 * 2 ** attempt` và giới hạn tối đa 8000 ms. Cách này tôn trọng chỉ dẫn của backend khi bị rate limit mà vẫn có cơ chế dự phòng hợp lý.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Factory createQueryClient",
+          "lineRange": [
+            17,
+            30
+          ],
+          "explanation": "`staleTime` 5 phút nghĩa là dữ liệu được coi là còn mới và không refetch khi component mount lại; `gcTime` 30 phút giữ cache sau khi không còn observer. `refetchOnWindowFocus: false` tránh tải lại danh mục lớn mỗi lần người dùng quay lại tab. Mutation tắt retry vì các thao tác ghi như `POST` có thể không idempotent. Dùng factory thay vì một instance toàn cục giúp test tạo client riêng biệt.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "src/lib/api.test.ts": {
+      "overview": "File kiểm thử cho lớp HTTP client (`api.ts`) và chính sách retry (`queryClient.ts`). Nó dùng MSW (Mock Service Worker) để giả lập phản hồi mạng thật, nhờ đó `apiRequest` được kiểm tra qua đường `fetch` thực thay vì mock trực tiếp. Các test chốt lại hợp đồng mà bước 6 của tour mô tả: chỉ retry lỗi 429/5xx/mạng, tôn trọng `Retry-After`, và backoff mũ tối đa 8 giây.",
+      "sections": [
+        {
+          "title": "Import và MSW server",
+          "lineRange": [
+            1,
+            4
+          ],
+          "explanation": "Import `http` và `HttpResponse` từ `msw` để khai báo handler theo từng test, cùng `server` dùng chung từ `../test/server`. Các hàm cần kiểm thử đến từ hai module: `ApiError`, `apiRequest`, `errorMessage` từ `./api` và `retryDelay`, `shouldRetry` từ `./queryClient`. Gộp chúng vào một file cho thấy hai module này là một hợp đồng chung: `ApiError` do `api.ts` tạo ra chính là đầu vào của chính sách retry.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Đường thành công của apiRequest",
+          "lineRange": [
+            6,
+            22
+          ],
+          "explanation": "Mỗi test gọi `server.use(...)` để ghi đè handler chỉ trong phạm vi test đó. Test đầu xác nhận `apiRequest` trả về body JSON đã parse. Test thứ hai bắt body request trong handler POST và kiểm tra rằng object `{ label: 'x' }` truyền qua option `body` được serialize thành JSON. Handler trả về status 202, chứng minh mọi mã 2xx đều được coi là thành công."
+        },
+        {
+          "title": "Chuyển lỗi thành ApiError",
+          "lineRange": [
+            24,
+            41
+          ],
+          "explanation": "Test thứ ba giả lập lỗi 429 theo định dạng lỗi chung `{ error: { code, message } }` kèm header `Retry-After: 7`. Kỳ vọng `ApiError` có `status`, `code` và `retryAfterMs: 7000`, tức header tính bằng giây được đổi sang mili giây. Mẫu `.catch((caught: unknown) => caught)` lấy lỗi ra làm giá trị để assert nhiều thuộc tính. Test cuối kiểm tra đường dự phòng: body không phải JSON chuẩn (502 'oops') vẫn sinh lỗi với `code: 'http_error'`, nên UI luôn nhận một kiểu lỗi thống nhất.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Chính sách retry và thông báo lỗi",
+          "lineRange": [
+            44,
+            63
+          ],
+          "explanation": "Các test này là unit test thuần, không cần MSW. `shouldRetry` phải trả `true` cho 429, 503 và `TypeError('Failed to fetch')` (lỗi mạng), `false` cho 404. Nó cũng phải trả `false` khi `failureCount` đạt 3, tức có giới hạn số lần thử. `retryDelay` ưu tiên `retryAfterMs` từ server (4000). Nếu không có, nó backoff mũ: lần 1 là 2000ms, và lần 10 bị chặn ở 8000ms. Cuối cùng `errorMessage` đổi 429 thành câu thân thiện, còn các lỗi khác giữ nguyên message từ backend.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "src/features/catalog/CatalogPage.tsx": {
+      "overview": "Trang chủ hiển thị danh mục sản phẩm với tìm kiếm và cuộn vô hạn. Từ khóa tìm kiếm `q` được đọc và ghi trên URL qua `useSearchParams`, còn dữ liệu được tải theo trang bằng `useInfiniteQuery` với `assetsQueryOptions`. Trang chọn giữa các trạng thái lỗi, đang tải, rỗng và có kết quả, rồi giao danh sách cho CatalogGrid. Bước 7 của tour tập trung vào file này.",
+      "sections": [
+        {
+          "title": "Import và định dạng số",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "`numberFormat` được tạo một lần ở cấp module vì khởi tạo `Intl.NumberFormat` tốn chi phí và không cần lặp lại mỗi lần render. Locale `en-US` được cố định để số lượng hiển thị nhất quán, ví dụ `10,000`.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Đọc query và tải dữ liệu",
+          "lineRange": [
+            13,
+            20
+          ],
+          "explanation": "URL là nguồn sự thật duy nhất của từ khóa: `q` được đọc từ `searchParams` và `trim()`. `useInfiniteQuery(assetsQueryOptions(query))` dùng query key gắn với từ khóa, nên mỗi từ khóa có cache riêng. `items` gộp mọi trang bằng `flatMap`, còn `total` lấy từ trang đầu tiên.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Cập nhật URL và cuộn lên đầu",
+          "lineRange": [
+            22,
+            38
+          ],
+          "explanation": "`setQuery` ghi `q` lên URL với `replace: true`, nên mỗi lần gõ không tạo thêm mục lịch sử và nút Back không phải đi qua từng ký tự. Từ khóa rỗng xóa hẳn tham số. Effect dùng `previousQuery` ref để chỉ cuộn lên đầu khi từ khóa thực sự đổi, không cuộn ở lần mount đầu (khi quay lại trang, vị trí cuộn cần được giữ). `loadMore` gọi `fetchNextPage` với `cancelRefetch: false` để không hủy request trang kế đang chạy khi grid gọi lại nhiều lần.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Toolbar và dòng đếm",
+          "lineRange": [
+            40,
+            58
+          ],
+          "explanation": "`isSearching` đúng khi đang hiển thị dữ liệu placeholder (kết quả cũ) trong lúc tải kết quả của từ khóa mới; trang dùng nó để làm mờ kết quả cũ. Dòng đếm có `role=\"status\"` nên trình đọc màn hình thông báo số kết quả khi tìm kiếm. SearchBar nhận `query` từ URL và gọi `setQuery` khi người dùng gõ.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Các trạng thái nội dung",
+          "lineRange": [
+            60,
+            100
+          ],
+          "explanation": "Thứ tự kiểm tra là: lỗi khi chưa có dữ liệu, đang tải lần đầu, danh sách rỗng, rồi có kết quả. Điều kiện `isError && !data` nghĩa là lỗi chỉ thay thế toàn trang khi không có gì để hiển thị. Lỗi khi tải trang kế (`isFetchNextPageError`) chỉ hiện thông báo và nút Retry bên dưới grid, giữ nguyên sản phẩm đã tải. Khi hết trang, dòng `You’ve reached the end` cho biết đã xem hết.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Skeleton khi tải",
+          "lineRange": [
+            102,
+            112
+          ],
+          "explanation": "CatalogSkeleton render 12 thẻ giả `ProductCardSkeleton` để giữ bố cục trong lúc chờ trang đầu. Khối có `aria-hidden=\"true\"` vì trạng thái tải đã được thông báo qua dòng đếm có `role=\"status\"`.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "src/features/catalog/api.ts": {
+      "overview": "Lớp API của tính năng catalog. File định nghĩa `fetchAssetPage` gọi `/api/assets` với phân trang theo cursor và `assetsQueryOptions` cấu hình infinite query cho TanStack Query. Ở bước 7 của tour, `CatalogPage` dùng các options này để tải sản phẩm từng trang 100 mục.",
+      "sections": [
+        {
+          "title": "Kích thước trang và tham số",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "`PAGE_SIZE = 100` được export để test và các module khác dùng chung. Kiểu `FetchAssetPageParams` gom `query`, `cursor` (có thể `null` ở trang đầu) và `signal` tùy chọn để hủy request.",
+          "tourOrder": 7
+        },
+        {
+          "title": "fetchAssetPage",
+          "lineRange": [
+            13,
+            18
+          ],
+          "explanation": "Dùng `URLSearchParams` để mã hóa query string an toàn, thay vì tự nối chuỗi. Tham số `q` và `cursor` chỉ được thêm khi có giá trị, nên trang đầu không tìm kiếm sẽ chỉ có `limit=100`. Hàm chuyển tiếp `signal` cho `apiRequest` để request bị hủy khi query không còn cần.",
+          "tourOrder": 7
+        },
+        {
+          "title": "assetsQueryOptions",
+          "lineRange": [
+            20,
+            28
+          ],
+          "explanation": "`infiniteQueryOptions` giúp suy luận kiểu đầy đủ và tái sử dụng cấu hình ở nhiều nơi. `queryKey` chứa `{ query }`, nên mỗi từ khóa có cache riêng. `initialPageParam` là `null`, và `getNextPageParam` trả về `next_cursor` của trang cuối; khi giá trị này là `null`, `hasNextPage` thành `false`. `placeholderData: keepPreviousData` giữ kết quả cũ hiển thị trong lúc tải kết quả cho từ khóa mới.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "src/features/catalog/SearchBar.tsx": {
+      "overview": "Ô tìm kiếm của trang Catalog. Component giữ text đang gõ ở state cục bộ, debounce 300 ms qua `useDebouncedValue` rồi đẩy giá trị lên `CatalogPage` để ghi vào URL. Nó cũng đồng bộ ngược khi query trên URL thay đổi từ bên ngoài, ví dụ khi bấm Back hay nút Clear search. Đây là một phần của bước 7 trong tour.",
+      "sections": [
+        {
+          "title": "Hằng số và props",
+          "lineRange": [
+            1,
+            10
+          ],
+          "explanation": "`SEARCH_DEBOUNCE_MS = 300` được export để test có thể dùng cùng giá trị. `MAX_QUERY_LENGTH = 100` giới hạn độ dài input. Component được điều khiển từ ngoài qua `query` và `onQueryChange`, nên nguồn sự thật cuối cùng vẫn là URL.",
+          "tourOrder": 7
+        },
+        {
+          "title": "State cục bộ và đồng bộ từ URL",
+          "lineRange": [
+            12,
+            20
+          ],
+          "explanation": "`text` là giá trị người dùng đang gõ, còn `syncedQuery` ghi nhớ giá trị `query` lần cuối nhận từ props. Khi `query` từ URL đổi, component gọi `setState` ngay trong lúc render để đặt lại `text`. Đây là mẫu \"điều chỉnh state khi props thay đổi\" được React khuyến nghị thay cho `useEffect`, giúp tránh một lần render với giá trị cũ.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Đẩy giá trị debounce lên trên",
+          "lineRange": [
+            22,
+            27
+          ],
+          "explanation": "`lastDebounced` là ref để effect chỉ phản ứng khi giá trị debounce thực sự thay đổi, không phải khi `query` hay `onQueryChange` đổi. Điều kiện `debounced !== query` tránh điều hướng thừa khi URL đã đúng, ví dụ sau khi đồng bộ từ URL xuống. Thiếu hai lớp bảo vệ này có thể gây vòng lặp cập nhật giữa input và URL.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Submit ngay lập tức",
+          "lineRange": [
+            29,
+            32
+          ],
+          "explanation": "Khi nhấn Enter, `submit` chặn hành vi submit mặc định của form và gọi `onQueryChange` ngay với text đã `trim()`, bỏ qua thời gian debounce.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Markup có hỗ trợ truy cập",
+          "lineRange": [
+            34,
+            57
+          ],
+          "explanation": "Component dùng phần tử HTML `<search>` cùng `form role=\"search\"` để đánh dấu landmark tìm kiếm. Label bị ẩn trực quan bằng `visually-hidden` nhưng vẫn được trình đọc màn hình đọc; icon SVG có `aria-hidden`. Form có `action=\"/\"` và input `name=\"q\"`, nên nếu JavaScript chưa chạy thì submit vẫn tạo URL `/?q=...` hợp lệ. `enterKeyHint=\"search\"` đổi nhãn phím Enter trên bàn phím di động.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "src/lib/useDebouncedValue.ts": {
+      "overview": "Hook generic trả về một giá trị chỉ cập nhật sau khi giá trị đầu vào ngừng thay đổi trong `delayMs` mili giây. `SearchBar` dùng hook này để không gửi request tìm kiếm theo từng phím gõ. Nó thuộc bước 7 của tour.",
+      "sections": [
+        {
+          "title": "Cài đặt debounce bằng useEffect",
+          "lineRange": [
+            1,
+            12
+          ],
+          "explanation": "Mỗi khi `value` hoặc `delayMs` đổi, effect tạo một timer mới; hàm cleanup xóa timer cũ, nên chỉ lần thay đổi cuối cùng mới được áp dụng. Tham số kiểu `T` giúp hook dùng được cho mọi kiểu dữ liệu. Giá trị khởi tạo là `value`, nên lần render đầu không có độ trễ. Dùng `window.setTimeout` để kiểu trả về là `number` của trình duyệt, không phải kiểu `Timeout` của Node.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "src/features/catalog/CatalogGrid.tsx": {
+      "overview": "Lưới sản phẩm được ảo hóa theo cửa sổ (window virtualization) bằng `useWindowVirtualizer` của TanStack Virtual. Thay vì render cả 10.000 thẻ, component chia sản phẩm thành các hàng và chỉ render những hàng gần vùng nhìn thấy, đồng thời tự gọi tải trang kế tiếp khi người dùng cuộn gần cuối. Đây là trọng tâm của bước 8 trong tour, kết hợp `gridLayout`, `useGridLayout`, `useHistoryScrollOffset` và `ProductCard`.",
+      "sections": [
+        {
+          "title": "Imports và hằng số tinh chỉnh",
+          "lineRange": [
+            1,
+            20
+          ],
+          "explanation": "`OVERSCAN_ROWS = 3` render thêm 3 hàng ngoài vùng nhìn thấy để giảm hiện tượng trống khi cuộn nhanh. `PREFETCH_ROWS = 4` quyết định tải trang kế tiếp khi còn cách cuối danh sách 4 hàng. `HIGH_PRIORITY_IMAGES = 2` đánh dấu hai ảnh đầu tiên là ưu tiên cao để cải thiện LCP. Props gồm dữ liệu và các cờ trạng thái phân trang từ `CatalogPage`.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Bố cục, hàng và virtualizer",
+          "lineRange": [
+            22,
+            36
+          ],
+          "explanation": "`useGridLayout` đo container để có số cột, gap, chiều cao hàng và `offsetTop`; `chunkIntoRows` được `useMemo` để chỉ tính lại khi items hoặc số cột đổi. Nếu còn trang và chưa lỗi, một hàng loader được cộng vào `rowCount`. `scrollMargin: offsetTop` báo cho virtualizer biết lưới bắt đầu sau header, còn `initialOffset` lấy từ `useHistoryScrollOffset` để khôi phục vị trí cuộn khi quay lại.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Đo lại khi chiều cao hàng đổi",
+          "lineRange": [
+            38,
+            40
+          ],
+          "explanation": "`estimateSize` là một closure trả về `rowHeight`, nhưng virtualizer có cache kích thước đã đo. Gọi `virtualizer.measure()` khi `rowHeight` đổi, ví dụ lúc resize cửa sổ, buộc nó tính lại vị trí tất cả hàng.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Tự động tải trang kế tiếp",
+          "lineRange": [
+            42,
+            48
+          ],
+          "explanation": "`lastVisibleRow` là index của hàng ảo cuối cùng đang được render (kể cả overscan). Effect gọi `onLoadMore` khi hàng này nằm trong `PREFETCH_ROWS` hàng cuối, nhưng bỏ qua khi không còn trang, đang tải hoặc lần tải trước đã lỗi. Điều kiện lỗi tránh vòng lặp retry tự động; người dùng phải bấm Retry trong `CatalogPage`.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Container và các hàng định vị tuyệt đối",
+          "lineRange": [
+            50,
+            71
+          ],
+          "explanation": "Container có `height` bằng `getTotalSize()` để thanh cuộn của trang phản ánh toàn bộ danh sách. Mỗi hàng dùng CSS Grid với `repeat(columns, minmax(0, 1fr))` và được đặt bằng `transform: translateY(...)`, trừ đi `scrollMargin` vì `virtualRow.start` đã tính cả phần lề trên. Chiều cao hàng là `rowHeight - gap` vì gap được tính sẵn trong `rowHeight`. `role=\"list\"` kết hợp `role=\"none\"` ở hàng giúp trình đọc màn hình thấy một danh sách phẳng.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Render thẻ hoặc hàng loader",
+          "lineRange": [
+            72,
+            91
+          ],
+          "explanation": "Với hàng có dữ liệu, mỗi `ProductCard` nhận vị trí tuyệt đối `index + 1` và `setSize={total}` cho `aria-posinset`/`aria-setsize`, vì phần lớn thẻ không có trong DOM. Ưu tiên ảnh là `high` cho 2 ảnh đầu, `eager` cho phần còn lại của hàng đầu và `lazy` cho các hàng khác. Hàng loader (index vượt quá `rows.length`) hiển thị một hàng skeleton đầy đủ cột.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "src/features/catalog/ProductCard.tsx": {
+      "overview": "Component hiển thị một ô sản phẩm trong lưới catalog ảo hóa, cùng phiên bản skeleton dùng khi đang tải. Đây là phần tử mà `CatalogGrid` (bước 8 của tour) render cho từng item trong các hàng đang hiển thị. Vì lưới có thể chứa hàng nghìn sản phẩm, component được bọc `memo`. Nó cũng nhận gợi ý `priority` để điều khiển cách tải ảnh, và gắn thuộc tính ARIA để trình đọc màn hình hiểu vị trí item trong danh sách ảo.",
+      "sections": [
+        {
+          "title": "Import và kiểu props",
+          "lineRange": [
+            1,
+            12
+          ],
+          "explanation": "`Link` đến từ `react-router`, `resolveUrl` từ lớp API để đổi URL ảnh tương đối thành tuyệt đối, và `StatusBadge` là component dùng chung. Props gồm `asset` (dữ liệu sản phẩm), `position` và `setSize` (vị trí và tổng số item cho ARIA). `priority` là union `'high' | 'eager' | 'lazy'`, do lưới cha quyết định dựa trên vị trí item, ví dụ ảnh ở màn hình đầu tiên được ưu tiên cao.",
+          "tourOrder": 8
+        },
+        {
+          "title": "ProductCard được memo hóa",
+          "lineRange": [
+            14,
+            40
+          ],
+          "explanation": "`memo` ngăn render lại khi props không đổi, điều quan trọng khi virtualizer cập nhật liên tục lúc cuộn. Lưới ảo chỉ render một phần danh sách. Vì vậy `role=\"listitem\"` cùng `aria-posinset` và `aria-setsize` cho công nghệ hỗ trợ biết tổng thể danh sách. `Link` truyền `state={{ asset }}` để trang chi tiết hiển thị ngay dữ liệu đã có mà không chờ fetch lại. Thẻ `img` khai báo `width` và `height` để tránh layout shift. `priority` được ánh xạ sang `loading` (lazy hoặc eager) và `fetchPriority=\"high\"`. Ảnh có `alt=\"\"` vì tên sản phẩm đã nằm trong `h2` của cùng link, tránh đọc lặp.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Skeleton khi đang tải",
+          "lineRange": [
+            42,
+            52
+          ],
+          "explanation": "`ProductCardSkeleton` tái dùng các class `product-card__media` và `product-card__info`, nên placeholder có cùng kích thước với card thật. Nhờ đó lưới không bị nhảy bố cục khi dữ liệu về. `aria-hidden=\"true\"` ẩn nó khỏi trình đọc màn hình, vì đây chỉ là hiệu ứng thị giác.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "src/features/catalog/gridLayout.ts": {
+      "overview": "Module thuần (pure) tính bố cục lưới từ độ rộng container và chia danh sách thành các hàng. Vì không phụ thuộc DOM hay React, nó dễ unit test. Ở bước 8 của tour, `useGridLayout` gọi `computeGridLayout` và `CatalogGrid` gọi `chunkIntoRows`.",
+      "sections": [
+        {
+          "title": "Hằng số và kiểu GridLayout",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "`CARD_INFO_HEIGHT = 68` là chiều cao cố định của phần tên và meta bên dưới ảnh. Giá trị này phải khớp với CSS của `ProductCard`, vì chiều cao hàng được tính trước chứ không đo từ DOM.",
+          "tourOrder": 8
+        },
+        {
+          "title": "computeGridLayout",
+          "lineRange": [
+            10,
+            17
+          ],
+          "explanation": "Container hẹp hơn 640 px dùng chế độ compact với gap và độ rộng thẻ tối thiểu nhỏ hơn. Số cột là số thẻ tối thiểu vừa container, với công thức cộng thêm một `gap` vì n thẻ chỉ có n-1 khoảng gap; luôn có ít nhất 2 cột. Ảnh được giả định là hình vuông, nên `rowHeight` = độ rộng thẻ + phần info + gap, làm tròn để tránh lệch pixel lẻ.",
+          "tourOrder": 8
+        },
+        {
+          "title": "chunkIntoRows",
+          "lineRange": [
+            19,
+            25
+          ],
+          "explanation": "Hàm generic chia mảng thành các mảng con dài `columns` phần tử bằng `slice`; hàng cuối có thể ngắn hơn. Tham số `readonly T[]` cho thấy hàm không sửa mảng đầu vào.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "src/features/catalog/useGridLayout.ts": {
+      "overview": "Hook đo phần tử container bằng `ResizeObserver` và trả về bố cục lưới (`computeGridLayout`) cùng `offsetTop` của container trong trang. `CatalogGrid` dùng kết quả này để cấu hình virtualizer. Đây là cầu nối giữa module thuần `gridLayout.ts` và DOM trong bước 8 của tour.",
+      "sections": [
+        {
+          "title": "Fallback và cache cấp module",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "`FALLBACK_WIDTH = 1200` được dùng khi chưa đo được hoặc `clientWidth` bằng 0. `lastMeasuredLayout` là biến cấp module, tồn tại qua các lần mount. Khi quay lại trang Catalog, state khởi tạo bằng bố cục đã đo lần trước, nên virtualizer tính đúng vị trí cuộn được khôi phục ngay từ lần render đầu.",
+          "tourOrder": 8
+        },
+        {
+          "title": "State khởi tạo lười",
+          "lineRange": [
+            10,
+            13
+          ],
+          "explanation": "`useState` nhận một hàm khởi tạo, nên `computeGridLayout(FALLBACK_WIDTH)` chỉ chạy ở lần render đầu và chỉ khi chưa có cache. Kiểu trả về `MeasuredLayout` là `GridLayout` cộng thêm `offsetTop`.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Đo bằng useLayoutEffect và ResizeObserver",
+          "lineRange": [
+            15,
+            38
+          ],
+          "explanation": "`useLayoutEffect` chạy đồng bộ sau khi DOM cập nhật và trước khi trình duyệt vẽ, nên bố cục đúng được áp dụng mà không bị nháy. `offsetTop` tính bằng `getBoundingClientRect().top + window.scrollY` để có vị trí tuyệt đối trong tài liệu. Hàm `setState` trả về object cũ khi các giá trị chính không đổi, giúp React bỏ qua re-render khi `ResizeObserver` báo sự kiện nhưng bố cục không đổi. Cleanup gọi `observer.disconnect()` khi unmount.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "src/features/catalog/useHistoryScrollOffset.ts": {
+      "overview": "Hook nhỏ ghi nhớ vị trí cuộn của cửa sổ theo từng mục lịch sử trình duyệt, dựa trên `location.key` của React Router. Khi người dùng quay lại catalog bằng nút Back, lưới ảo hóa có thể khởi tạo từ vị trí cuộn đã lưu thay vì từ 0. Bước 8 của tour giải thích hook này trong bối cảnh lưới ảo hóa.",
+      "sections": [
+        {
+          "title": "Bộ nhớ theo mục lịch sử",
+          "lineRange": [
+            1,
+            4
+          ],
+          "explanation": "`offsetsByHistoryEntry` là một `Map` ở cấp module, nên nó sống qua các lần unmount và mount lại của trang. Dữ liệu chỉ nằm trong bộ nhớ, nên mất khi tải lại trang.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Lưu khi rời và đọc khi vào",
+          "lineRange": [
+            6,
+            16
+          ],
+          "explanation": "`useLocation().key` là định danh duy nhất cho mỗi mục lịch sử, nên cùng URL `/` nhưng hai lần truy cập khác nhau có offset riêng. Hàm cleanup của `useLayoutEffect` lưu `window.scrollY` lúc component rời đi hoặc key đổi. Dùng layout effect giúp cleanup chạy đồng bộ trước khi trang mới vẽ, nên vị trí cuộn chưa bị thay đổi. Giá trị trả về được đọc ngay trong render, mặc định 0 cho mục lịch sử mới.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "src/features/product/ProductPage.tsx": {
+      "overview": "Trang chi tiết sản phẩm cho route `products/:productId`, được tải lười từ router.tsx. Trang lấy `productId` qua `useParams`, đọc tóm tắt sản phẩm qua `useAssetSummary` và tải danh sách frame 360° qua `framesQueryOptions`. Giao diện gồm breadcrumb, trình xem Viewer360, bảng thông tin và StartJobButton. Bước 9 của tour mô tả file này.",
+      "sections": [
+        {
+          "title": "Import và định dạng ngày",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "`dateFormat` dùng locale `en-GB` với `dateStyle: 'long'` và được tạo một lần ở cấp module. File import `ApiError` để phân biệt lỗi 404 với các lỗi khác.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Dữ liệu của trang",
+          "lineRange": [
+            13,
+            17
+          ],
+          "explanation": "`productId` mặc định là chuỗi rỗng vì `useParams` trả về kiểu có thể `undefined`. Hai nguồn dữ liệu độc lập chạy song song: `useAssetSummary` cho tên, bộ sưu tập, trạng thái, và `useQuery(framesQueryOptions)` cho frame. `productName` có giá trị dự phòng `Product <id>` để trang hiển thị được ngay cả khi tóm tắt chưa có.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Xử lý 404",
+          "lineRange": [
+            19,
+            29
+          ],
+          "explanation": "Lỗi 404 khi tải frame được coi là sản phẩm không tồn tại và thay thế toàn bộ trang bằng thông báo kèm nút quay về catalog. Kiểm tra `instanceof ApiError` và `status === 404` tách trường hợp này khỏi lỗi mạng hay lỗi server, vốn được xử lý tại chỗ bên dưới.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Breadcrumb và trình xem",
+          "lineRange": [
+            31,
+            59
+          ],
+          "explanation": "Breadcrumb là `nav` có `aria-label` và mục cuối có `aria-current=\"page\"`. Vùng trình xem có ba trạng thái: có dữ liệu thì render Viewer360, có lỗi thì hiện thông báo với nút `Try again` gọi `refetch`, còn lại hiện spinner với nhãn ẩn cho trình đọc màn hình và `aria-busy`.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Bảng thông tin và nút job",
+          "lineRange": [
+            61,
+            102
+          ],
+          "explanation": "Thông tin dùng danh sách mô tả `dl`, mỗi cặp `dt`/`dd` bọc trong `div`. Product ID luôn hiển thị, còn bộ sưu tập, trạng thái (qua StatusBadge) và ngày tạo chỉ hiện khi đã có `asset`. Ngày được đặt trong thẻ `time` với `dateTime` gốc để máy đọc được. Số góc nhìn chỉ hiện khi frame đã tải. StartJobButton nhận `productName` để đặt nhãn cho job.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "src/features/product/api.ts": {
+      "overview": "Định nghĩa các `queryOptions` của TanStack Query cho tính năng sản phẩm: tóm tắt một asset và danh sách frame 360°. Gom queryKey và queryFn vào một hàm factory giúp mọi nơi (component, hook, prefetch) dùng chung một cấu hình. Được `ProductPage` và `useAssetSummary` dùng ở bước 9.",
+      "sections": [
+        {
+          "title": "Import",
+          "lineRange": [
+            1,
+            3
+          ],
+          "explanation": "File chỉ phụ thuộc vào `queryOptions` của TanStack Query, hàm `apiRequest` dùng chung trong `lib/api` và các kiểu `Asset`, `ProductFrames`. Lớp HTTP vì vậy tách khỏi tính năng.",
+          "tourOrder": 9
+        },
+        {
+          "title": "assetQueryOptions",
+          "lineRange": [
+            5,
+            11
+          ],
+          "explanation": "Trả về cấu hình query với key `['asset', productId] as const`. `as const` giữ key ở dạng tuple literal để type inference chính xác. `queryFn` truyền `signal` vào `apiRequest`, nên request bị huỷ khi query không còn cần. `encodeURIComponent` chống ký tự đặc biệt làm hỏng URL. `staleTime: Infinity` nghĩa là dữ liệu asset coi như không bao giờ cũ trong phiên làm việc.",
+          "tourOrder": 9
+        },
+        {
+          "title": "framesQueryOptions",
+          "lineRange": [
+            13,
+            19
+          ],
+          "explanation": "Cùng khuôn mẫu với `assetQueryOptions` nhưng gọi `/api/products/:id/frames` và trả về `ProductFrames`. `staleTime: Infinity` hợp lý vì danh sách frame của một sản phẩm gần như bất biến, nên tránh được refetch khi quay lại trang.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "src/features/product/useAssetSummary.ts": {
+      "overview": "Hook trả về tóm tắt `Asset` của một sản phẩm với chi phí mạng tối thiểu. Nó tìm theo thứ tự: location state do thẻ sản phẩm truyền sang, rồi cache infinite query `['assets']` của catalog, và chỉ gọi API khi cả hai đều không có (thường là khi mở bằng deep link). Bước 9 của tour giải thích chiến lược này.",
+      "sections": [
+        {
+          "title": "Type guard isAsset",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "Location state có kiểu `unknown` vì có thể đến từ bất kỳ đâu, kể cả lịch sử trình duyệt cũ. `isAsset` kiểm tra đó là object và có `id` khớp `productId`, rồi thu hẹp kiểu thành `Asset`. Kiểm tra id ngăn việc hiển thị nhầm sản phẩm nếu state thuộc về một trang khác.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Tìm trong state và cache",
+          "lineRange": [
+            10,
+            24
+          ],
+          "explanation": "Đầu tiên hook đọc `location.state.asset`. Nếu không có, nó duyệt mọi query có key bắt đầu bằng `['assets']` qua `getQueriesData`, nghĩa là mọi từ khóa tìm kiếm đã cache, và tìm trong từng trang. `getQueriesData` chỉ đọc cache một lần trong render, không đăng ký theo dõi, nên hook không tự render lại khi cache thay đổi.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Dự phòng bằng API",
+          "lineRange": [
+            26,
+            30
+          ],
+          "explanation": "`useQuery` luôn được gọi để giữ thứ tự hook ổn định, nhưng `enabled: cached === undefined` chặn request khi đã có dữ liệu cục bộ. Kết quả ưu tiên bản cache, nếu không có thì dùng dữ liệu vừa tải, và trả về `undefined` khi đang chờ.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "src/components/StatusBadge.tsx": {
+      "overview": "Component trình bày nhỏ, ánh xạ `AssetStatus` thành nhãn tiếng Anh và class CSS tương ứng. Nó được dùng trên trang sản phẩm (bước 9) và các nơi hiển thị trạng thái asset khác.",
+      "sections": [
+        {
+          "title": "Bảng nhãn trạng thái",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "`LABELS` có kiểu `Record<AssetStatus, string>`. Vì vậy TypeScript báo lỗi nếu thêm trạng thái mới vào `AssetStatus` mà quên khai báo nhãn. Đây là cách đảm bảo tính đầy đủ (exhaustiveness) lúc biên dịch mà không cần `switch`.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Component StatusBadge",
+          "lineRange": [
+            10,
+            12
+          ],
+          "explanation": "Render một `<span>` với class BEM `badge badge--${status}`, nên mỗi trạng thái có màu riêng trong CSS. Component thuần trình bày, không có state hay side effect.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "src/features/product/Viewer360.tsx": {
+      "overview": "Trình xem 360° vẽ frame hiện tại lên `<canvas>` từ các `ImageBitmap` do `useFrameBitmaps` cung cấp. Nó hỗ trợ kéo để xoay, tự quay, zoom (pinch, Ctrl/Cmd + cuộn, double-click, nút) và pan khi đã zoom. Mọi phép tính (wrap index, frame gần nhất đã tải, giới hạn zoom/pan) được ủy cho `frameMath.ts`, nên component chủ yếu lo state và sự kiện. Đây là file chính của bước 10.",
+      "sections": [
+        {
+          "title": "Hằng số và hàm trợ giúp",
+          "lineRange": [
+            1,
+            34
+          ],
+          "explanation": "Các hằng số điều chỉnh trải nghiệm: `MAX_BITMAP_SIZE` giới hạn độ phân giải bitmap, `DRAG_TURNS_PER_WIDTH = 0.8` nghĩa là kéo hết chiều rộng stage thì xoay 0.8 vòng, `SPIN_FRAME_MS` là nhịp tự quay. `initialBitmapSize` tính kích thước theo `devicePixelRatio` để canvas sắc nét trên màn hình retina. `zoomView` gói việc clamp zoom và pan lại với nhau, để pan luôn hợp lệ với mức zoom mới.",
+          "tourOrder": 10
+        },
+        {
+          "title": "State, ref và giá trị dẫn xuất",
+          "lineRange": [
+            36,
+            54
+          ],
+          "explanation": "`useState(initialBitmapSize)` dùng lazy initializer nên chỉ đo cửa sổ một lần. State cử chỉ (`pointers`, `gesture`) nằm trong `useRef` vì thay đổi liên tục khi kéo và không cần gây re-render. `displayIndex` dùng `nearestLoadedIndex`: nếu frame mục tiêu chưa tải thì hiện frame gần nhất đã có, nhờ vậy xoay được ngay khi mới tải một phần.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Vẽ canvas và tự quay",
+          "lineRange": [
+            56,
+            76
+          ],
+          "explanation": "`useLayoutEffect` vẽ bitmap ngay sau khi DOM cập nhật và trước khi trình duyệt paint, để tránh nháy hình giữa các frame. Effect tự quay dùng vòng `requestAnimationFrame` và chỉ tăng index khi đã qua `SPIN_FRAME_MS`, nên tốc độ quay không phụ thuộc tần số màn hình. `setIndex` dạng hàm tránh closure cũ, và cleanup huỷ handle khi dừng quay.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Zoom bằng nút và bánh xe",
+          "lineRange": [
+            78,
+            96
+          ],
+          "explanation": "`applyZoom` đọc kích thước stage lúc gọi rồi cập nhật view qua `zoomView`. Listener `wheel` được gắn thủ công với `{ passive: false }`, vì React gắn wheel ở chế độ passive nên không thể `preventDefault()`. Chỉ khi giữ Ctrl/Cmd mới zoom (trackpad pinch cũng phát `ctrlKey`), còn cuộn thường vẫn cuộn trang. `Math.exp(-deltaY / 200)` cho zoom mượt theo hệ số nhân.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Xử lý cử chỉ con trỏ",
+          "lineRange": [
+            98,
+            151
+          ],
+          "explanation": "`startGesture` chụp lại trạng thái ban đầu (index, pan, zoom, khoảng cách pinch), và được gọi lại mỗi khi số ngón tay thay đổi, nên chuyển giữa pinch và kéo không bị giật. `onPointerMove` chọn một trong ba chế độ: hai con trỏ thì pinch zoom, đã zoom thì pan, còn lại thì xoay qua `indexAfterDrag`. `setPointerCapture` giúp tiếp tục nhận sự kiện khi con trỏ ra ngoài stage. `onPointerEnd` xử lý cả `pointerup` lẫn `pointercancel`.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Stage, canvas và ảnh hi-res",
+          "lineRange": [
+            153,
+            206
+          ],
+          "explanation": "Zoom/pan được áp dụng bằng CSS `transform` thay vì vẽ lại canvas, nên rẻ và chạy trên GPU. Khi zoom, một `<img>` độ phân giải gốc được chồng lên với cùng transform, để ảnh vẫn nét dù bitmap đã thu nhỏ. Canvas có `role=\"img\"` và `aria-label` chứa góc xoay hiện tại. Thanh `<progress>` và cảnh báo frame lỗi chỉ hiện khi cần.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Điều khiển và hướng dẫn",
+          "lineRange": [
+            208,
+            254
+          ],
+          "explanation": "Slider `type=\"range\"` cho phép chọn mọi góc và dùng được bằng phím mũi tên. `aria-valuetext` đọc ra số độ thay vì chỉ số index. Nút Auto-rotate dùng `aria-pressed` để biểu thị trạng thái bật/tắt. Mức zoom hiển thị trong `<output aria-live=\"polite\">`. `figcaption` được liên kết với stage qua `aria-describedby` để mô tả cách thao tác.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "src/features/product/useFrameBitmaps.ts": {
+      "overview": "Hook tải toàn bộ frame của sản phẩm thành `ImageBitmap` đã thu nhỏ, với 4 worker chạy song song theo thứ tự `progressiveLoadOrder`. Cập nhật state được gom lại qua `requestAnimationFrame`, nên tối đa một lần render mỗi khung hình. Hook xử lý huỷ và giải phóng bộ nhớ bitmap khi đổi sản phẩm hoặc unmount. Đây là nền tải dữ liệu của `Viewer360` ở bước 10.",
+      "sections": [
+        {
+          "title": "Kiểu dữ liệu và loadBitmap",
+          "lineRange": [
+            1,
+            19
+          ],
+          "explanation": "`loadBitmap` fetch ảnh với `AbortSignal`, đặt `priority: 'high'` cho frame đầu tiên. Cần ép kiểu `as RequestInit` vì kiểu DOM có thể chưa khai báo `priority`. `createImageBitmap` với `resizeWidth/resizeHeight` giải mã và thu nhỏ ảnh ngoài luồng render. Nhờ vậy `drawImage` sau đó rất nhanh. Response không `ok` thì ném lỗi để worker đánh dấu `failed`.",
+          "tourOrder": 10
+        },
+        {
+          "title": "State gắn với nguồn frame",
+          "lineRange": [
+            21,
+            26
+          ],
+          "explanation": "`LoadState` lưu thêm `source`, tức mảng `frames` mà state này thuộc về. Đây là kỹ thuật tránh hiển thị bitmap của sản phẩm cũ trong lần render đầu sau khi `frames` đổi, mà không cần reset state đồng bộ trong effect.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Gom cập nhật bằng requestAnimationFrame",
+          "lineRange": [
+            28,
+            44
+          ],
+          "explanation": "Effect tạo `AbortController`, mảng bitmap cục bộ và hàng đợi theo thứ tự tiến dần. `publish` chỉ lên lịch một callback rAF nếu chưa có callback nào chờ. Nhiều frame tải xong trong cùng khung hình vì vậy chỉ gây một `setState`. Mảng được sao chép `[...bitmaps]` để React nhận ra thay đổi tham chiếu.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Worker pool và cleanup",
+          "lineRange": [
+            46,
+            74
+          ],
+          "explanation": "Mỗi worker lấy phần tử từ hàng đợi dùng chung bằng `queue.shift()` cho tới khi hết. Khởi chạy `CONCURRENCY` worker vì thế tạo ra giới hạn đồng thời đơn giản mà không cần thư viện. Nếu đã abort sau khi tải xong, bitmap được `close()` ngay để không rò bộ nhớ. Cleanup huỷ request, huỷ rAF đang chờ và đóng mọi bitmap. Dòng cuối trả về `EMPTY` khi state không thuộc `frames` hiện tại.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "src/features/product/frameMath.ts": {
+      "overview": "Tập hợp hàm thuần (pure function) cho toán học của trình xem 360°: wrap index vòng tròn, thứ tự tải tiến dần, tìm frame gần nhất đã tải, tính frame sau khi kéo và giới hạn zoom/pan. Vì không phụ thuộc React hay DOM, các hàm này được unit test trực tiếp trong `frameMath.test.ts`. Đây là ví dụ chính của bước 10 về việc tách logic khỏi component.",
+      "sections": [
+        {
+          "title": "wrapIndex",
+          "lineRange": [
+            1,
+            3
+          ],
+          "explanation": "Toán tử `%` trong JavaScript giữ dấu của số bị chia, nên `-1 % 36` là `-1`. Công thức `((index % count) + count) % count` luôn đưa kết quả về `[0, count)`, kể cả với số âm. Đây là nền tảng cho việc xoay vòng qua mốc 0°/360°.",
+          "tourOrder": 10
+        },
+        {
+          "title": "progressiveLoadOrder",
+          "lineRange": [
+            5,
+            18
+          ],
+          "explanation": "Hàm sinh thứ tự tải bằng cách chia đôi bước nhảy liên tục: `count`, `count/2`, `count/4`... cho tới 1. `Set` loại các index đã thêm. Kết quả là các góc rải đều được tải trước (0, 18, 9, 27 với 36 frame), nên người dùng xoay thô được sớm rồi chi tiết dần. Điều kiện `step === 1` thì `break` tránh vòng lặp vô hạn vì `Math.floor(1/2)` bằng 0.",
+          "tourOrder": 10
+        },
+        {
+          "title": "nearestLoadedIndex",
+          "lineRange": [
+            20,
+            28
+          ],
+          "explanation": "Hàm tìm ra hai phía từ `target` với khoảng cách tăng dần, tối đa nửa vòng. Nhờ `wrapIndex`, việc tìm kiếm vượt qua mốc 0 một cách tự nhiên. Hàm nhận predicate `isLoaded` thay vì mảng bitmap, nên dễ test và không gắn với kiểu dữ liệu cụ thể. Trả về `-1` khi chưa có frame nào.",
+          "tourOrder": 10
+        },
+        {
+          "title": "indexAfterDrag",
+          "lineRange": [
+            30,
+            32
+          ],
+          "explanation": "Đổi độ dời ngang (pixel) thành số frame bằng `Math.round(deltaX / pixelsPerFrame)`, rồi trừ vào index ban đầu. Dấu trừ làm cho kéo sang trái sẽ tăng index, tạo cảm giác như đang xoay vật thể. Tính từ `startIndex` của cử chỉ thay vì cộng dồn từng bước, nên không bị sai số tích luỹ.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Giới hạn zoom và pan",
+          "lineRange": [
+            34,
+            45
+          ],
+          "explanation": "`clampZoom` giữ zoom trong `[MIN_ZOOM, MAX_ZOOM]` = `[1, 4]`. `clampPan` tính giới hạn `((zoom - 1) * size) / 2`, tức phần ảnh dư ra mỗi bên khi phóng to. Nhờ vậy ảnh luôn phủ kín stage và không lộ khoảng trống. Ở zoom 1, giới hạn bằng 0 nên pan luôn về gốc.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "src/features/product/frameMath.test.ts": {
+      "overview": "Unit test cho các hàm thuần trong `frameMath.ts`. Mỗi khối `describe` kiểm tra một hàm với các trường hợp biên như số âm, vượt mốc 0°/350° hay không có frame nào. Các test chạy nhanh vì không cần render DOM, minh hoạ lợi ích của việc tách logic ở bước 10.",
+      "sections": [
+        {
+          "title": "wrapIndex và thứ tự tải",
+          "lineRange": [
+            1,
+            21
+          ],
+          "explanation": "Test `wrapIndex` với `-1`, đúng `count` và lớn hơn hai vòng. Test `progressiveLoadOrder` xác nhận bốn góc đầu là `[0, 18, 9, 27]`. Test cũng kiểm tra mọi frame xuất hiện đúng một lần, bằng cả độ dài mảng lẫn kích thước `Set`. Các hàm `describe`/`it`/`expect` được dùng mà không import, nên test runner cung cấp chúng dưới dạng global.",
+          "tourOrder": 10
+        },
+        {
+          "title": "nearestLoadedIndex",
+          "lineRange": [
+            23,
+            37
+          ],
+          "explanation": "Ba tình huống được bao phủ: frame mục tiêu đã tải, phải tìm frame gần nhất (kể cả vượt qua mốc 0 khi `target = 34` thì trả về `0`), và không có gì được tải thì trả `-1`. Predicate được truyền dưới dạng closure trên một `Set`, cho thấy lợi ích của thiết kế nhận hàm thay vì mảng.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Kéo, zoom và pan",
+          "lineRange": [
+            39,
+            57
+          ],
+          "explanation": "`indexAfterDrag` được kiểm tra theo cả hai hướng và với độ dời nhỏ hơn nửa frame (giữ nguyên index nhờ làm tròn). Test zoom xác nhận giới hạn 1x–4x. Test pan xác nhận ảnh phóng to vẫn phủ kín stage, và ở zoom 1 thì pan bị ép về `{ x: 0, y: 0 }`.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "src/features/product/StartJobButton.tsx": {
+      "overview": "Khối trên trang sản phẩm cho phép khởi chạy job export render 360°. Nó dùng `useMutation` để gọi `createJob`, sau đó ghi job vào kho lưu trữ cục bộ jobArchive và invalidate query jobs. Khi thành công, khối hiển thị mã job cùng `Link` tới trang Jobs. Bước 11 của tour mô tả file này.",
+      "sections": [
+        {
+          "title": "Import và props",
+          "lineRange": [
+            1,
+            10
+          ],
+          "explanation": "Component nhận `productId` và `productName`. Nó dùng `createJob` và `jobsQueryKey` từ jobs/api cùng `recordJobs` từ jobArchive, nên feature product phụ thuộc vào API công khai của feature jobs.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Mutation tạo job",
+          "lineRange": [
+            12,
+            21
+          ],
+          "explanation": "Nhãn job được ghép từ tên sản phẩm để trang Jobs hiển thị dễ đọc. Trong `onSuccess`, job được ghi ngay vào archive với trạng thái `queued`, progress 0 và `productId`, nên trang Jobs có dữ liệu mà không cần chờ server. Sau đó `invalidateQueries` với `jobsQueryKey` buộc danh sách job tải lại. Lời gọi được đánh dấu `void` vì không cần chờ.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Nút và trạng thái",
+          "lineRange": [
+            23,
+            51
+          ],
+          "explanation": "Nút bị vô hiệu khi `isPending` để tránh gửi trùng request, và hiện spinner kèm `Sending request…`. Thông báo thành công nằm trong vùng `role=\"status\"` luôn tồn tại trong DOM, nên trình đọc màn hình đọc được khi nội dung xuất hiện. Lỗi dùng `role=\"alert\"` và `errorMessage` để có thông điệp thống nhất. `Link` tới `/jobs` điều hướng phía client, không tải lại trang.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "src/features/jobs/api.ts": {
+      "overview": "Lớp API của tính năng jobs: tạo job, huỷ job và cấu hình query danh sách job. Điểm đáng chú ý là mỗi lần tải danh sách job, kết quả cũng được đồng bộ vào `jobArchive` ở localStorage. Job server đã xoá được đánh dấu hết hạn thay vì biến mất khỏi lịch sử. File này là cầu nối giữa server và kho lưu trữ phía client ở bước 11.",
+      "sections": [
+        {
+          "title": "Tạo và huỷ job",
+          "lineRange": [
+            1,
+            17
+          ],
+          "explanation": "`createJob` gửi POST với nhãn bị cắt ở `MAX_LABEL_LENGTH = 100` ký tự, để khớp giới hạn phía server và tránh lỗi validate. `cancelJob` gọi endpoint `/cancel` và trả về `Job` đã cập nhật. `encodeURIComponent` bảo vệ đường dẫn khỏi ký tự đặc biệt.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Tải và lưu trữ danh sách job",
+          "lineRange": [
+            19,
+            26
+          ],
+          "explanation": "`jobsQueryKey` được export để nơi khác (như `StartJobButton`) invalidate đúng key. `fetchAndArchiveJobs` ghi mọi job từ server vào archive với `expired: false`. Sau đó nó gọi `markMissingAsExpired` với tập id hiện có, để đánh dấu các job đã biến mất phía server. Đây là side effect có chủ đích bên trong `queryFn`.",
+          "tourOrder": 11
+        },
+        {
+          "title": "jobsQueryOptions",
+          "lineRange": [
+            28,
+            34
+          ],
+          "explanation": "`staleTime: 0` khác với các query sản phẩm (`Infinity`), vì trạng thái job thay đổi liên tục và cần được làm mới mỗi khi quan sát lại. `signal` được truyền xuống để huỷ request khi không còn cần.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "src/features/jobs/jobArchive.ts": {
+      "overview": "Kho lưu trữ job phía client dựa trên localStorage, có cache trong bộ nhớ và tích hợp React qua `useSyncExternalStore`. Kho giới hạn 200 job mới nhất, hợp nhất cập nhật theo kiểu đơn điệu (tiến độ không giảm, job đã kết thúc không quay lại trạng thái hoạt động) và đồng bộ giữa các tab qua sự kiện `storage`. Đây là thành phần cốt lõi của bước 11.",
+      "sections": [
+        {
+          "title": "Hằng số và kiểu dữ liệu",
+          "lineRange": [
+            1,
+            16
+          ],
+          "explanation": "`STORAGE_KEY` có hậu tố `v1` để có thể đổi định dạng sau này mà không đọc nhầm dữ liệu cũ. `ArchivedJob` mở rộng `Job` với `productId`, `expired` và `recordedAt`. `JobUpdate` là partial nhưng bắt buộc có `job_id`. `listeners` và `cache` là state cấp module, nên mọi component dùng chung một kho.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Đọc và ghi localStorage",
+          "lineRange": [
+            18,
+            40
+          ],
+          "explanation": "`read` trả cache nếu có, nếu không thì parse localStorage. Lỗi parse dẫn về `{}` để dữ liệu hỏng không làm sập app. `cache` ổn định về tham chiếu, điều mà `useSyncExternalStore` yêu cầu. `write` sắp xếp theo `created_at` giảm dần, giữ `MAX_JOBS` job, ghi xuống storage và báo cho listeners. Lỗi ghi (bộ nhớ đầy hoặc bị chặn) được bỏ qua có chủ đích và vẫn giữ bản trong bộ nhớ.",
+          "tourOrder": 11
+        },
+        {
+          "title": "mergeJob: hợp nhất đơn điệu",
+          "lineRange": [
+            42,
+            55
+          ],
+          "explanation": "Job mới được điền giá trị mặc định rồi ghi đè bằng `incoming`. Nếu job cũ đã kết thúc mà bản cập nhật lại mang trạng thái hoạt động (dữ liệu trễ), bản cập nhật bị bỏ qua. `label` và `productId` được giữ lại nếu bản cập nhật không có. `recordedAt` giữ giá trị gốc, và `progress` lấy `Math.max` nên tiến độ không bao giờ lùi. Tham số `now` mặc định giúp test kiểm soát thời gian.",
+          "tourOrder": 11
+        },
+        {
+          "title": "recordJobs và markMissingAsExpired",
+          "lineRange": [
+            57,
+            80
+          ],
+          "explanation": "`recordJobs` chỉ gọi `write` khi có ít nhất một job thực sự thay đổi, so sánh bằng `JSON.stringify`. Điều này tránh thông báo listener và re-render thừa. `markMissingAsExpired` đánh dấu hết hạn những job không còn trên server. Riêng job đang hoạt động được ân hạn `ACTIVE_JOB_GRACE_MS` (2 phút) kể từ lúc ghi nhận, để không đánh dấu nhầm job vừa tạo mà server chưa liệt kê.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Subscribe và hook React",
+          "lineRange": [
+            82,
+            102
+          ],
+          "explanation": "`subscribe` đăng ký listener nội bộ và lắng nghe sự kiện `storage`. Sự kiện này chỉ bắn ở các tab khác, nên đây là cách đồng bộ giữa tab: xoá `cache` rồi báo listener để đọc lại. `useJobArchive` dùng `useSyncExternalStore(subscribe, read, read)`, với `read` cũng là snapshot phía server. `resetJobArchiveForTests` xoá cache module để các test độc lập với nhau.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "src/features/jobs/jobStatus.ts": {
+      "overview": "Module nhỏ định nghĩa ngữ nghĩa trạng thái job: trạng thái nào là đang hoạt động và nhãn hiển thị cho từng trạng thái. Nó được `jobArchive` dùng để hợp nhất cập nhật và được giao diện danh sách job dùng để hiển thị (bước 11).",
+      "sections": [
+        {
+          "title": "Trạng thái hoạt động",
+          "lineRange": [
+            1,
+            7
+          ],
+          "explanation": "`ACTIVE_STATUSES` là `ReadonlySet` gồm `queued` và `running`. `isActive` nhận `Pick<Job, 'status'>` thay vì cả `Job`, nên gọi được với object chỉ có `status`. `jobArchive.mergeJob` tận dụng điều này với `{ status: incoming.status }`.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Nhãn hiển thị",
+          "lineRange": [
+            9,
+            15
+          ],
+          "explanation": "`STATUS_LABELS` có kiểu `Record<JobStatus, string>`, nên TypeScript bắt buộc có nhãn cho mọi trạng thái. Đây là cùng kỹ thuật exhaustiveness như `StatusBadge`. Nhãn tách khỏi giá trị API để có thể đổi chữ hiển thị mà không ảnh hưởng logic.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "src/features/jobs/useJobs.ts": {
+      "overview": "Hook dùng chung cho mọi nơi cần danh sách job: trang Jobs và badge trên thanh điều hướng. Nó lấy dữ liệu từ archive cục bộ (localStorage, bước 11) làm nguồn hiển thị, còn query server chỉ để cập nhật archive. Polling chỉ bật khi còn job đang được theo dõi, nên khi mọi job đã xong thì không còn request thừa.",
+      "sections": [
+        {
+          "title": "Import các phụ thuộc",
+          "lineRange": [
+            1,
+            5
+          ],
+          "explanation": "Hook ghép ba nguồn: `jobsQueryOptions` (định nghĩa query của React Query), `useJobArchive` (archive cục bộ đã lưu các job) và `isActive` (quy tắc trạng thái nào còn đang chạy). Việc tách các phần này ra module riêng giúp `useJobs` chỉ còn là lớp kết hợp mỏng.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Hook useJobs và polling có điều kiện",
+          "lineRange": [
+            7,
+            19
+          ],
+          "explanation": "Danh sách `jobs` được tạo từ archive, sắp xếp mới nhất trước bằng `localeCompare` trên chuỗi ISO `created_at` (chuỗi ISO so sánh theo thứ tự từ điển cũng đúng theo thời gian). `useMemo` giữ tham chiếu ổn định khi archive không đổi, quan trọng vì `JobsPage` dùng `jobs` làm dependency của `useEffect`. `refetchInterval` là `false` khi `activeCount === 0`, nên polling tự tắt khi không còn job hoạt động; `refetchIntervalInBackground: false` dừng polling khi tab bị ẩn. Lưu ý dữ liệu `query.data` không được trả trực tiếp: kết quả server được ghi vào archive ở nơi khác, và UI đọc từ archive.",
+          "tourOrder": 12
+        },
+        {
+          "title": "isTracked: job còn cần theo dõi",
+          "lineRange": [
+            21,
+            23
+          ],
+          "explanation": "Một job được theo dõi khi trạng thái còn hoạt động và chưa bị đánh dấu `expired` (server không còn biết job đó). Điều kiện `!job.expired` ngăn polling vô hạn cho job mà server đã mất. Hàm được export vì `JobRow` cũng dùng nó để quyết định có hiện nút Cancel hay không.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "src/features/jobs/JobsPage.tsx": {
+      "overview": "Trang `/jobs`, được tải lười từ router.tsx, hiển thị danh sách job export và cập nhật tiến độ bằng polling mỗi 1.5 giây qua `useJobs`. Trang có live region ẩn để thông báo thay đổi trạng thái cho trình đọc màn hình và vẫn hiển thị trạng thái cuối khi refresh thất bại. Bước 12 của tour mô tả file này.",
+      "sections": [
+        {
+          "title": "Import và chu kỳ polling",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "`FOREGROUND_POLL_MS = 1500` là chu kỳ polling khi người dùng đang ở trang Jobs, nhanh hơn polling nền 5 giây của JobsNavBadge. `STATUS_LABELS` từ jobStatus cung cấp nhãn hiển thị cho từng trạng thái.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Header và thông báo",
+          "lineRange": [
+            11,
+            41
+          ],
+          "explanation": "`useJobs` trả về danh sách job đã gộp, số job đang hoạt động và đối tượng `query`. Chỉ báo `Updating` có `aria-hidden` để không làm phiền trình đọc màn hình mỗi chu kỳ. Live region `visually-hidden` với `role=\"status\"` chỉ đọc thông điệp khi trạng thái thực sự đổi. Khi `query.isError`, trang hiện cảnh báo nhưng vẫn giữ danh sách và ghi rõ đang hiển thị trạng thái cuối cùng đã biết.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Danh sách hoặc trạng thái rỗng",
+          "lineRange": [
+            43,
+            63
+          ],
+          "explanation": "Khi chưa có job, trang phân biệt đang tải lần đầu với thực sự rỗng; trường hợp rỗng hướng người dùng về catalog bằng `Link`. Khi có job, mỗi job là một JobRow với `key` là `job_id`, nên React giữ đúng phần tử khi danh sách được sắp xếp lại.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Hook thông báo trạng thái",
+          "lineRange": [
+            65,
+            79
+          ],
+          "explanation": "`useStatusAnnouncements` lưu ảnh chụp `job_id` sang `status` của lần render trước trong một ref. Lần chạy đầu chỉ ghi ảnh chụp và không thông báo, để tránh đọc toàn bộ danh sách khi vừa mở trang. Từ lần sau, nó tìm job đầu tiên đã tồn tại trước đó và có trạng thái khác, rồi đặt thông điệp `nhãn: trạng thái`. Job mới xuất hiện không được thông báo vì điều kiện `before.has(...)`.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "src/features/jobs/JobRow.tsx": {
+      "overview": "JobRow hiển thị một job trong danh sách của trang Jobs. Mỗi dòng có tiêu đề (có thể là liên kết tới sản phẩm), thời điểm bắt đầu, badge trạng thái, thanh tiến độ và nút hủy. Component dùng `useMutation` của TanStack Query để gửi yêu cầu hủy, ghi snapshot kết quả vào archive cục bộ rồi invalidate query jobs. Đây là phần hiển thị mỗi dòng trong bước 12 của tour (trang Jobs và polling).",
+      "sections": [
+        {
+          "title": "Import và định dạng thời gian",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "File import `Link` từ `react-router` để liên kết tới trang sản phẩm, và các helper của feature jobs: `cancelJob`, `jobsQueryKey`, `recordJobs`, `STATUS_LABELS`, `isTracked`. `timeFormat` là một `Intl.DateTimeFormat` tạo một lần ở cấp module với locale `en-GB`. Nhờ vậy formatter không bị tạo lại ở mỗi lần render.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Thông báo lỗi khi hủy",
+          "lineRange": [
+            11,
+            15
+          ],
+          "explanation": "`cancelErrorMessage` chuyển lỗi thành câu dễ hiểu dựa trên HTTP status của `ApiError`. Status 409 nghĩa là job đã kết thúc nên không hủy được. Status 404 nghĩa là server không còn biết job này. Các lỗi khác dùng `errorMessage` chung kèm tiền tố \"Cancellation failed.\". Tách hàm thuần như vậy giúp phần JSX gọn hơn.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Mutation hủy job",
+          "lineRange": [
+            17,
+            27
+          ],
+          "explanation": "`useMutation` gọi `cancelJob(job.job_id)`. Khi thành công, `onSuccess` ghi snapshot trả về vào archive bằng `recordJobs([snapshot])`, nên trạng thái cuối vẫn còn kể cả khi server xóa job. `onSettled` luôn chạy, dù thành công hay lỗi, và invalidate `jobsQueryKey` để danh sách tải lại. Các giá trị dẫn xuất gồm: `tracked` quyết định có hiện nút hủy hay không, `progressId` dùng để nối `label` với `progress`, và `title` có giá trị dự phòng 'Untitled job'.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Tiêu đề, metadata và badge",
+          "lineRange": [
+            29,
+            40
+          ],
+          "explanation": "Thẻ `<li>` có class phụ theo trạng thái (`job-row--${job.status}`) để CSS đổi kiểu. Nếu job có `productId`, tiêu đề được bọc trong `Link` tới `/products/:productId`. Nếu không, tiêu đề là text thường. Thẻ `<time dateTime>` giữ chuỗi ISO gốc cho máy đọc, còn nội dung hiển thị là bản đã format. Badge lấy nhãn từ `STATUS_LABELS`.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Thanh tiến độ dễ tiếp cận",
+          "lineRange": [
+            42,
+            50
+          ],
+          "explanation": "Phần tử `<progress>` native có `label` ẩn (`visually-hidden`) gắn qua `htmlFor`. Trình đọc màn hình nhờ đó đọc được \"Progress of ...\". Phần trăm hiển thị có `aria-hidden=\"true\"` để giá trị không bị đọc hai lần, vì `<progress>` đã cung cấp giá trị cho công nghệ hỗ trợ.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Nút hủy",
+          "lineRange": [
+            52,
+            63
+          ],
+          "explanation": "Nút chỉ hiện khi `isTracked(job)` là true, tức job còn được server theo dõi. Trong lúc mutation đang chạy (`isPending`), nút bị disable và đổi nhãn thành 'Cancelling…'. Điều này chặn việc gửi trùng yêu cầu hủy.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Vùng ghi chú trạng thái",
+          "lineRange": [
+            65,
+            84
+          ],
+          "explanation": "Container có `role=\"status\"` nên trình đọc màn hình thông báo các ghi chú khi chúng xuất hiện. Ghi chú gồm trạng thái mutation (đang gửi, thành công kèm `cancel.data.progress`, hoặc lỗi), job hết hạn và `job.error` từ server. Khi `job.expired`, code gọi `isTracked({ ...job, expired: false })` để biết job có đang chạy không nếu bỏ qua cờ expired. Kết quả này phân biệt hai trường hợp: server mất dấu job (có thể do restart), hoặc server đã xóa job sau khi hoàn tất.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "src/features/jobs/JobsNavBadge.tsx": {
+      "overview": "Badge nhỏ trong Layout (bước 4) hiển thị số job đang chạy trên thanh điều hướng. Nó dùng lại `useJobs` với chu kỳ polling nền 5 giây, nên số liệu vẫn cập nhật khi người dùng ở trang khác. Khi không có job active, component không render gì.",
+      "sections": [
+        {
+          "title": "Polling nền và render badge",
+          "lineRange": [
+            1,
+            14
+          ],
+          "explanation": "`BACKGROUND_POLL_MS = 5000` chậm hơn trang Jobs vì badge chỉ cần thông tin tổng quát. Trả về `null` khi `activeCount === 0` giúp badge biến mất, và vì `useJobs` tắt polling khi không còn job active nên badge không tạo request thừa. Chữ \" active\" ẩn bằng `visually-hidden` để trình đọc màn hình đọc \"2 active\" thay vì chỉ một con số.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "src/test/setup.ts": {
+      "overview": "File setup chạy trước mọi test của Vitest. Nó nạp matcher jest-dom, gắn vòng đời của MSW server vào các hook toàn cục và stub những API trình duyệt mà jsdom không có (ResizeObserver, scrollTo, canvas, createImageBitmap). Nhờ vậy các test component có thể render toàn bộ ứng dụng, kể cả viewer 360 dùng canvas.",
+      "sections": [
+        {
+          "title": "Import matcher và server",
+          "lineRange": [
+            1,
+            4
+          ],
+          "explanation": "`@testing-library/jest-dom/vitest` thêm các matcher như `toBeInTheDocument`, `toHaveAttribute` vào `expect` của Vitest. `server` là MSW server dùng chung từ `server.ts`.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Stub ResizeObserver và scrollTo",
+          "lineRange": [
+            6,
+            13
+          ],
+          "explanation": "jsdom không cài đặt `ResizeObserver`, nên một lớp stub rỗng được gán qua `??=`: chỉ gán khi môi trường chưa có, tránh ghi đè cài đặt thật nếu sau này có. `window.scrollTo` được thay bằng hàm rỗng vì jsdom báo lỗi \"not implemented\" khi router hoặc component gọi nó.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Vòng đời MSW và dọn dẹp",
+          "lineRange": [
+            15,
+            21
+          ],
+          "explanation": "Server bắt đầu lắng nghe trước toàn bộ test và đóng sau cùng. Sau mỗi test: `cleanup()` gỡ DOM đã render, `server.resetHandlers()` xóa các handler thêm bằng `server.use` trong test, và `localStorage.clear()` xóa archive job để test không ảnh hưởng nhau. Tùy chọn `onUnhandledFrame: 'error'` làm test thất bại khi có frame không được xử lý, thay vì lặng lẽ bỏ qua.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Stub canvas và createImageBitmap",
+          "lineRange": [
+            23,
+            27
+          ],
+          "explanation": "`getContext` trả về object giả chỉ có `clearRect` và `drawImage`, đủ cho code vẽ frame mà không cần thư viện canvas native. `createImageBitmap` trả về object có `close()` để code giải phóng bitmap vẫn chạy được. Các ép kiểu `as unknown as` là cần thiết vì stub chỉ cài một phần của interface thật.",
+          "tourOrder": 13
+        }
+      ]
+    },
+    "src/test/server.ts": {
+      "overview": "Tạo một MSW server dùng chung cho mọi test, không có handler mặc định. Mỗi test tự đăng ký handler bằng `server.use(...)`, và `setup.ts` reset chúng sau mỗi test. Vì MSW chặn request ở tầng mạng, code `apiRequest` thật vẫn được chạy trong test.",
+      "sections": [
+        {
+          "title": "Khởi tạo setupServer",
+          "lineRange": [
+            1,
+            3
+          ],
+          "explanation": "`setupServer` từ `msw/node` dùng cho môi trường Node (Vitest), khác với `setupWorker` dùng trong trình duyệt. Không khai báo handler mặc định nghĩa là mọi request phải được test khai báo rõ ràng, giúp mỗi test tự mô tả đầy đủ dữ liệu nó cần.",
+          "tourOrder": 13
+        }
+      ]
+    },
+    "src/test/fixtures.ts": {
+      "overview": "Các factory tạo dữ liệu giả cho test, có kiểu chặt theo `lib/types` (`Asset`, `AssetPage`, `Frame`, `Job`). Dữ liệu được sinh xác định từ chỉ số, nên test có thể khẳng định tên và id cụ thể như \"Stella poster 0003\" hay `ast_00003`. Nếu types thay đổi, TypeScript sẽ báo lỗi ngay trong fixtures.",
+      "sections": [
+        {
+          "title": "makeAsset",
+          "lineRange": [
+            1,
+            16
+          ],
+          "explanation": "Id được đệm 5 chữ số (`ast_00003`) và tên đệm 4 chữ số, mô phỏng định dạng dữ liệu của backend. Tham số `overrides: Partial<Asset>` được spread cuối cùng, cho phép test chỉ thay trường cần thiết mà giữ phần còn lại mặc định.",
+          "tourOrder": 13
+        },
+        {
+          "title": "makePage",
+          "lineRange": [
+            18,
+            24
+          ],
+          "explanation": "Tạo một trang kết quả phân trang theo cursor với `count` asset bắt đầu từ `start`. `total` và `next_cursor` được truyền riêng, nên test có thể giả lập catalog 10.000 sản phẩm mà chỉ sinh 12 item, hoặc trang cuối với cursor `null`.",
+          "tourOrder": 13
+        },
+        {
+          "title": "makeFrames và makeJob",
+          "lineRange": [
+            26,
+            46
+          ],
+          "explanation": "`makeFrames` mặc định 36 frame, mỗi frame cách nhau 10 độ để phủ đủ 360 độ, với URL theo `productId`. `makeJob` trả về job ở trạng thái `queued`, progress 0, và cho phép override như `makeAsset`.",
+          "tourOrder": 13
+        }
+      ]
+    },
+    "src/test/render.tsx": {
+      "overview": "Các helper render dùng chung cho test component và test route. File tạo QueryClient riêng cho test, với retry tắt và gcTime vô hạn. File cũng có `renderRoute`, hàm render toàn bộ ứng dụng bằng `createMemoryRouter` + `RouterProvider` trên chính mảng `routes` của `router.tsx`. Đây là phần cốt lõi của hạ tầng kiểm thử ở bước 13 của tour.",
+      "sections": [
+        {
+          "title": "Import",
+          "lineRange": [
+            1,
+            5
+          ],
+          "explanation": "File import `render` từ Testing Library, `QueryClient`/`QueryClientProvider` từ TanStack Query, và `createMemoryRouter`/`RouterProvider` từ `react-router`. Quan trọng nhất là `routes` được import từ `../router`. Test dùng đúng cấu hình route của production, không định nghĩa lại một bản route riêng.",
+          "tourOrder": 13
+        },
+        {
+          "title": "QueryClient cho test",
+          "lineRange": [
+            7,
+            14
+          ],
+          "explanation": "`createTestQueryClient` tắt `retry` cho cả query và mutation. Nhờ vậy test lỗi (ví dụ HTTP 500) hiện thông báo ngay, không phải chờ các lần thử lại. `gcTime: Infinity` ngăn cache bị dọn bằng timer trong lúc test chạy. Mỗi lần gọi trả về một client mới, nên các test không dùng chung cache.",
+          "tourOrder": 13
+        },
+        {
+          "title": "renderRoute",
+          "lineRange": [
+            16,
+            24
+          ],
+          "explanation": "`renderRoute(path)` tạo memory router với `initialEntries: [path]`. Router này giữ lịch sử điều hướng trong bộ nhớ thay vì `window.history`, phù hợp với jsdom. Hàm bọc router trong `QueryClientProvider`. Kết quả trả về gồm kết quả của `render`, `router` và `queryClient`. Test có thể kiểm tra `router.state.location` sau khi điều hướng, hoặc thao tác trực tiếp với cache.",
+          "tourOrder": 13
+        },
+        {
+          "title": "renderWithClient",
+          "lineRange": [
+            26,
+            28
+          ],
+          "explanation": "Biến thể nhẹ hơn của `renderRoute`: chỉ bọc một phần tử UI trong `QueryClientProvider`, không có router. Hàm này dùng cho component không phụ thuộc vào routing. Hàm cũng trả về `queryClient` để test có thể seed hoặc kiểm tra cache.",
+          "tourOrder": 13
+        }
+      ]
+    },
+    "src/features/catalog/CatalogPage.test.tsx": {
+      "overview": "Integration test cho trang catalog. Các test render route thật qua `renderRoute` và mock API `/api/assets` bằng MSW ở tầng mạng. Các test bao gồm hiển thị tổng số sản phẩm, ưu tiên tải ảnh, phân trang bằng cursor, tìm kiếm đồng bộ với URL, trạng thái rỗng và retry khi lỗi. Đây là ví dụ minh họa cho hạ tầng kiểm thử ở bước 13 của tour.",
+      "sections": [
+        {
+          "title": "Import và helper productNames",
+          "lineRange": [
+            1,
+            12
+          ],
+          "explanation": "File import `server` (MSW server dùng chung), `makePage` (fixture tạo trang dữ liệu giả) và `renderRoute`. `productNames` tìm danh sách có accessible name 'Products', rồi lấy text của mọi heading cấp 2 trong danh sách. Truy vấn theo role và name giúp test kiểm tra theo cách người dùng (và trình đọc màn hình) nhìn thấy trang, không phụ thuộc vào class CSS.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Tổng số và liên kết sản phẩm",
+          "lineRange": [
+            14,
+            29
+          ],
+          "explanation": "`server.use` ghi đè handler: request có `cursor` nhận trang thứ hai, còn request không có `cursor` nhận trang đầu. Test chờ text '10,000 products' (số đã format) và kiểm tra có ít nhất 10 heading sản phẩm. Test cũng kiểm tra link của 'Stella poster 0003' trỏ tới `/products/ast_00003`.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Ưu tiên tải ảnh",
+          "lineRange": [
+            31,
+            41
+          ],
+          "explanation": "Test kiểm tra chiến lược tải ảnh. Ảnh đầu tiên có `fetchpriority=\"high\"` và `loading=\"eager\"` để cải thiện LCP. Ảnh cuối có `loading=\"lazy\"` và không có `fetchpriority`. Test dùng `container.querySelectorAll('.product-card img')` vì đây là kiểm tra thuộc tính DOM, không phải kiểm tra hành vi người dùng.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Phân trang bằng cursor",
+          "lineRange": [
+            43,
+            57
+          ],
+          "explanation": "Handler ghi mọi cursor nhận được vào mảng `cursors`. Trang đầu trả cursor 'c1'. Trang thứ hai trả `null`, nghĩa là đã hết dữ liệu. Test kiểm tra thứ tự request là `[null, 'c1']` và trang hiện thông báo 'reached the end'. Trang tự tải trang kế tiếp khi cuối danh sách lọt vào khung nhìn. Trong jsdom, điều này dựa vào các stub trong setup.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Tìm kiếm có debounce và đồng bộ URL",
+          "lineRange": [
+            59,
+            77
+          ],
+          "explanation": "`userEvent.setup()` mô phỏng người dùng gõ 'poster 0042' vào searchbox. Mảng `queries` chứng minh chỉ có hai request: một request ban đầu không có q, và một request với chuỗi đầy đủ. Như vậy debounce hoạt động, không gửi request cho từng ký tự. Test dùng `router` lấy từ `renderRoute` để kiểm tra `location.search` là `?q=poster+0042`, tức trạng thái tìm kiếm nằm trên URL.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Đọc từ URL và trạng thái rỗng",
+          "lineRange": [
+            79,
+            101
+          ],
+          "explanation": "Test thứ nhất render `/?q=0042` và kiểm tra searchbox được điền sẵn từ query string, cùng với dòng kết quả khớp. Test thứ hai bắt đầu với `?q=zzz`, nhận kết quả rỗng, rồi bấm 'Clear search'. Sau đó test kiểm tra danh sách đầy đủ (3 sản phẩm) hiện lại và ô tìm kiếm trống.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Lỗi và nút thử lại",
+          "lineRange": [
+            103,
+            120
+          ],
+          "explanation": "Biến đếm `calls` làm request đầu trả HTTP 500 với body lỗi chuẩn `{ error: { code, message } }`. Các request sau thành công. Test chờ `role=\"alert\"` chứa thông báo lỗi, rồi bấm 'Try again' và dùng `waitFor` chờ '2 products' xuất hiện. Test này phụ thuộc vào việc `createTestQueryClient` tắt retry. Nếu retry bật, React Query sẽ tự thử lại và lỗi không hiện ngay.",
+          "tourOrder": 13
+        }
+      ]
+    },
+    "Dockerfile": {
+      "overview": "Dockerfile multi-stage đóng gói frontend. Stage đầu dùng Node 22 để cài dependency và build ra `dist`; stage cuối chỉ chứa nginx 1.27 cùng file tĩnh và template cấu hình. Image cuối không chứa Node hay `node_modules`, nên nhỏ và ít bề mặt tấn công hơn.",
+      "sections": [
+        {
+          "title": "Stage build với Node",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "Chỉ copy `package.json` và `package-lock.json` trước rồi chạy `npm ci`, để layer cài dependency được cache khi chỉ source thay đổi. `npm ci` cài đúng theo lockfile, cho build có thể tái lập. Sau đó copy toàn bộ source và chạy `npm run build`.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Stage runtime với nginx",
+          "lineRange": [
+            8,
+            12
+          ],
+          "explanation": "Template được đặt vào `/etc/nginx/templates/`: image nginx chính thức sẽ chạy `envsubst` lúc khởi động để thay `${BACKEND_URL}` và ghi ra `/etc/nginx/conf.d/default.conf`. `ENV BACKEND_URL` cung cấp giá trị mặc định trỏ tới backend trên máy host. `COPY --from=build` chỉ lấy thư mục `dist` từ stage trước.",
+          "tourOrder": 14
+        }
+      ]
+    },
+    "docker/nginx.conf.template": {
+      "overview": "Template cấu hình nginx cho image production. nginx phục vụ bản build tĩnh của SPA và reverse proxy các request `/api` và `/img` tới backend. File là template vì `${BACKEND_URL}` được thay bằng giá trị biến môi trường khi container khởi động. File thuộc bước 14 của tour (đóng gói và triển khai).",
+      "sections": [
+        {
+          "title": "Server và gzip",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "Server lắng nghe cổng 80 với `server_name _` (bắt mọi host). Gốc tài liệu (root) là `/usr/share/nginx/html`, nơi chứa `dist` đã build. gzip chỉ bật cho CSS, JS, JSON và SVG, và chỉ nén response từ 1024 byte trở lên. Response nhỏ hơn không đáng chi phí nén.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Cache immutable cho /assets/",
+          "lineRange": [
+            10,
+            13
+          ],
+          "explanation": "File trong `/assets/` do Vite sinh ra có hash trong tên. Vì vậy cache được một năm với `immutable`: mỗi khi nội dung đổi, tên file cũng đổi. `try_files $uri =404` trả 404 nếu file không tồn tại. Asset bị thiếu sẽ không bị fallback nhầm về `index.html`.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Reverse proxy tới backend",
+          "lineRange": [
+            15,
+            21
+          ],
+          "explanation": "Location dùng regex `^/(api|img)/` để chuyển cả API lẫn ảnh tới `${BACKEND_URL}`. Trình duyệt chỉ gọi cùng origin, nên không cần CORS. `Host $proxy_host` gửi host của backend thay vì host của frontend. `X-Forwarded-For` giữ IP client. `proxy_buffering off` cho phép response được chuyển tiếp ngay khi nhận, không bị buffer toàn bộ trước.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Fallback SPA",
+          "lineRange": [
+            23,
+            27
+          ],
+          "explanation": "Mọi đường dẫn khác thử file tĩnh trước, rồi fallback về `/index.html`. Nhờ vậy deep link như `/products/:productId` vẫn tải được HTML shell để router phía client xử lý. `Cache-Control: no-cache` buộc trình duyệt kiểm tra lại `index.html` mỗi lần, nên bản deploy mới sẽ trỏ đúng tới bundle có hash mới.",
+          "tourOrder": 14
+        }
+      ]
+    },
+    "docker-compose.yml": {
+      "overview": "Định nghĩa một service `web` build từ Dockerfile của dự án. Cổng host lấy từ `WEB_PORT` (mặc định 8080) và địa chỉ backend từ `BACKEND_URL`, cả hai có giá trị mặc định nên `docker compose up` chạy được ngay. `extra_hosts` giúp `host.docker.internal` hoạt động cả trên Linux.",
+      "sections": [
+        {
+          "title": "Service web",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "Cú pháp `${WEB_PORT:-8080}` lấy biến môi trường hoặc dùng mặc định, ánh xạ tới cổng 80 của nginx. `BACKEND_URL` được truyền vào container và ghi đè giá trị `ENV` trong Dockerfile, rồi được `envsubst` đưa vào cấu hình nginx. `host.docker.internal:host-gateway` ánh xạ tên này tới gateway của host, vì trên Linux Docker không tự tạo tên đó như trên Docker Desktop.",
+          "tourOrder": 14
+        }
+      ]
+    },
+    "src/features/jobs/jobArchive.test.ts": {
+      "overview": "Unit test cho jobArchive: kiểm tra mergeJob không giảm tiến độ, giữ nhãn/sản phẩm ban đầu, và hành vi recordJobs/markMissingAsExpired với localStorage.",
+      "sections": []
+    },
+    "src/features/jobs/JobsPage.test.tsx": {
+      "overview": "Bộ test tích hợp cho trang Jobs: mock /api/jobs, kiểm tra trạng thái, thanh tiến độ, nút Cancel và hành vi lưu trữ job qua jobArchive.",
+      "sections": []
+    },
+    "src/features/product/ProductPage.test.tsx": {
+      "overview": "Bộ test tích hợp cho trang chi tiết sản phẩm: mock frames và asset API, kiểm tra hiển thị dữ liệu đã cache từ catalog, trình xem 360° và xử lý lỗi not_found.",
+      "sections": []
+    },
+    "src/features/catalog/gridLayout.test.ts": {
+      "overview": "Unit test cho các hàm thuần trong gridLayout: kiểm tra số cột, gap theo breakpoint desktop/phone, tối thiểu 2 cột, công thức rowHeight và việc chia sản phẩm thành các hàng.",
+      "sections": []
+    },
+    "src/features/catalog/useGridLayout.test.tsx": {
+      "overview": "Test cho hook useGridLayout dùng component Probe và mock clientWidth, xác nhận lần mount lại khởi tạo từ layout đo được gần nhất để offset cuộn được khôi phục không bị kẹp.",
+      "sections": []
+    },
+    ".dockerignore": {
+      "overview": "Loại trừ node_modules, dist, .git và file *.log khỏi Docker build context để build nhanh hơn và image sạch hơn.",
+      "sections": []
+    },
+    ".oxlintrc.json": {
+      "overview": "Cấu hình oxlint bật các plugin react, typescript, oxc; báo lỗi vi phạm rules-of-hooks và cảnh báo only-export-components cho Fast Refresh.",
+      "sections": []
+    },
+    "tsconfig.json": {
+      "overview": "Cấu hình TypeScript gốc dạng solution, không tự biên dịch file nào mà tham chiếu tới tsconfig.app.json và tsconfig.node.json cho tsc -b.",
+      "sections": []
+    },
+    "tsconfig.node.json": {
+      "overview": "Cấu hình TypeScript cho môi trường Node, chỉ bao gồm vite.config.ts, dùng module nodenext với types node và vitest/config.",
+      "sections": []
+    },
+    "src/features/catalog/catalog.css": {
+      "overview": "Stylesheet cho trang Catalog: toolbar, thanh tìm kiếm, lưới sản phẩm ảo hoá theo hàng, skeleton loading và thẻ sản phẩm (product-card).",
+      "sections": []
+    },
+    "src/features/jobs/jobs.css": {
+      "overview": "Stylesheet cho trang Jobs: header, tóm tắt và trạng thái đồng bộ, danh sách job với thanh tiến độ và các biến thể trạng thái (done, cancelled, failed, queued).",
+      "sections": []
+    },
+    "src/features/product/product.css": {
+      "overview": "Stylesheet cho trang chi tiết sản phẩm: breadcrumb, bố cục hai cột, bảng thông số và trình xem 360° (stage, canvas, ảnh hi-res, trạng thái kéo/zoom, loading và tiến độ).",
+      "sections": []
+    }
+  }
+}
