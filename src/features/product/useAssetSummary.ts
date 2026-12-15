@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient, type InfiniteData } from '@tanstack/react-query'
-import { useLocation } from 'react-router'
+import { useLocation } from '@tanstack/react-router'
 import type { Asset, AssetPage } from '../../lib/types'
 import { assetQueryOptions } from './api'
 
@@ -8,10 +8,9 @@ function isAsset(value: unknown, productId: string): value is Asset {
 }
 
 function useCachedAsset(productId: string): Asset | undefined {
-  const location = useLocation()
+  const fromState = useLocation({ select: (location) => location.state.asset })
   const queryClient = useQueryClient()
 
-  const fromState = (location.state as { asset?: unknown } | null)?.asset
   if (isAsset(fromState, productId)) return fromState
 
   for (const [, data] of queryClient.getQueriesData<InfiniteData<AssetPage>>({ queryKey: ['assets'] })) {

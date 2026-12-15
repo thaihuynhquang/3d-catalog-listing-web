@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { Link, useParams } from 'react-router'
+import { Link, useParams } from '@tanstack/react-router'
 import { ApiError, errorMessage } from '../../lib/api'
 import { StatusBadge } from '../../components/StatusBadge'
 import { framesQueryOptions } from './api'
@@ -11,7 +11,7 @@ import './product.css'
 const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' })
 
 export function ProductPage() {
-  const { productId = '' } = useParams()
+  const { productId } = useParams({ from: '/products/$productId' })
   const asset = useAssetSummary(productId)
   const frames = useQuery(framesQueryOptions(productId))
   const productName = asset?.name ?? `Product ${productId}`

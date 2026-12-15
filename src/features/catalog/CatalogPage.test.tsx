@@ -73,7 +73,7 @@ describe('CatalogPage', () => {
 
     expect(await screen.findByText('1 products match “poster 0042”')).toBeInTheDocument()
     expect(queries).toEqual([null, 'poster 0042'])
-    expect(router.state.location.search).toBe('?q=poster+0042')
+    expect(router.state.location.searchStr).toBe('?q=poster+0042')
   })
 
   it('reads the search from the URL on load', async () => {

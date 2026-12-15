@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Link } from 'react-router'
+import { Link } from '@tanstack/react-router'
 import { errorMessage } from '../../lib/api'
 import { createJob, jobsQueryKey } from '../jobs/api'
 import { recordJobs } from '../jobs/jobArchive'

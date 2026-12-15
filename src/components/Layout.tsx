@@ -1,5 +1,4 @@
-import { Suspense } from 'react'
-import { NavLink, Outlet, ScrollRestoration } from 'react-router'
+import { Link, Outlet } from '@tanstack/react-router'
 import { JobsNavBadge } from '../features/jobs/JobsNavBadge'
 
 export function Layout() {
@@ -10,32 +9,33 @@ export function Layout() {
       </a>
       <header className="site-header">
         <div className="site-header__inner">
-          <NavLink to="/" className="brand" aria-label="Oak & Atlas home">
+          <Link to="/" activeOptions={{ exact: true }} className="brand" aria-label="Oak & Atlas home">
             <span className="brand__mark" aria-hidden="true" />
             <span className="brand__name">Oak &amp; Atlas</span>
-          </NavLink>
+          </Link>
           <nav aria-label="Main">
             <ul className="site-nav">
               <li>
-                <NavLink to="/" end>
+                <Link to="/" activeOptions={{ exact: true }}>
                   Catalog
-                </NavLink>
+                </Link>
               </li>
               <li>
-                <NavLink to="/jobs">
+                <Link to="/jobs">
                   Jobs <JobsNavBadge />
-                </NavLink>
+                </Link>
               </li>
             </ul>
           </nav>
         </div>
       </header>
       <main id="main" className="site-main" tabIndex={-1}>
-        <Suspense fallback={<p className="page-loading">Loading…</p>}>
-          <Outlet />
-        </Suspense>
+        <Outlet />
       </main>
-      <ScrollRestoration />
     </>
   )
+}
+
+export function PageLoading() {
+  return <p className="page-loading">Loading…</p>
 }
