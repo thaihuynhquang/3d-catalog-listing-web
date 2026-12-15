@@ -1,6 +1,6 @@
 {
   "name": "furniture-catalog",
-  "description": "Frontend React + Vite + TanStack Query/Router cho danh mục nội thất Oak & Atlas, gồm trang Catalog (10.000 sản phẩm, infinite scroll, tìm kiếm), trang chi tiết sản phẩm với trình xem 360° và trang theo dõi các render-publish job. Ứng dụng chạy trên desktop, tablet và điện thoại, kết nối tới backend FastAPI mock (bản fork).",
+  "description": "Frontend Oak & Atlas — danh mục nội thất xây dựng bằng React + Vite + TanStack Query cho Phiro mock backend, gồm trang Catalog với infinite scrolling và tìm kiếm, trang chi tiết sản phẩm có trình xem 360°, và trang Jobs theo dõi các job xuất bản render. Cần chạy cùng backend FastAPI đã được fork.",
   "languages": [
     "css",
     "dockerfile",
@@ -12,13 +12,11 @@
   ],
   "frameworks": [
     "React",
+    "React Router",
     "TanStack Query",
-    "TanStack Router",
     "TanStack Virtual",
     "Vite",
     "Vitest",
-    "Testing Library",
-    "MSW",
     "Docker",
     "Docker Compose"
   ],
@@ -585,6 +583,5 @@
     "tsconfig.json": [],
     "tsconfig.node.json": [],
     "vite.config.ts": []
-  },
-  "importFailures": []
+  }
 }

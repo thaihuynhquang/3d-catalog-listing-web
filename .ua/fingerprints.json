@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "analysisPolicy": "raw-bytes-v2",
-  "gitCommitHash": "9c1ceeb10945cc703e9272744f764d37a069705b",
-  "generatedAt": "2026-12-15T18:16:41.467Z",
+  "gitCommitHash": "f5adced9f813d4255c464a8fd7ef6483a0930540",
+  "generatedAt": "2026-12-15T18:32:14.014Z",
   "files": {
     ".dockerignore": {
       "filePath": ".dockerignore",
@@ -406,6 +406,57 @@
         "CatalogPage"
       ],
       "totalLines": 113,
+      "hasStructuralAnalysis": true
+    },
+    "src/features/catalog/ProductCard.tsx": {
+      "filePath": "src/features/catalog/ProductCard.tsx",
+      "contentHash": "35a36d0ce032f1b54340fab303ec3624fc09b5d96fb92ec178022782d8ace62e",
+      "functions": [
+        {
+          "name": "ProductCardSkeleton",
+          "params": [],
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "memo"
+          ]
+        },
+        {
+          "source": "react-router",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "../../lib/api",
+          "specifiers": [
+            "resolveUrl"
+          ]
+        },
+        {
+          "source": "../../lib/types",
+          "specifiers": [
+            "Asset"
+          ]
+        },
+        {
+          "source": "../../components/StatusBadge",
+          "specifiers": [
+            "StatusBadge"
+          ]
+        }
+      ],
+      "exports": [
+        "ProductCard",
+        "ProductCardSkeleton"
+      ],
+      "totalLines": 53,
       "hasStructuralAnalysis": true
     },
     "src/features/catalog/SearchBar.tsx": {
