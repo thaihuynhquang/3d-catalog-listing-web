@@ -29,3 +29,5 @@ dist-ssr
 # Understand Anything scratch files
 .ua/.trash-*/
 .ua/tmp/
+.ua/intermediate/*
+!.ua/intermediate/scan-result.json
